@@ -1,0 +1,80 @@
+{
+  "random": [
+    {
+      "seed": 42,
+      "identity_max_error": 3.3306690738754696e-16,
+      "mean_loop_shift": 0.005950917771463749,
+      "changed": 605,
+      "pt_over_unit_projection_bits": 0.002009223296222551,
+      "pt_over_unit_projection_B": 1
+    },
+    {
+      "seed": 43,
+      "identity_max_error": 2.220446049250313e-16,
+      "mean_loop_shift": 0.005776990774123017,
+      "changed": 605,
+      "pt_over_unit_projection_bits": 0.013719869583059818,
+      "pt_over_unit_projection_B": 0
+    },
+    {
+      "seed": 44,
+      "identity_max_error": 3.3306690738754696e-16,
+      "mean_loop_shift": 0.005714732195545357,
+      "changed": 605,
+      "pt_over_unit_projection_bits": 0.0003971672728946274,
+      "pt_over_unit_projection_B": 0
+    }
+  ],
+  "time": [
+    {
+      "seed": 42,
+      "identity_max_error": 2.220446049250313e-16,
+      "mean_loop_shift": 0.006100270102660755,
+      "changed": 273,
+      "pt_over_unit_projection_bits": 0.000153506089450417,
+      "pt_over_unit_projection_B": 0
+    },
+    {
+      "seed": 43,
+      "identity_max_error": 1.1102230246251565e-16,
+      "mean_loop_shift": 0.006907925724864379,
+      "changed": 273,
+      "pt_over_unit_projection_bits": 0.0002949684761297533,
+      "pt_over_unit_projection_B": 0
+    },
+    {
+      "seed": 44,
+      "identity_max_error": 2.220446049250313e-16,
+      "mean_loop_shift": 0.005615319822218661,
+      "changed": 273,
+      "pt_over_unit_projection_bits": 0.00022046367718076,
+      "pt_over_unit_projection_B": 0
+    }
+  ],
+  "strict/time": [
+    {
+      "seed": 42,
+      "identity_max_error": 1.1102230246251565e-16,
+      "mean_loop_shift": 0.004852663064049025,
+      "changed": 273,
+      "pt_over_unit_projection_bits": 0.00021597776580328798,
+      "pt_over_unit_projection_B": 0
+    },
+    {
+      "seed": 43,
+      "identity_max_error": 1.1102230246251565e-16,
+      "mean_loop_shift": 0.004632934691654842,
+      "changed": 273,
+      "pt_over_unit_projection_bits": 0.00016009004989392395,
+      "pt_over_unit_projection_B": 0
+    },
+    {
+      "seed": 44,
+      "identity_max_error": 2.220446049250313e-16,
+      "mean_loop_shift": 0.00505005393972702,
+      "changed": 273,
+      "pt_over_unit_projection_bits": 0.0004591929020971719,
+      "pt_over_unit_projection_B": 0
+    }
+  ]
+}

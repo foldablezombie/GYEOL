@@ -1,17 +1,24 @@
 <section id="lab" aria-label="실험 결과 탐색">
- <header><div><small>GYEOL　/　arXiv</small><h1>논문우주 <span>10,000편</span></h1></div>
+ <header><div><small>GYEOL　 /　arXiv</small><h1>논문우주 <span>10,000편</span></h1></div>
  <button type="button" id="fold" aria-expanded="true" aria-label="모델 설정 접기">−</button></header>
  <div class="inside">
-  <div class="tabs" id="split"><button data-key="random">무작위 분할</button><button data-key="time">시간순 분할</button></div>
+  <div class="tabs" id="split" aria-label="인용 평가 조건"><button data-key="random">무작위</button><button data-key="time">시간순</button><button data-key="strict">시간순 · 과거</button></div>
+  <p id="cohort"></p>
+  <div class="line" id="sets"><select aria-label="모델 비교군" id="series"><option value="tensor">자동 선택과 G0~G5</option><option value="ablation">텐서 구조 비교</option><option value="classic">기존 8개 모델</option></select>
+  <select id="metric" aria-label="비교 지표"><option value="r10">Recall@10</option><option value="net_B">순절약 B</option><option value="event_bits">비트/건</option><option value="gpu_ms">GPU ms</option></select></div>
   <div id="choices"></div>
-  <div class="readout"><div><small>Recall@10</small><b id="r10"></b></div><div><small>MRR</small><b id="mrr"></b></div><div><small>bit / 정답</small><b id="bits"></b></div></div>
+  <div id="shape"></div>
+  <div class="readout"><div><small>Recall@10</small><b id="r10"></b></div><div><small>MRR</small><b id="mrr"></b></div><div><small id="bitLabel">비트/건</small><b id="bits"></b></div></div>
+  <div id="cost"></div>
   <div id="desc"></div>
-  <div class="line"><label for="seed">배치 시드</label><select id="seed"><option>42</option><option>43</option><option>44</option></select></div>
-  <div class="line"><label for="links">인용선</label><select id="links"><option value="train">훈련 인용</option><option value="test">가린 인용 전체</option><option value="hit">적중 · 동점 포함</option><option value="miss">찾지 못한 인용</option></select></div>
-  <div class="line"><label for="display">좌표 표시</label><select id="display"><option value="spread">겹침 완화</option><option value="exact">원래 좌표</option></select></div>
+  <div class="line"><label for="links">인용선</label><select id="links"><option value="train">훈련 인용</option><option value="test" selected>가린 인용 전체</option><option value="top">예측 상위 10편</option><option value="gain">G0보다 개선</option><option value="drop">G0보다 하락</option><option value="hit">적중 · 동점 포함</option><option value="miss">찾지 못한 인용</option></select></div>
   <p id="legend"></p>
-  <p id="explain"></p>
   <button type="button" id="example">인용 사례 살펴보기　→</button>
+  <details id="more"><summary>시드와 좌표 표시</summary>
+   <div class="line"><label for="seed">배치 시드</label><select id="seed"><option>42</option><option>43</option><option>44</option></select></div>
+   <div class="line"><label for="display">좌표 표시</label><select id="display"><option value="spread">겹침 완화</option><option value="exact">원래 좌표</option></select></div>
+   <p id="explain"></p>
+  </details>
  </div>
 </section>
-<div id="guide">드래그 회전　·　휠 확대　·　Shift + 드래그 이동　·　별 선택</div>
+<div id="guide"><span id="layoutNote"></span>　 ·　드래그 회전　·　휠 확대　·　Shift + 드래그 이동　·　별 선택</div>

@@ -1,12 +1,29 @@
 """Specialize the existing full-resolution WebGL viewer, leaving the public map untouched."""
 
 from pathlib import Path
-import sys
+import sys, json, re
 
 src = Path(__file__).resolve().parent
 
 
 def build(folder):
+    dataset = json.loads((folder / "map.json").read_text())
+    # Author metadata can contain contact details. Omit them from the public HTML.
+    for paper in dataset["papers"]:
+        paper[3] = re.sub(r"\s*\([^()]*@[^()]*\)", "", paper[3])
+        paper[3] = re.sub(r"\S+@\S+", "", paper[3]).strip()
+    supplement = folder / "tensor.json"
+    if supplement.exists():
+        for tag, batch in json.loads(supplement.read_text()).items():
+            if tag in dataset:
+                old = dataset[tag]
+                assert old["test"] == batch["test"] and old["train"] == batch["train"]
+                batch["scores"].update(old["scores"])
+                for seed, runs in old["seeds"].items():
+                    assert batch["seeds"][seed]["G0"]["points"] == runs["E"]["points"]
+                    batch["seeds"][seed].update(runs)
+            dataset[tag] = batch
+    payload = json.dumps(dataset, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     html = (src.parents[2] / "index.html").read_text()
 
     def switch(old, new):
@@ -114,6 +131,14 @@ def build(folder):
         "appendGroup('동시인용 이웃', '#fcd34d', cocites, true, false);",
         "appendGroup('이 논문을 인용한 논문', '#fcd34d', cocites, true, true);",
     )
+    switch(
+        "'인용한 논문', '#7dd3fc'",
+        "document.getElementById('links').value==='top'?'예측 상위 후보':'인용한 논문', '#7dd3fc'",
+    )
+    switch(
+        "'이 논문을 인용한 논문', '#fcd34d'",
+        "document.getElementById('links').value==='top'?'이 논문을 예측한 논문':'이 논문을 인용한 논문', '#fcd34d'",
+    )
     switch("연결된 이웃 논문이 없습니다.", "선택한 인용선에 연결된 논문이 없습니다.")
     switch("전체 인용·동시인용 연결 수", "훈련 인용의 양방향 합")
     switch("const src = yNb && ySelf && yNb < ySelf ? p1 : p0;", "const src = p1;")
@@ -128,8 +153,14 @@ def build(folder):
         """vec3 col = mix(colU, colV, t);
             if((flags&4)!=0)col=vec3(0.14,1.0,0.79);
             if((flags&8)!=0)col=vec3(1.0,0.82,0.25);
-            if((flags&16)!=0)col=vec3(1.0,0.32,0.23);""",
+            if((flags&16)!=0)col=vec3(1.0,0.32,0.23);
+            if((flags&32)!=0)col=vec3(0.53,0.40,0.88);""",
         1,
+    )
+    switch(
+        "float baseA = uAlphaScale * lenFade * erW * depthFade;",
+        """float baseA = uAlphaScale * lenFade * erW * depthFade;
+            if((flags&32)!=0) baseA *= 0.24;""",
     )
     switch(
         "gl.uniform1f(edgeLoc.uAlphaScale, hdrEnabled ? 0.095 : 0.068);",
@@ -138,7 +169,7 @@ def build(folder):
     switch(
         "    <script>\n      (() => {",
         '    <script type="application/json" id="experiment">'
-        + (folder / "map.json").read_text()
+        + payload
         + "</script>\n<script>\n"
         + (src / "adapter.js").read_text()
         + "\n      (() => {",

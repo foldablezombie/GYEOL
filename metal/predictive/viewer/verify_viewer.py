@@ -1,19 +1,22 @@
-"""Optional Chromium integration check. Run with Playwright and the bundle directory."""
+"""Optional Playwright test. Pass the viewer directory after generating the HTML."""
 
-import sys
-from playwright.sync_api import sync_playwright
-from pathlib import Path
 import json
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
 
 path = Path(sys.argv[1]).resolve()
-data = json.loads((path / "map.json").read_text())
+legacy = json.loads((path / "map.json").read_text())
+extra = path / "tensor.json"
+tensors = json.loads(extra.read_text()) if extra.exists() else {}
 errors = []
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
         headless=True,
         args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist"],
     )
-    page = browser.new_page(viewport={"width": 820, "height": 700})
+    page = browser.new_page(viewport={"width": 1280, "height": 850})
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("request", lambda r: errors.append(r.url[:80]) if r.url.startswith("http") else None)
@@ -21,41 +24,91 @@ with sync_playwright() as pw:
 
     def check():
         page.wait_for_function("document.body.dataset.ready==='yes'", timeout=15000)
-        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>r(true)))")
         assert not errors, errors
 
+    def change(id, value):
+        page.evaluate(
+            """([id,value]) => {
+          const el=document.getElementById(id);el.value=value;
+          el.dispatchEvent(new Event('change'));
+        }""",
+            [id, value],
+        )
+        check()
+
+    def click(selector):
+        page.locator(selector).evaluate("el=>el.click()")
+        check()
+
     check()
-    for split in ("random", "time"):
-        page.locator("#split [data-key=" + split + "]").evaluate("el=>el.click()")
-        check()
+    if tensors:
+        assert page.inner_text("#r10") == "44.76%"
+        click("#split [data-key=strict]")
+        assert page.inner_text("#r10") == "16.10%" and "+86 B" in page.inner_text("#cost")
+        for metric in ["net_B", "gpu_ms", "event_bits", "r10"]:
+            change("metric", metric)
+        for mode in ("train", "test", "hit", "miss", "drop", "gain"):
+            change("links", mode)
+        click("#example")
+        page.wait_for_selector("#compare b")
+        assert page.locator("#compare b").count() == 7
+        click("#compare summary")
+        assert page.locator("#compare details button").count() == 10
+        click("#compare details button:first-of-type")
+        click("#ic-close")
+        change("links", "top")
+        assert "2,730" in page.inner_text("#legend")
+        click("#example")
+        page.wait_for_selector("#compare b")
+        click("#ic-close")
+        change("links", "test")
+    seen = 0
+    for split in list(tensors) or ["random", "time"]:
+        click("#split [data-key=" + split + "]")
         for seed in ("42", "43", "44"):
-            page.select_option("#seed", seed)
-            check()
-            for k, run in data[split]["seeds"][seed].items():
-                page.locator("#choices [data-key=" + k + "]").evaluate("el=>el.click()")
-                check()
-                assert f'{run["r10"]:.2%}' in page.inner_text("#desc"), k
-                assert (
-                    page.evaluate(
-                        "document.querySelector('canvas').getContext('webgl2').getError()"
+            change("seed", seed)
+            tested = set()
+            groups = ["tensor", "ablation"] if tensors else []
+            if split != "strict":
+                groups.append("classic")
+            for mode in groups:
+                if tensors:
+                    change("series", mode)
+                ds = legacy if mode == "classic" else tensors
+                keys = page.locator("#choices button").evaluate_all("a=>a.map(b=>b.dataset.key)")
+                for key in keys:
+                    if key in tested:
+                        continue
+                    click('#choices [data-key="' + key + '"]')
+                    run = ds[split]["seeds"][seed][key]
+                    assert f'{run["r10"]:.2%}' in page.inner_text("#desc"), (split, key, seed)
+                    assert (
+                        page.evaluate(
+                            "document.querySelector('canvas').getContext('webgl2').getError()"
+                        )
+                        == 0
                     )
-                    == 0
-                )
-            print(split, seed, "OK", flush=True)
-    page.select_option("#display", "exact")
-    for mode in ("test", "hit", "miss", "train"):
-        page.select_option("#links", mode)
-        check()
-        print(page.inner_text("#legend"), flush=True)
-    page.select_option("#links", "test")
-    page.locator("#example").evaluate("el=>el.click()")
-    page.wait_for_selector("#compare b")
-    assert page.locator("#compare b").count() == 8
-    page.locator("#ic-close").evaluate("el=>el.click()")
-    page.locator("#axis-comm").evaluate("el=>el.click()")
+                    tested.add(key)
+                    seen += 1
+            expected = set(legacy[split]["seeds"][seed]) if split != "strict" else set()
+            if tensors:
+                expected.update(tensors[split]["seeds"][seed])
+            assert tested == expected, (tested, expected)
+            print(split, seed, len(tested), "OK", flush=True)
+    change("display", "exact")
+    click("#axis-comm")
     page.fill("#search-input", "1710.06333")
     page.click(".search-item")
     page.wait_for_selector('a[href="https://arxiv.org/abs/1710.06333"]')
+    click("#ic-close")
+    page.set_viewport_size({"width": 390, "height": 780})
+    page.reload()
+    check()
+    assert page.locator("#lab.collapsed").count() == 1
+    page.click("#fold")
+    assert page.evaluate("document.getElementById('lab').getBoundingClientRect().right<innerWidth")
+    page.click("#example")
+    page.wait_for_selector("#compare b")
     assert not errors, errors
-    print("PASS", page.inner_text("#ic-title"))
+    print("PASS", seen, "model/split/seed combinations", flush=True)
     browser.close()
