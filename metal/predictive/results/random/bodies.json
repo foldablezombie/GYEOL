@@ -1,0 +1,152 @@
+[
+  {
+    "seed": 42,
+    "model": "A",
+    "bytes": 143354159
+  },
+  {
+    "seed": 42,
+    "model": "B",
+    "bytes": 138459989
+  },
+  {
+    "seed": 42,
+    "model": "C",
+    "bytes": 136554230
+  },
+  {
+    "seed": 42,
+    "model": "D",
+    "bytes": 141767662
+  },
+  {
+    "seed": 42,
+    "model": "E",
+    "bytes": 136355788
+  },
+  {
+    "seed": 42,
+    "model": "F",
+    "bytes": 136385670
+  },
+  {
+    "seed": 42,
+    "model": "mera2",
+    "bytes": 141485832
+  },
+  {
+    "seed": 42,
+    "model": "hierarchy",
+    "bytes": 141400875
+  },
+  {
+    "seed": 42,
+    "model": "Z",
+    "bytes": 142397342
+  },
+  {
+    "seed": 42,
+    "model": "late",
+    "bytes": 136373006
+  },
+  {
+    "seed": 43,
+    "model": "A",
+    "bytes": 143354159
+  },
+  {
+    "seed": 43,
+    "model": "B",
+    "bytes": 138470872
+  },
+  {
+    "seed": 43,
+    "model": "C",
+    "bytes": 136554230
+  },
+  {
+    "seed": 43,
+    "model": "D",
+    "bytes": 141793516
+  },
+  {
+    "seed": 43,
+    "model": "E",
+    "bytes": 136337739
+  },
+  {
+    "seed": 43,
+    "model": "F",
+    "bytes": 136379515
+  },
+  {
+    "seed": 43,
+    "model": "mera2",
+    "bytes": 141533849
+  },
+  {
+    "seed": 43,
+    "model": "hierarchy",
+    "bytes": 141421590
+  },
+  {
+    "seed": 43,
+    "model": "Z",
+    "bytes": 142379291
+  },
+  {
+    "seed": 43,
+    "model": "late",
+    "bytes": 136379603
+  },
+  {
+    "seed": 44,
+    "model": "A",
+    "bytes": 143354159
+  },
+  {
+    "seed": 44,
+    "model": "B",
+    "bytes": 138462295
+  },
+  {
+    "seed": 44,
+    "model": "C",
+    "bytes": 136554230
+  },
+  {
+    "seed": 44,
+    "model": "D",
+    "bytes": 141803354
+  },
+  {
+    "seed": 44,
+    "model": "E",
+    "bytes": 136395070
+  },
+  {
+    "seed": 44,
+    "model": "F",
+    "bytes": 136384523
+  },
+  {
+    "seed": 44,
+    "model": "mera2",
+    "bytes": 141468392
+  },
+  {
+    "seed": 44,
+    "model": "hierarchy",
+    "bytes": 141413389
+  },
+  {
+    "seed": 44,
+    "model": "Z",
+    "bytes": 142368464
+  },
+  {
+    "seed": 44,
+    "model": "late",
+    "bytes": 136381480
+  }
+]

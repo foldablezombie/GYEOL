@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" font-family="Arial, sans-serif">
+<title>Model E compared with each alternative. Positive favors E. Source bootstrap 95% intervals.</title>
+<rect width="1080" height="490" fill="#f8fafc" rx="14"/>
+<text x="24" y="36" font-size="23" text-anchor="start" fill="#182b44" font-weight="700">Model E vs. each reference</text>
+<path d="M694 29 L718 29" stroke="#006aa5" stroke-width="4" fill="none"/>
+<text x="726" y="35" font-size="17" text-anchor="start" fill="#006aa5" font-weight="600">Random pairs</text>
+<path d="M874 29 L898 29" stroke="#c04c17" stroke-width="4" fill="none"/>
+<text x="906" y="35" font-size="17" text-anchor="start" fill="#c04c17" font-weight="600">Time split</text>
+<text x="24" y="80" font-size="16" text-anchor="start" fill="#182b44" font-weight="700">Reference</text>
+<rect x="12" y="111" width="1056" height="52" fill="#edf2f7"/>
+<text x="24" y="143" font-size="16" text-anchor="start" fill="#182b44" font-weight="400">C   Address only</text>
+<text x="24" y="196" font-size="16" text-anchor="start" fill="#182b44" font-weight="400">D   Space only</text>
+<rect x="12" y="217" width="1056" height="52" fill="#edf2f7"/>
+<text x="24" y="249" font-size="16" text-anchor="start" fill="#182b44" font-weight="400">B   Previous engine</text>
+<text x="24" y="302" font-size="16" text-anchor="start" fill="#182b44" font-weight="400">F   Address + mera2</text>
+<rect x="12" y="323" width="1056" height="52" fill="#edf2f7"/>
+<text x="24" y="355" font-size="16" text-anchor="start" fill="#182b44" font-weight="400">mera2</text>
+<text x="24" y="408" font-size="16" text-anchor="start" fill="#182b44" font-weight="400">Hierarchical MDL</text>
+<text x="400" y="80" font-size="18" text-anchor="middle" fill="#182b44" font-weight="700">Recall@10 change (pp)</text>
+<path d="M220.0 109 L220.0 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="220.0" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">-5</text>
+<path d="M308.0 109 L308.0 429" stroke="#536679" stroke-width="1.6" fill="none"/>
+<text x="308.0" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">0</text>
+<path d="M396.0 109 L396.0 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="396.0" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">5</text>
+<path d="M484.0 109 L484.0 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="484.0" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">10</text>
+<path d="M572.0 109 L572.0 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="572.0" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">15</text>
+<path d="M458.67 129 L551.7 129" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="503.98" cy="129" r="5" fill="#006aa5"/>
+<path d="M248.11 145 L294.51 145" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="271.65" cy="145" r="5" fill="#c04c17"/>
+<path d="M445.04 182 L540.17 182" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="491.45" cy="182" r="5" fill="#006aa5"/>
+<path d="M324.06 198 L358.18 198" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="341.31" cy="198" r="5" fill="#c04c17"/>
+<path d="M345.26 235 L431.24 235" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="387.02" cy="235" r="5" fill="#006aa5"/>
+<path d="M318.3 251 L364.42 251" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="342.69" cy="251" r="5" fill="#c04c17"/>
+<path d="M280.01 288 L341.52 288" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="310.5" cy="288" r="5" fill="#006aa5"/>
+<path d="M282.62 304 L322.26 304" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="302.47" cy="304" r="5" fill="#c04c17"/>
+<path d="M292.13 341 L386.33 341" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="338.43" cy="341" r="5" fill="#006aa5"/>
+<path d="M328.05 357 L365.18 357" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="346.27" cy="357" r="5" fill="#c04c17"/>
+<path d="M409.03 394 L512.41 394" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="460.32" cy="394" r="5" fill="#006aa5"/>
+<path d="M328.05 410 L365.18 410" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="346.27" cy="410" r="5" fill="#c04c17"/>
+<text x="839" y="80" font-size="18" text-anchor="middle" fill="#182b44" font-weight="700">Bits saved per target</text>
+<path d="M659.0 109 L659.0 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="659.0" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">-0.5</text>
+<path d="M717.67 109 L717.67 429" stroke="#536679" stroke-width="1.6" fill="none"/>
+<text x="717.67" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">0</text>
+<path d="M776.33 109 L776.33 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="776.33" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">0.5</text>
+<path d="M835.0 109 L835.0 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="835.0" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">1</text>
+<path d="M893.67 109 L893.67 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="893.67" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">1.5</text>
+<path d="M952.33 109 L952.33 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="952.33" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">2</text>
+<path d="M1011.0 109 L1011.0 429" stroke="#ced8e3" stroke-width="1" fill="none"/>
+<text x="1011.0" y="103" font-size="14" text-anchor="middle" fill="#182b44" font-weight="400">2.5</text>
+<path d="M769.56 129 L786.61 129" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="778.13" cy="129" r="5" fill="#006aa5"/>
+<path d="M675.96 145 L702.25 145" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="688.85" cy="145" r="5" fill="#c04c17"/>
+<path d="M919.28 182 L971.52 182" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="945.62" cy="182" r="5" fill="#006aa5"/>
+<path d="M876.04 198 L988.95 198" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="936.09" cy="198" r="5" fill="#c04c17"/>
+<path d="M856.56 235 L908.52 235" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="882.61" cy="235" r="5" fill="#006aa5"/>
+<path d="M735.8 251 L840.49 251" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="789.42" cy="251" r="5" fill="#c04c17"/>
+<path d="M692.88 288 L710.1 288" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="701.55" cy="288" r="5" fill="#006aa5"/>
+<path d="M731.86 304 L763.43 304" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="747.44" cy="304" r="5" fill="#c04c17"/>
+<path d="M865.49 341 L916.68 341" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="890.52" cy="341" r="5" fill="#006aa5"/>
+<path d="M799.73 357 L911.8 357" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="856.99" cy="357" r="5" fill="#c04c17"/>
+<path d="M910.29 394 L972.44 394" stroke="#006aa5" stroke-width="3" fill="none"/>
+<circle cx="940.82" cy="394" r="5" fill="#006aa5"/>
+<path d="M799.73 410 L911.8 410" stroke="#c04c17" stroke-width="3" fill="none"/>
+<circle cx="856.99" cy="410" r="5" fill="#c04c17"/>
+<text x="24" y="466" font-size="16" text-anchor="start" fill="#465a70" font-weight="400">Positive values favor E. Lines show paired 95% bootstrap intervals over citing papers.</text>
+</svg>

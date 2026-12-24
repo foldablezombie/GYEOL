@@ -9,6 +9,7 @@
 
 # Compiled C++ binaries
 sim_cosmic_3d
+/sim_metal_3d
 build_octree_3d
 compute_morph_3d
 compute_insights_3d

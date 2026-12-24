@@ -8,21 +8,40 @@
 
 ---
 
+## 개발을 이어받을 때
+
+[계층형 조건부 압축 엔진](./metal/residual/README.md)은 독립 실행형 Metal 실험입니다. 기존 MDL의 시드별 트리를 읽어 깊이 20, 23, 논문 순으로 갱신합니다. [100만 편 결과](./README.md#hierarchy)에서 직접 인용 @10은 독립 초기화 16.60%, 결합 초기화 33.46%였습니다. 결합 초기화에는 기존 지도가 두 개 필요합니다. 지도와 별개로 저장 비용은 16개 조합에서 검사합니다. 시드별 선택 파일은 인용망을 복원하며 논문별 16비트 지도는 따로 보관합니다.
+
+[압축 기반 Metal 실험](./metal/MDL_RESULTS.md)에서 `metal_mdl`은 세 시드 모두 1차원과 L0 갱신 전 배치를 선택했습니다. `metal_mdl_fixed`는 3차원에서 직접 인용 @10이 29.97%였지만 분야 거리비는 0.9974였습니다. [재현 절차](./metal/MDL.md)는 학습한 친화도, 탐색, 복호와 세 시드 대조군을 포함합니다.
+
+**공개 지도는 `mera2`를 유지합니다.** [질량·계량 비교](./metal/GEOMETRY_RESULTS.md)에서 직접 인용 @10은 `mera2`(10.70%), 분야 거리비는 A(2.5888)가 가장 높았습니다. Metal에서는 C의 직접 인용 @10이 9.31%, D는 9.30%였습니다. 두 조건의 순서는 시드에 따라 달라졌습니다. 실험 A와 CPU 대조군은 각 시드에서 이전 실험과 동일한 좌표를 재현했습니다.
+
+| 작업 | 시작점 | 확인할 사항 |
+|---|---|---|
+| 공개 지도 열기·재생성 | [빠른 시작](./README.md#quickstart) · [기존 CPU 파이프라인](#cpu-build) | `data/`의 공개 옥트리와 실험 출력을 분리합니다. |
+| 실험 입력 복원 | [OpenAlex 수집](./README.md#build) · [검증한 입력](./metal/results/openalex-1m-input.json) | 100만 ID, 무방향 간선 16,558,609개, 활성 정점 951,545개, 분류 가능 951,108개입니다. |
+| 실행 결과 대조 | [Metal 빌드와 실행](./metal/README.md#run) · [밀도장과 엔트로피 결과](./metal/FIELD_RESULTS.md) | `mera2`와 Metal 네 조건을 시드 42·43·44로 비교했습니다. |
+| 새 운동 법칙 검토 | [수식과 가정](./ROADMAP.md#metric) · [다음 개발 순서](#next) | [Metal 네 조건](./metal/README.md#geometry-run)을 두 해상도에서 모두 실행할 수 있습니다. |
+| 인용망 압축 분석 | [계산 방법과 집계표](./metal/COMPRESSION.md) · [모형 선택 가설](./ROADMAP.md#compression) | [Metal MDL](./metal/MDL.md)은 기록 길이로 배치를 선택합니다. [세 모델의 조건부 기여도](./metal/MDL_RESULTS.md)를 확인합니다. |
+
 ## 1. 프로젝트 개요 및 핵심 철학
 
 - **ArithField**는 산술적 구조와 벡터·텐서 기하를 결합해 그래프를 3차원에 배치합니다. 현재 응용 사례는 OpenAlex 논문 **100만 편**을 옥트리 스트리밍과 WebGL2로 탐색하는 인용 지도입니다.
-- **절대 원칙 (코드·수식 설계 기준)**:
-  1. **외부 라벨 0%**: `Louvain`·`dom`·`fld` 라벨은 물리 법칙, `adelic_q`, 옥트리 승격, 구조·도약 지표에 넣지 않습니다(오직 사후 검증·시각화 색상·UI 표시용).
-  2. **무난수(결정론)**: 시뮬레이터에서 `<random>`/`mt19937`을 완전히 제거했고, 초기 구면·`L1→L0` 분리·지터·고아 헤일로 모두 단일 `R₃` 저불일치 수열(`x⁴ = x + 1`, `φ₃ ≈ 1.220744`)을 씁니다.
-  3. **하나의 기하량이 끝까지 관통**: 한 번의 이웃 누적합에서 나온 `τ_u → T_u · G_u`가 물리 법칙(`μ`, 리만 측지선), 관측 불변량(`q`, `Φ_log`), 옥트리 스트리밍, 구조 필터(`Westin`, `FA`), 이종 도약(`Nov_geom`)을 모두 관통합니다.
-  4. **수식은 엔진에, 질문은 표면에, 근거는 카드에**: 내부 수식을 일반인에게 그대로 노출하지 않고, 직관적 질문형 버튼 + `①~⑤` 캔버스 핀 + 접이식 `지표 상세 ▸`로 양립시킵니다.
-  5. **정직한 감사 게이트**: 아이디어가 그럴싸해도 반드시 `100만` 편 실제 데이터로 유한차분(FD)/상관/Top-10 오탐을 먼저 검증하고, 실패하면 UI·물리에서 과감히 제외합니다.
+- **설계와 검증 원칙**
+  1. **분야 라벨 사용 범위**　`Louvain`·`dom`·`fld`는 사후 검증, 지도 색상과 UI 표시에만 사용합니다. 물리 법칙, `adelic_q`, 옥트리 승격과 구조·도약 지표에는 사용하지 않습니다.
+  2. **초기 배치와 대조군**　초기 구면, L1에서 L0로 복원할 때의 미세 변위와 고립점 배치에는 `R₃` 저불일치 수열(`x⁴ = x + 1`, `φ₃ ≈ 1.220744`)을 씁니다. 주소를 섞는 대조군과 평가 표본 추출에는 시드를 기록합니다.
+  3. **물리와 관측량의 구분**　공개 지도의 `mera2`는 국소 응력 텐서를 운동과 형태 분류에 활용합니다. Metal 실험은 산술 주소의 공유 깊이에서 간선 친화도를 얻고, 이웃의 상대 운동을 결합하는 계량을 풉니다. 현재 지도 카드의 수치는 기존 배치에서 계산했습니다.
+  4. **지도에서 근거 제시**　질문형 버튼으로 탐색 목적을 선택하고, 캔버스의 번호 핀과 논문 카드의 `지표 상세 ▸`에서 결과와 계산 근거를 확인할 수 있게 합니다.
+  5. **검증 순서**　작은 그래프에서 수식과 수치 오차를 확인하고, 99,000편에서 계산 경로를 점검한 뒤 100만 편에서 여러 시드를 비교합니다. 지도에 노출할 지표는 실제 상위 결과의 오탐도 검토합니다.
 
 ---
 
 ## 2. 디렉터리 구조 및 용량
 
-- **ArithField 프로젝트 루트** (`.`, 원본 데이터 포함 시 약 `557M`)
+- **실험 경로**
+  - [인용 수집](./fetch_openalex.py)과 [그래프 생성](./build_openalex.py)으로 `data-local/openalex/graph/`를 구성합니다. 재수집한 인용 관계는 배포 시점의 그래프와 다를 수 있습니다. [입력 비교와 CPU 산술 실험](./OPENALEX_EXPERIMENT.md)
+  - [Metal 엔진](./metal/README.md)과 [실행 스크립트](./compare_mera2.py)가 생성하는 좌표, 에너지 기록과 설정은 `data-local/` 아래 별도 실험 폴더에 둡니다. [입력 정보와 실험 집계](./metal/results/)는 문서에서 참조합니다.
+- **기존 CPU 파이프라인** (아래 용량과 시간은 원본을 보유한 환경의 기록)
   - `sim_cosmic_3d.cpp` / `sim_cosmic_3d` (`171K` / `340K`) — 3D 물리 시뮬레이터 (`mera2` 모드, `~200.8s`)
   - `build_octree_3d.cpp` / `build_octree_3d` (`21K` / `77K`) — Octree v3 가산 타일 패커 (`~0.20s`, `octree_tiles.bin` `19.10 MB`)
   - `compute_morph_3d.cpp` / `compute_morph_3d` (`8.4K` / `57K`) — `T_u` 고유값 Westin (2002) 구조·`FA` 사이드카 생성기
@@ -31,14 +50,16 @@
   - `neighbors_3d.cpp` / `neighbors_3d` (`7.3K` / `56K`) — `mmap` 기반 이웃 조회 (2D 의존성 0)
   - `server_3d.py` (`28K`) — 독립 HTTP + `HTTP 206` 범위 서버 (`port 8768`, `/octree` → `/?stream=1`, `/api/titles_idx` 포함)
   - `index.html` (`266K`) — 통합 WebGL2 뷰어 (`/` 전체 1M 적재, `/?stream=1` 옥트리 스트리밍 + 4목적 탐색 UX)
-  - `data/` (`556M`)
+  - 전체 재생성 작업 폴더 (당시 약 `556M`)
     - 읽기 전용 원본: `nodes.bin` (`23M`), `adj.bin` (`134M`), `observers.bin` (`12M`), `eff_res.bin` (`7.6M`), `louvain.bin` (`3.8M`), `louvain_meta.json` (`6.5K`), `meta_app.json` (`274K`), `meta.sqlite` (`334M`)
     - 생성 산출물: `coords_3d.bin` (`11M`), `edges_3d.bin` (`2.0M`), `density_3d.bin` (`32K`), `meta_3d.json` (`2.3K`), `morph_3d.bin` (`977K`), `insights_3d.bin` (`7.6M`), `octree/`
-- 원본 데이터는 `data-local/`에 따로 보관합니다. API 키와 원본 데이터는 버전 관리에서 제외합니다.
+- **배포용 `data/`**에는 `oa_ids.bin`, 옥트리, 사이드카와 정적 검색 자료가 있습니다. 전체 인접 목록 `adj.bin`, 정점 정보 `nodes.bin`과 검색 DB `meta.sqlite`는 별도로 준비해야 합니다. API 키와 `data-local/`은 버전 관리에서 제외합니다.
 
 ---
 
-## 3. 살아 있는 핵심 수식 (전체 파이프라인)
+## 3. 공개 지도의 수식과 관측량
+
+이 절은 배포 당시 `mera2`와 보조 파일 생성 과정을 설명합니다. 재수집한 그래프를 쓰는 실험의 정점 수와 점수는 [Metal 실험 기록](./metal/FIELD_RESULTS.md)을 기준으로 확인하세요. [Metal의 에너지와 계량](./README.md#pullback)은 별도로 정리했습니다.
 
 ### (1) 물리 시뮬레이션 (`sim_cosmic_3d.cpp`, `mera2`)
 - **2계층 MERA + Disentangler + `Morton3D gap-varint`**: `L0(951,533, 3,312만 간선) → L1(242,676, 796만 간선)`, `L1 ≡ L0` 단일 물리 법칙(`fixed_p1=true`, `p2_end`/`d/160` 상전이 제거).
@@ -75,9 +96,9 @@
 
 ---
 
-## 4. 여태까지의 의사결정 흐름 (기각·제거·개선 이력)
+## 4. 기존 지도 개발 당시의 의사결정
 
-1. **물리 엔진 안정화 및 승격**: 조석 수반 `FD ratio` 음수 버그 수정, `<random>` 제거(`R₃`), `L1≡L0`, 단위 배수 `1.0`, `A10` Verlet 프로모션. CPU `B2_B_EVENTS`는 `+45s` 비용 대비 이득 작아 **Metal GPGPU 병렬화 시점으로 보류**.
+1. **물리 엔진 안정화 및 승격**: 조석 수반 `FD ratio` 음수 버그 수정, `<random>` 제거(`R₃`), `L1≡L0`, 단위 배수 `1.0`, `A10` Verlet 프로모션. CPU `B2_B_EVENTS`는 `+45s` 비용 대비 이득 작아 보류했습니다. 현재 Metal 엔진은 산술 풀백 운동을 구현했습니다. `B2_B_EVENTS`의 가속 효과는 미검증입니다.
 2. **디스크 정리**: 2D·중복·실험 데이터 정리(`1.30 GB real → 578 MB`, `-55.6%`).
 3. **UI 불필요 요소 제거**: `성운` 레이마칭(`-139`줄), `옥트리` 디버그 박스(`-82`줄) 삭제, `◎ 초기화`를 원점 `(0,0,0)`으로 단순화, 접이식 우상단 알약 버튼화, **보이는 별 전용 피킹**(`streamLoadedMask` 1 MB), `경계 다리` 브레드크럼 실시간 표시 수(`· X / 600편 표시`).
 4. **기각된 학술 지표 (절대 무검증 재도입 금지)**:
@@ -101,12 +122,12 @@
 - `adj.bin`: 16B `<IIQ` + `(n+1)` u64 offsets + `2*n_undir` u32 CSR (무방향).
 - `meta.sqlite`: `papers(oa_id, idx, title, authors, year, cited, fwci, dom, fld, sf, topic, layer)`, FTS5 `papers_fts`, 인덱스 `idx_papers_idx`·`idx_papers_topic`.
 
-### 실행 중인 HTTP API (`server_3d.py`, port `8768`)
+### 원본 자료가 있는 개발 환경의 HTTP API (`server_3d.py`, port `8768`)
 - `/api/octree/manifest`, `/api/octree/pack` (`HTTP 206`), `/api/octree/bridges` (상위 600 + 250 분과 중심)
 - `/api/data/{meta_3d.json, coords_3d.bin, nodes.bin, density_3d.bin, edges_3d.bin, morph_3d.bin, insights_3d.bin, louvain_meta.json}`
 - `/api/titles` (`oa_id` 최대 40건), `/api/titles_idx` (`idx` 최대 40건 + `year`, `cited`), `/api/neighbors_idx`, `/api/paper_pos`, `/api/search`, `/api/topic_ids`
 
-### 검증된 최신 라이브 결과 (`http://127.0.0.1:8768/?stream=1&v=pure_pins`)
+### 기존 지도에서 확인한 표시 결과 (`http://127.0.0.1:8768/?stream=1&v=pure_pins`)
 - 콘솔·WebGL·HTTP 오류 `0`, `47–57 fps` (최종 `51 fps`), `전체 우주` 기본 정제 `153,753편 표시 중`.
 - `대표 핵심` (`11,715`): *Random Forests*, *Scikit-learn*, *GLOBOCAN 2020*, *Deep learning*, *XGBoost*
 - `분야 연결` (`47,931`): *VMD*, *SHELX*, *SHELX-90*, *SPH*, *Louvain*
@@ -116,7 +137,11 @@
 
 ---
 
-## 6. 표준 실행·재생성 명령
+<a id="cpu-build"></a>
+
+## 6. 기존 CPU 지도 재생성 명령
+
+아래 명령은 전체 원본과 보조 자료가 있는 작업 폴더에서 사용합니다. 출력은 같은 폴더에 덮어씁니다. OpenAlex 재수집만으로는 검색 DB와 기존 보조 파일이 생성되지 않습니다. 두 엔진의 비교에는 [별도 실험 명령](./metal/README.md#run)을 사용하세요.
 
 ```bash
 # 원본 그래프와 meta.sqlite를 data-local/에 준비한 뒤 프로젝트 루트에서 실행
@@ -139,10 +164,32 @@ python3 -u server_3d.py --data "$DATA" --port 8768
 
 ---
 
-## 7. 알려진 소소한 한계 및 다음 작업 후보
+<a id="next"></a>
+
+## 7. 질량과 계량 실험을 재현하고 이어가기
+
+### 실행과 검증
+
+1. [빌드와 실행 명령](./metal/README.md#geometry-run)에 따라 `./metal/build.sh`와 `metal/check.py`를 실행합니다. 실행마다 비어 있는 새 출력 경로를 지정합니다. 기존 공개 지도와 재수집 실험의 정점 순서를 섞지 마세요.
+2. [A–D의 수식](./ROADMAP.md#comparison)과 [GPU 구현](./metal/README.md#next-metric)을 확인합니다. `metal_field`(A), `metal_curvature`(B), `metal_strength`(C), `metal_strength_curvature`(D)는 모두 L1과 L0에서 밀도장을 켜고 $\theta=0$을 사용합니다. B·D의 관계 텐서 분모는 $q^2$, C·D의 위치 비용은 $d_i$입니다. 장의 원천은 항상 $d_i$입니다.
+3. [집계 도구](./metal/summarize.py)의 `--geometry --check-ties`로 질량·계량 네 조합을 확인합니다. `--factorial`은 선행 밀도장·엔트로피 실험용입니다. 두 설계 모두 `mera2`를 포함합니다. 같은 시드의 A–D에서는 L1 초기 인력과 장 에너지가 일치합니다. 계량의 행렬식과 L0의 초기 위치는 달라질 수 있습니다.
+4. [99,000편](./metal/results/geometry-99k.csv)은 시드 42에서 실행 경로를 확인한 기록입니다. [100만 편](./metal/results/geometry-1m.csv)은 L1 80회와 L0 100회를 시드 42·43·44로 비교한 결과입니다. [시간 비교](./metal/results/geometry-60s.csv)는 별도 시드 42 실험입니다. `budget`과 `time_limit`은 평형 판정이 아닙니다.
+5. `--compression`과 `--depths`를 함께 지정해 무방향 간선 조합 수에서 추정한 기록 길이와 실제 직렬화한 바이트 수를 구합니다. [부호 형식과 복원 검사](./metal/COMPRESSION.md#stream)에 두 기준을 정리했습니다. 입력 CSR과 좌표 해시를 보존하고 깊이별 결과에서 선택한 해상도를 확인합니다.
+
+### 다음 검증
+
+- 실제 주소·단위 친화도·섞은 주소를 같은 밀도장과 질량에서 비교합니다. `metal_plain`과 `metal_shuffle`은 밀도장을 끄므로 [직접 실행](./metal/README.md#next-metric)에서 친화도만 바꿉니다. 관계 텐서를 제거한 경우와 축약 단계에서 대표 논문 수를 위치 비용으로 적용한 경우도 분리합니다.
+- 검증용 인용 간선은 축약 트리를 만들기 전에 제외합니다. 직접 인용 @10, 같은 분야 @10, 분야 거리비, 인용 길이비, 두 종류의 기록 길이와 계산 비용을 시드별로 봅니다. 국소 인용 보존과 전역 분야 분리가 한 배치에서 여러 시드에 걸쳐 함께 개선돼야 공개 지도 교체를 검토합니다.
+
+### 압축과 대규모 계산
+
+- [압축 분석](./metal/COMPRESSION.md)에서 무방향 인용망의 추정 기록 길이는 연결 수 구간만 사용했을 때보다 `mera2`에서 18.68%, `metal_field`에서 15.18% 줄었습니다. [후속 실험](./metal/MDL_RESULTS.md)에서는 모형, 주소와 좌표, 남은 간선을 함께 기록하는 비용을 비교했습니다. 친화도의 지수와 상대 길이는 다른 인용망에서도 검증합니다.
+- [전체 OpenAlex 확장](./ROADMAP.md#implementation)에서는 원본 유방향 인용, 저장용 압축 간선, GPU용 양방향 CSR, 웹용 타일을 분리합니다. 현재 정점 번호 27비트, 오프셋 32비트의 한계를 고려해 블록별 인덱스를 시험합니다. 경계 간선과 원거리 장이 보존되는지 작은 전체 계산과 대조합니다.
+
+## 8. 지도 탐색 및 기존 CPU 엔진의 남은 작업
 
 - **3D `①~⑤` 번호 핀 겹침**: `이종 융합` 초기 각도에서 `3`번(`TMVA`)이 `2`번(`CMS`) 뒤에 가려질 수 있음 → 화면 좌표 기준 최소 반경 충돌 회피(약간의 스프링 오프셋) 추가 가능.
 - **이웃 목록의 시간 축 분리**: `#info-card`는 현재 `직접 인용 이웃` / `동시인용 이웃`으로 나뉘어 있음 → `Connected Papers`처럼 발행 연도 기준 `선행 연구(과거)` / `후속 연구(미래)`로 분리하면 계보 직관성이 더 좋아짐.
 - **연도 히스토그램 브러싱 바**: `insights_3d.bin`에 이미 모든 `year`가 있으므로 하단 미니 타임라인 스크러버 추가 가능.
 - **기본 `/` 뷰어 동기화**: 4목적 탐색 UX·사이드카는 현재 `/?stream=1` 전용이며 `/` 전체 적재 모드는 기존 그대로 유지됨.
-- **Metal GPGPU 병렬화**: 보류된 `B2_B_EVENTS`와 `sim_cosmic_3d` 가속 시, `gap-varint` 대신 비압축 CSR(`~132 MB`) + `float4` 정점 + Kahan/Neumaier 합산 사용 권장(Metal은 빠른 네이티브 `fp64` 미지원).
+- **기존 `mera2` 가속**　응력·조석·관성까지 같은 물리식을 유지하는 GPU 이식은 별도 과제입니다. 좌표와 힘을 동일 입력에서 대조해야 장치에 따른 가속비를 평가할 수 있습니다.

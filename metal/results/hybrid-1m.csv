@@ -1,0 +1,2 @@
+seed,mode,seconds,eligible,ratio,field_at_10,edge_at_10,cutoff_ties,coords_sha256,edge_length_ratio,L1_steps,L1_initial,L1_final,L1_max_residual,L0_steps,L0_initial,L0_final,L0_max_residual
+42,metal_fine,77.228,951108,2.1335655234251574,0.34807,0.004885,0.0018,769923234323753a849a7acc7725302f6be911c787288e90944cb667e83ff95b,0.1697701,,,,,100,2490719.35194,95245.162693,9.99053930942e-05

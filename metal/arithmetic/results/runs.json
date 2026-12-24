@@ -1,0 +1,1819 @@
+{
+  "42": {
+    "baseline": {
+      "tree": 0.7634067920000001,
+      "hierarchy": 0.920127166,
+      "mera2": 1.138528791
+    },
+    "text": {
+      "cap": 7,
+      "mode": 1,
+      "setup": 0.408488083,
+      "dim": {
+        "1": {
+          "nll_error": 2.7347793926065e-07,
+          "step_error": 1.1414616807314815e-07,
+          "steps": 32,
+          "initial": 55170.1411078,
+          "final": 48994.1424952,
+          "device": "Apple A18 Pro",
+          "gpu": 0.12254,
+          "bytes": 33647652,
+          "wall": 0.6722585830000001
+        },
+        "2": {
+          "nll_error": 3.13461580500846e-07,
+          "step_error": 4.0005341002402606e-07,
+          "steps": 32,
+          "initial": 54524.9859512,
+          "final": 46596.4394642,
+          "device": "Apple A18 Pro",
+          "gpu": 0.130373,
+          "bytes": 33647652,
+          "wall": 0.22640954200000007
+        },
+        "3": {
+          "nll_error": 2.833993010235883e-07,
+          "step_error": 2.449925336489578e-07,
+          "steps": 32,
+          "initial": 54041.8670578,
+          "final": 45730.3278632,
+          "device": "Apple A18 Pro",
+          "gpu": 0.0830212,
+          "bytes": 33647652,
+          "wall": 0.14840354200000005
+        }
+      }
+    },
+    "graph": {
+      "cap": 11,
+      "mode": 0,
+      "setup": 0.9051312090000001,
+      "dim": {
+        "1": {
+          "nll_error": 1.983103941435392e-07,
+          "step_error": 3.7602462954478e-07,
+          "steps": 32,
+          "initial": 37389.189534,
+          "final": 34605.4939731,
+          "device": "Apple A18 Pro",
+          "gpu": 0.079469,
+          "bytes": 33647668,
+          "wall": 0.15147562499999978
+        },
+        "2": {
+          "nll_error": 1.9013365952164842e-07,
+          "step_error": 6.170786788217697e-07,
+          "steps": 32,
+          "initial": 37148.3550943,
+          "final": 33654.8613428,
+          "device": "Apple A18 Pro",
+          "gpu": 0.0856824,
+          "bytes": 33647668,
+          "wall": 0.14657354200000006
+        },
+        "3": {
+          "nll_error": 1.962692793939949e-07,
+          "step_error": 2.8031295163377656e-06,
+          "steps": 32,
+          "initial": 36955.5873649,
+          "final": 33287.2118077,
+          "device": "Apple A18 Pro",
+          "gpu": 0.0749855,
+          "bytes": 33647668,
+          "wall": 0.1301533749999999
+        }
+      }
+    },
+    "plain": {
+      "cap": 0,
+      "mode": 0,
+      "setup": 0.020761416000000033,
+      "dim": {
+        "3": {
+          "nll_error": 2.8968710116016346e-07,
+          "step_error": 2.642231080596247e-07,
+          "steps": 32,
+          "initial": 56679.2691917,
+          "final": 47630.1023486,
+          "device": "Apple A18 Pro",
+          "gpu": 0.0654216,
+          "bytes": 33647624,
+          "wall": 0.12344033399999965
+        }
+      }
+    },
+    "codec": {
+      "mera2": {
+        "bytes": {
+          "0": 9592,
+          "T": 13054,
+          "Z3": 10942,
+          "TZ3": 15337
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 9674,
+            "payload": 3380,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 6602,
+            "payload": 4340,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 12059,
+            "payload": 3278,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -4395,
+        "Z_given_T": -2283,
+        "seconds": 0.5690149580000001
+      },
+      "hierarchy": {
+        "bytes": {
+          "0": 9592,
+          "T": 13054,
+          "Z3": 10119,
+          "TZ3": 13989
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 9674,
+            "payload": 3380,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 5230,
+            "payload": 4889,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 10610,
+            "payload": 3379,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3870,
+        "Z_given_T": -935,
+        "seconds": 0.49072550000000037
+      },
+      "graph": {
+        "bytes": {
+          "0": 9592,
+          "T": 13054,
+          "Z1": 10219,
+          "TZ1": 13887,
+          "Z2": 10805,
+          "TZ2": 14528,
+          "Z3": 11411,
+          "TZ3": 15171
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 9674,
+            "payload": 3380,
+            "bits": 0
+          },
+          "Z1": {
+            "side": 5233,
+            "payload": 4986,
+            "bits": 3
+          },
+          "TZ1": {
+            "side": 10652,
+            "payload": 3235,
+            "bits": 3
+          },
+          "Z2": {
+            "side": 5977,
+            "payload": 4828,
+            "bits": 3
+          },
+          "TZ2": {
+            "side": 11418,
+            "payload": 3110,
+            "bits": 3
+          },
+          "Z3": {
+            "side": 6617,
+            "payload": 4794,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 12066,
+            "payload": 3105,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3760,
+        "Z_given_T": -2117,
+        "seconds": 1.0550494159999997
+      },
+      "text": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z1": 9975,
+          "TZ1": 13088,
+          "Z2": 10496,
+          "TZ2": 13629,
+          "Z3": 10797,
+          "TZ3": 13915
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z1": {
+            "side": 5261,
+            "payload": 4714,
+            "bits": 3
+          },
+          "TZ1": {
+            "side": 8569,
+            "payload": 4519,
+            "bits": 3
+          },
+          "Z2": {
+            "side": 5984,
+            "payload": 4512,
+            "bits": 3
+          },
+          "TZ2": {
+            "side": 9319,
+            "payload": 4310,
+            "bits": 3
+          },
+          "Z3": {
+            "side": 6382,
+            "payload": 4415,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 9699,
+            "payload": 4216,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3118,
+        "Z_given_T": -1328,
+        "seconds": 0.9968587080000004
+      },
+      "plain": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z3": 10908,
+          "TZ3": 14075
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 6386,
+            "payload": 4522,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 9706,
+            "payload": 4369,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3167,
+        "Z_given_T": -1488,
+        "seconds": 0.4735856250000001
+      },
+      "textMera": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z3": 10942,
+          "TZ3": 14187
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 6602,
+            "payload": 4340,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 9947,
+            "payload": 4240,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3245,
+        "Z_given_T": -1600,
+        "seconds": 0.5055125839999999
+      },
+      "textHierarchy": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z3": 10119,
+          "TZ3": 13313
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 5230,
+            "payload": 4889,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 8471,
+            "payload": 4842,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3194,
+        "Z_given_T": -726,
+        "seconds": 0.4251345000000004
+      }
+    },
+    "hierarchy": [
+      {
+        "level": "0",
+        "groups": "363",
+        "comparisons": "54",
+        "length": "2.58950558418e-06",
+        "step": "0",
+        "bits_per_swap": "2.57973779635e-06",
+        "dt": "0",
+        "rms": "0",
+        "relative_cg_residual": "0",
+        "damping": "0",
+        "metal_bytes": "61312"
+      },
+      {
+        "level": "0",
+        "groups": "363",
+        "comparisons": "54",
+        "length": "2.58950558418e-06",
+        "step": "1",
+        "bits_per_swap": "1.8918081979e-06",
+        "dt": "0.5",
+        "rms": "0.0370392537206",
+        "relative_cg_residual": "1.32481229778e-07",
+        "damping": "1.00000001169e-07",
+        "metal_bytes": "61312"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "157",
+        "length": "5.0725766414e-06",
+        "step": "0",
+        "bits_per_swap": "1.04672933688",
+        "dt": "0",
+        "rms": "0",
+        "relative_cg_residual": "0",
+        "damping": "0",
+        "metal_bytes": "63588"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "157",
+        "length": "5.0725766414e-06",
+        "step": "1",
+        "bits_per_swap": "0.922604396844",
+        "dt": "1",
+        "rms": "0.0682380617885",
+        "relative_cg_residual": "6.21349320921e-08",
+        "damping": "0.000506984477397",
+        "metal_bytes": "63588"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "157",
+        "length": "5.0725766414e-06",
+        "step": "2",
+        "bits_per_swap": "0.922484003055",
+        "dt": "1",
+        "rms": "0.00274682305924",
+        "relative_cg_residual": "9.90375001286e-08",
+        "damping": "0.000321275350871",
+        "metal_bytes": "63588"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3543",
+        "length": "0.011140352115",
+        "step": "0",
+        "bits_per_swap": "1.01162398444",
+        "dt": "0",
+        "rms": "0",
+        "relative_cg_residual": "0",
+        "damping": "0",
+        "metal_bytes": "429792"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3543",
+        "length": "0.011140352115",
+        "step": "1",
+        "bits_per_swap": "0.984117627447",
+        "dt": "0.0303620565683",
+        "rms": "0.124999996948",
+        "relative_cg_residual": "0.0563464032789",
+        "damping": "0.00302150868811",
+        "metal_bytes": "429792"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3543",
+        "length": "0.011140352115",
+        "step": "2",
+        "bits_per_swap": "0.957811126257",
+        "dt": "0.0315344855189",
+        "rms": "0.125000003398",
+        "relative_cg_residual": "0.0588195886437",
+        "damping": "0.00302276085131",
+        "metal_bytes": "429792"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3543",
+        "length": "0.011140352115",
+        "step": "3",
+        "bits_per_swap": "0.932603941575",
+        "dt": "0.0324690006673",
+        "rms": "0.125000003572",
+        "relative_cg_residual": "0.0587712928796",
+        "damping": "0.00303932046518",
+        "metal_bytes": "429792"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3543",
+        "length": "0.011140352115",
+        "step": "4",
+        "bits_per_swap": "0.909100126352",
+        "dt": "0.0323236323893",
+        "rms": "0.125000001616",
+        "relative_cg_residual": "0.0596459045738",
+        "damping": "0.00303739425726",
+        "metal_bytes": "429792"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3543",
+        "length": "0.011140352115",
+        "step": "5",
+        "bits_per_swap": "0.886886969751",
+        "dt": "0.032028477639",
+        "rms": "0.12500000378",
+        "relative_cg_residual": "0.0599516552758",
+        "damping": "0.00299408659339",
+        "metal_bytes": "429792"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3543",
+        "length": "0.011140352115",
+        "step": "6",
+        "bits_per_swap": "0.866142517357",
+        "dt": "0.0313931368291",
+        "rms": "0.125000002192",
+        "relative_cg_residual": "0.0622543327421",
+        "damping": "0.00291056302376",
+        "metal_bytes": "429792"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3543",
+        "length": "0.011140352115",
+        "step": "7",
+        "bits_per_swap": "0.846972713422",
+        "dt": "0.0305006150156",
+        "rms": "0.124999998346",
+        "relative_cg_residual": "0.0670722177536",
+        "damping": "0.00279876752757",
+        "metal_bytes": "429792"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3543",
+        "length": "0.011140352115",
+        "step": "8",
+        "bits_per_swap": "0.829517154548",
+        "dt": "0.0290787406266",
+        "rms": "0.125000001103",
+        "relative_cg_residual": "0.0734343996935",
+        "damping": "0.00267160311341",
+        "metal_bytes": "429792"
+      }
+    ]
+  },
+  "43": {
+    "baseline": {
+      "tree": 0.009454042000000218,
+      "hierarchy": 0.15100412500000004,
+      "mera2": 1.147066208
+    },
+    "text": {
+      "cap": 7,
+      "mode": 1,
+      "setup": 0.41223141699999966,
+      "dim": {
+        "1": {
+          "nll_error": 2.892816896389142e-07,
+          "step_error": 3.1532572297710004e-07,
+          "steps": 32,
+          "initial": 55144.1973088,
+          "final": 48826.7961684,
+          "device": "Apple A18 Pro",
+          "gpu": 0.150608,
+          "bytes": 33647652,
+          "wall": 0.2277268750000001
+        },
+        "2": {
+          "nll_error": 2.835625221106714e-07,
+          "step_error": 2.1426630844589845e-07,
+          "steps": 32,
+          "initial": 54369.2829041,
+          "final": 46620.4813361,
+          "device": "Apple A18 Pro",
+          "gpu": 0.106483,
+          "bytes": 33647652,
+          "wall": 0.1788053749999996
+        },
+        "3": {
+          "nll_error": 2.983886346630604e-07,
+          "step_error": 2.113468157149967e-07,
+          "steps": 32,
+          "initial": 53873.3194416,
+          "final": 45776.4350913,
+          "device": "Apple A18 Pro",
+          "gpu": 0.101429,
+          "bytes": 33647652,
+          "wall": 0.17750937499999964
+        }
+      }
+    },
+    "graph": {
+      "cap": 11,
+      "mode": 0,
+      "setup": 1.057187334,
+      "dim": {
+        "1": {
+          "nll_error": 2.00273343443939e-07,
+          "step_error": 4.377641572794744e-06,
+          "steps": 32,
+          "initial": 37289.5202135,
+          "final": 34516.7971567,
+          "device": "Apple A18 Pro",
+          "gpu": 0.0998045,
+          "bytes": 33647668,
+          "wall": 0.17770766699999996
+        },
+        "2": {
+          "nll_error": 2.0659152649434357e-07,
+          "step_error": 1.0969677509730172e-06,
+          "steps": 32,
+          "initial": 36960.4817343,
+          "final": 33515.0937319,
+          "device": "Apple A18 Pro",
+          "gpu": 0.109244,
+          "bytes": 33647668,
+          "wall": 0.18469737499999983
+        },
+        "3": {
+          "nll_error": 1.960109522415666e-07,
+          "step_error": 1.179162055553462e-06,
+          "steps": 32,
+          "initial": 36760.8016886,
+          "final": 33264.2108217,
+          "device": "Apple A18 Pro",
+          "gpu": 0.108565,
+          "bytes": 33647668,
+          "wall": 0.17053099999999954
+        }
+      }
+    },
+    "plain": {
+      "cap": 0,
+      "mode": 0,
+      "setup": 0.024233999999999867,
+      "dim": {
+        "3": {
+          "nll_error": 3.036600327426511e-07,
+          "step_error": 2.3828662654157284e-07,
+          "steps": 32,
+          "initial": 56527.2497976,
+          "final": 47572.4813094,
+          "device": "Apple A18 Pro",
+          "gpu": 0.127222,
+          "bytes": 33647624,
+          "wall": 0.19499274999999994
+        }
+      }
+    },
+    "codec": {
+      "mera2": {
+        "bytes": {
+          "0": 9592,
+          "T": 13060,
+          "Z3": 10998,
+          "TZ3": 15420
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 9685,
+            "payload": 3375,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 6670,
+            "payload": 4328,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 12134,
+            "payload": 3286,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -4422,
+        "Z_given_T": -2360,
+        "seconds": 0.4285652500000001
+      },
+      "hierarchy": {
+        "bytes": {
+          "0": 9592,
+          "T": 13060,
+          "Z3": 10606,
+          "TZ3": 14495
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 9685,
+            "payload": 3375,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 5697,
+            "payload": 4909,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 11099,
+            "payload": 3396,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3889,
+        "Z_given_T": -1435,
+        "seconds": 0.4505160420000003
+      },
+      "graph": {
+        "bytes": {
+          "0": 9592,
+          "T": 13060,
+          "Z1": 10222,
+          "TZ1": 13868,
+          "Z2": 10794,
+          "TZ2": 14550,
+          "Z3": 11386,
+          "TZ3": 15185
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 9685,
+            "payload": 3375,
+            "bits": 0
+          },
+          "Z1": {
+            "side": 5236,
+            "payload": 4986,
+            "bits": 3
+          },
+          "TZ1": {
+            "side": 10661,
+            "payload": 3207,
+            "bits": 3
+          },
+          "Z2": {
+            "side": 6005,
+            "payload": 4789,
+            "bits": 3
+          },
+          "TZ2": {
+            "side": 11454,
+            "payload": 3096,
+            "bits": 3
+          },
+          "Z3": {
+            "side": 6647,
+            "payload": 4739,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 12107,
+            "payload": 3078,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3799,
+        "Z_given_T": -2125,
+        "seconds": 1.4159539580000011
+      },
+      "text": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z1": 9964,
+          "TZ1": 13077,
+          "Z2": 10548,
+          "TZ2": 13682,
+          "Z3": 10858,
+          "TZ3": 13980
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z1": {
+            "side": 5261,
+            "payload": 4703,
+            "bits": 3
+          },
+          "TZ1": {
+            "side": 8575,
+            "payload": 4502,
+            "bits": 3
+          },
+          "Z2": {
+            "side": 6029,
+            "payload": 4519,
+            "bits": 3
+          },
+          "TZ2": {
+            "side": 9364,
+            "payload": 4318,
+            "bits": 3
+          },
+          "Z3": {
+            "side": 6420,
+            "payload": 4438,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 9743,
+            "payload": 4237,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3122,
+        "Z_given_T": -1393,
+        "seconds": 1.0137641249999998
+      },
+      "plain": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z3": 10992,
+          "TZ3": 14159
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 6586,
+            "payload": 4406,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 9926,
+            "payload": 4233,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3167,
+        "Z_given_T": -1572,
+        "seconds": 0.46629258299999954
+      },
+      "textMera": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z3": 10998,
+          "TZ3": 14255
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 6670,
+            "payload": 4328,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 10022,
+            "payload": 4233,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3257,
+        "Z_given_T": -1668,
+        "seconds": 0.4332762920000004
+      },
+      "textHierarchy": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z3": 10606,
+          "TZ3": 13804
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 5697,
+            "payload": 4909,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 8943,
+            "payload": 4861,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3198,
+        "Z_given_T": -1217,
+        "seconds": 0.49358741699999875
+      }
+    },
+    "hierarchy": [
+      {
+        "level": "0",
+        "groups": "363",
+        "comparisons": "62",
+        "length": "1.49376239733e-06",
+        "step": "0",
+        "bits_per_swap": "1.54784327371e-06",
+        "dt": "0",
+        "rms": "0",
+        "relative_cg_residual": "0",
+        "damping": "0",
+        "metal_bytes": "61648"
+      },
+      {
+        "level": "0",
+        "groups": "363",
+        "comparisons": "62",
+        "length": "1.49376239733e-06",
+        "step": "1",
+        "bits_per_swap": "1.03189573096e-06",
+        "dt": "0.5",
+        "rms": "0.0370189000226",
+        "relative_cg_residual": "7.16457491013e-08",
+        "damping": "1.00000001169e-07",
+        "metal_bytes": "61648"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "172",
+        "length": "1.52225413785e-06",
+        "step": "0",
+        "bits_per_swap": "0.994752817376",
+        "dt": "0",
+        "rms": "0",
+        "relative_cg_residual": "0",
+        "damping": "0",
+        "metal_bytes": "63948"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "172",
+        "length": "1.52225413785e-06",
+        "step": "1",
+        "bits_per_swap": "0.993754675222",
+        "dt": "1",
+        "rms": "0.0065759815315",
+        "relative_cg_residual": "9.93829056327e-08",
+        "damping": "0.000734367524274",
+        "metal_bytes": "63948"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3524",
+        "length": "0.0111690452322",
+        "step": "0",
+        "bits_per_swap": "1.01105300373",
+        "dt": "0",
+        "rms": "0",
+        "relative_cg_residual": "0",
+        "damping": "0",
+        "metal_bytes": "429216"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3524",
+        "length": "0.0111690452322",
+        "step": "1",
+        "bits_per_swap": "0.983515879082",
+        "dt": "0.0294559858739",
+        "rms": "0.125000000378",
+        "relative_cg_residual": "0.0522558263093",
+        "damping": "0.00293595762923",
+        "metal_bytes": "429216"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3524",
+        "length": "0.0111690452322",
+        "step": "2",
+        "bits_per_swap": "0.957594499144",
+        "dt": "0.0302232578397",
+        "rms": "0.125000000127",
+        "relative_cg_residual": "0.0542231798342",
+        "damping": "0.00294621684588",
+        "metal_bytes": "429216"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3524",
+        "length": "0.0111690452322",
+        "step": "3",
+        "bits_per_swap": "0.932569137361",
+        "dt": "0.0313568450511",
+        "rms": "0.124999997143",
+        "relative_cg_residual": "0.0566669341499",
+        "damping": "0.00295723089948",
+        "metal_bytes": "429216"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3524",
+        "length": "0.0111690452322",
+        "step": "4",
+        "bits_per_swap": "0.908722844216",
+        "dt": "0.0315041877329",
+        "rms": "0.125000005013",
+        "relative_cg_residual": "0.0584315731569",
+        "damping": "0.00294715329073",
+        "metal_bytes": "429216"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3524",
+        "length": "0.0111690452322",
+        "step": "5",
+        "bits_per_swap": "0.886453447358",
+        "dt": "0.0308413635939",
+        "rms": "0.12500000267",
+        "relative_cg_residual": "0.061253718264",
+        "damping": "0.00290329079144",
+        "metal_bytes": "429216"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3524",
+        "length": "0.0111690452322",
+        "step": "6",
+        "bits_per_swap": "0.866090462779",
+        "dt": "0.0295054744929",
+        "rms": "0.125000001036",
+        "relative_cg_residual": "0.0667942609343",
+        "damping": "0.00282668462023",
+        "metal_bytes": "429216"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3524",
+        "length": "0.0111690452322",
+        "step": "7",
+        "bits_per_swap": "0.847342310712",
+        "dt": "0.0285065472126",
+        "rms": "0.125000004061",
+        "relative_cg_residual": "0.0727315795663",
+        "damping": "0.00272723962553",
+        "metal_bytes": "429216"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3524",
+        "length": "0.0111690452322",
+        "step": "8",
+        "bits_per_swap": "0.83024643343",
+        "dt": "0.0272466018796",
+        "rms": "0.125000003425",
+        "relative_cg_residual": "0.0800408307807",
+        "damping": "0.00261157867499",
+        "metal_bytes": "429216"
+      }
+    ]
+  },
+  "44": {
+    "baseline": {
+      "tree": 0.006701332999999643,
+      "hierarchy": 0.18668491599999992,
+      "mera2": 1.1901346669999997
+    },
+    "text": {
+      "cap": 7,
+      "mode": 1,
+      "setup": 0.41398404200000005,
+      "dim": {
+        "1": {
+          "nll_error": 2.8443267094755105e-07,
+          "step_error": 1.1920928955078125e-07,
+          "steps": 32,
+          "initial": 55239.9804418,
+          "final": 49390.6241329,
+          "device": "Apple A18 Pro",
+          "gpu": 0.159165,
+          "bytes": 33647652,
+          "wall": 0.23509312499999968
+        },
+        "2": {
+          "nll_error": 2.824077184638728e-07,
+          "step_error": 2.996980829061968e-07,
+          "steps": 32,
+          "initial": 54640.257247,
+          "final": 46775.6822338,
+          "device": "Apple A18 Pro",
+          "gpu": 0.0884126,
+          "bytes": 33647652,
+          "wall": 0.15620333299999967
+        },
+        "3": {
+          "nll_error": 2.820365126295955e-07,
+          "step_error": 2.668696283958383e-07,
+          "steps": 32,
+          "initial": 54111.4335659,
+          "final": 46017.3721958,
+          "device": "Apple A18 Pro",
+          "gpu": 0.0907738,
+          "bytes": 33647652,
+          "wall": 0.158910208
+        }
+      }
+    },
+    "graph": {
+      "cap": 11,
+      "mode": 0,
+      "setup": 1.0933399160000006,
+      "dim": {
+        "1": {
+          "nll_error": 2.2104694927405577e-07,
+          "step_error": 5.48059372801335e-07,
+          "steps": 32,
+          "initial": 37092.0117961,
+          "final": 34618.9909441,
+          "device": "Apple A18 Pro",
+          "gpu": 0.142772,
+          "bytes": 33647668,
+          "wall": 0.22088179100000005
+        },
+        "2": {
+          "nll_error": 1.922089135343944e-07,
+          "step_error": 2.1163893417774915e-06,
+          "steps": 32,
+          "initial": 36875.2809893,
+          "final": 33433.8072733,
+          "device": "Apple A18 Pro",
+          "gpu": 0.0902209,
+          "bytes": 33647668,
+          "wall": 0.16204087500000064
+        },
+        "3": {
+          "nll_error": 2.1045149439354583e-07,
+          "step_error": 1.0035442770631176e-05,
+          "steps": 32,
+          "initial": 36672.2107719,
+          "final": 33129.6917926,
+          "device": "Apple A18 Pro",
+          "gpu": 0.153295,
+          "bytes": 33647668,
+          "wall": 0.22637308300000036
+        }
+      }
+    },
+    "plain": {
+      "cap": 0,
+      "mode": 0,
+      "setup": 0.026429000000000258,
+      "dim": {
+        "3": {
+          "nll_error": 2.934741297984092e-07,
+          "step_error": 4.4013114977592416e-07,
+          "steps": 32,
+          "initial": 56798.4436045,
+          "final": 47467.9834251,
+          "device": "Apple A18 Pro",
+          "gpu": 0.158098,
+          "bytes": 33647624,
+          "wall": 0.6185534999999991
+        }
+      }
+    },
+    "codec": {
+      "mera2": {
+        "bytes": {
+          "0": 9592,
+          "T": 13060,
+          "Z3": 10973,
+          "TZ3": 15420
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 9709,
+            "payload": 3351,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 6682,
+            "payload": 4291,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 12162,
+            "payload": 3258,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -4447,
+        "Z_given_T": -2360,
+        "seconds": 0.44847062500000057
+      },
+      "hierarchy": {
+        "bytes": {
+          "0": 9592,
+          "T": 13060,
+          "Z3": 10131,
+          "TZ3": 14007
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 9709,
+            "payload": 3351,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 5242,
+            "payload": 4889,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 10657,
+            "payload": 3350,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3876,
+        "Z_given_T": -947,
+        "seconds": 0.4324742079999986
+      },
+      "graph": {
+        "bytes": {
+          "0": 9592,
+          "T": 13060,
+          "Z1": 10272,
+          "TZ1": 13930,
+          "Z2": 10837,
+          "TZ2": 14550,
+          "Z3": 11367,
+          "TZ3": 15118
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 9709,
+            "payload": 3351,
+            "bits": 0
+          },
+          "Z1": {
+            "side": 5263,
+            "payload": 5009,
+            "bits": 3
+          },
+          "TZ1": {
+            "side": 10708,
+            "payload": 3222,
+            "bits": 3
+          },
+          "Z2": {
+            "side": 5977,
+            "payload": 4860,
+            "bits": 3
+          },
+          "TZ2": {
+            "side": 11441,
+            "payload": 3109,
+            "bits": 3
+          },
+          "Z3": {
+            "side": 6587,
+            "payload": 4780,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 12053,
+            "payload": 3065,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3751,
+        "Z_given_T": -2058,
+        "seconds": 0.9900336669999987
+      },
+      "text": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z1": 10030,
+          "TZ1": 13124,
+          "Z2": 10548,
+          "TZ2": 13674,
+          "Z3": 10872,
+          "TZ3": 13978
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z1": {
+            "side": 5272,
+            "payload": 4758,
+            "bits": 3
+          },
+          "TZ1": {
+            "side": 8581,
+            "payload": 4543,
+            "bits": 3
+          },
+          "Z2": {
+            "side": 6002,
+            "payload": 4546,
+            "bits": 3
+          },
+          "TZ2": {
+            "side": 9334,
+            "payload": 4340,
+            "bits": 3
+          },
+          "Z3": {
+            "side": 6416,
+            "payload": 4456,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 9726,
+            "payload": 4252,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3106,
+        "Z_given_T": -1391,
+        "seconds": 1.035000333000001
+      },
+      "plain": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z3": 10977,
+          "TZ3": 14165
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 6530,
+            "payload": 4447,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 9878,
+            "payload": 4287,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3188,
+        "Z_given_T": -1578,
+        "seconds": 0.3998921249999974
+      },
+      "textMera": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z3": 10973,
+          "TZ3": 14244
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 6682,
+            "payload": 4291,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 10038,
+            "payload": 4206,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3271,
+        "Z_given_T": -1657,
+        "seconds": 0.39549612499999753
+      },
+      "textHierarchy": {
+        "bytes": {
+          "0": 9592,
+          "T": 12587,
+          "Z3": 10131,
+          "TZ3": 13324
+        },
+        "details": {
+          "0": {
+            "side": 4323,
+            "payload": 5269,
+            "bits": 0
+          },
+          "T": {
+            "side": 7565,
+            "payload": 5022,
+            "bits": 0
+          },
+          "Z3": {
+            "side": 5242,
+            "payload": 4889,
+            "bits": 3
+          },
+          "TZ3": {
+            "side": 8482,
+            "payload": 4842,
+            "bits": 3
+          }
+        },
+        "selected": "T",
+        "best": "0",
+        "T_given_Z": -3193,
+        "Z_given_T": -737,
+        "seconds": 0.41671295799999797
+      }
+    },
+    "hierarchy": [
+      {
+        "level": "0",
+        "groups": "363",
+        "comparisons": "64",
+        "length": "1.73499472567e-06",
+        "step": "0",
+        "bits_per_swap": "1.71982571828e-06",
+        "dt": "0",
+        "rms": "0",
+        "relative_cg_residual": "0",
+        "damping": "0",
+        "metal_bytes": "61744"
+      },
+      {
+        "level": "0",
+        "groups": "363",
+        "comparisons": "64",
+        "length": "1.73499472567e-06",
+        "step": "1",
+        "bits_per_swap": "1.20387824154e-06",
+        "dt": "0.5",
+        "rms": "0.0370197959992",
+        "relative_cg_residual": "8.20363239752e-08",
+        "damping": "1.00000001169e-07",
+        "metal_bytes": "61744"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "108",
+        "length": "8.40685697767e-06",
+        "step": "0",
+        "bits_per_swap": "1.05636105714",
+        "dt": "0",
+        "rms": "0",
+        "relative_cg_residual": "0",
+        "damping": "0",
+        "metal_bytes": "62412"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "108",
+        "length": "8.40685697767e-06",
+        "step": "1",
+        "bits_per_swap": "0.748194906447",
+        "dt": "1",
+        "rms": "0.104969836583",
+        "relative_cg_residual": "9.07385414394e-08",
+        "damping": "0.000383155216696",
+        "metal_bytes": "62412"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "108",
+        "length": "8.40685697767e-06",
+        "step": "2",
+        "bits_per_swap": "0.744925110428",
+        "dt": "0.440810710192",
+        "rms": "0.0624999994057",
+        "relative_cg_residual": "2.52691033036e-07",
+        "damping": "0.000382702506613",
+        "metal_bytes": "62412"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "108",
+        "length": "8.40685697767e-06",
+        "step": "3",
+        "bits_per_swap": "0.741143014696",
+        "dt": "0.105184011161",
+        "rms": "0.0312500001527",
+        "relative_cg_residual": "2.32235251997e-07",
+        "damping": "0.000579117971938",
+        "metal_bytes": "62412"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "108",
+        "length": "8.40685697767e-06",
+        "step": "4",
+        "bits_per_swap": "0.740810906446",
+        "dt": "0.000466891855467",
+        "rms": "0.000976562478027",
+        "relative_cg_residual": "4.96683585994e-06",
+        "damping": "0.000501919246744",
+        "metal_bytes": "62412"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "108",
+        "length": "8.40685697767e-06",
+        "step": "5",
+        "bits_per_swap": "0.740592815258",
+        "dt": "0.000817019608803",
+        "rms": "0.00195312503781",
+        "relative_cg_residual": "2.88198775113e-06",
+        "damping": "0.000499409681652",
+        "metal_bytes": "62412"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "108",
+        "length": "8.40685697767e-06",
+        "step": "6",
+        "bits_per_swap": "0.740525872619",
+        "dt": "0.000459440198028",
+        "rms": "0.000976562530651",
+        "relative_cg_residual": "9.46421939149e-06",
+        "damping": "0.000500386289787",
+        "metal_bytes": "62412"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "108",
+        "length": "8.40685697767e-06",
+        "step": "7",
+        "bits_per_swap": "0.740198912444",
+        "dt": "0.000251640303759",
+        "rms": "0.000488281257038",
+        "relative_cg_residual": "1.95614297129e-05",
+        "damping": "0.000497480446938",
+        "metal_bytes": "62412"
+      },
+      {
+        "level": "1",
+        "groups": "364",
+        "comparisons": "108",
+        "length": "8.40685697767e-06",
+        "step": "8",
+        "bits_per_swap": "0.739990357999",
+        "dt": "0.000889727845788",
+        "rms": "0.000976562492085",
+        "relative_cg_residual": "3.93197529109e-05",
+        "damping": "0.000495691958349",
+        "metal_bytes": "62412"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3642",
+        "length": "0.0111603420228",
+        "step": "0",
+        "bits_per_swap": "1.01327648613",
+        "dt": "0",
+        "rms": "0",
+        "relative_cg_residual": "0",
+        "damping": "0",
+        "metal_bytes": "432204"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3642",
+        "length": "0.0111603420228",
+        "step": "1",
+        "bits_per_swap": "0.986376422503",
+        "dt": "0.0303556043655",
+        "rms": "0.12499999994",
+        "relative_cg_residual": "0.0520837107192",
+        "damping": "0.00304932659492",
+        "metal_bytes": "432204"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3642",
+        "length": "0.0111603420228",
+        "step": "2",
+        "bits_per_swap": "0.960559347971",
+        "dt": "0.0316814444959",
+        "rms": "0.125000000959",
+        "relative_cg_residual": "0.0503716400343",
+        "damping": "0.00306992884725",
+        "metal_bytes": "432204"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3642",
+        "length": "0.0111603420228",
+        "step": "3",
+        "bits_per_swap": "0.935752078375",
+        "dt": "0.0325093530118",
+        "rms": "0.125000002603",
+        "relative_cg_residual": "0.0508031137971",
+        "damping": "0.00310487858951",
+        "metal_bytes": "432204"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3642",
+        "length": "0.0111603420228",
+        "step": "4",
+        "bits_per_swap": "0.912452689375",
+        "dt": "0.032461181283",
+        "rms": "0.125000005299",
+        "relative_cg_residual": "0.0513794916456",
+        "damping": "0.00311593338847",
+        "metal_bytes": "432204"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3642",
+        "length": "0.0111603420228",
+        "step": "5",
+        "bits_per_swap": "0.89103663642",
+        "dt": "0.0314368829131",
+        "rms": "0.12499999304",
+        "relative_cg_residual": "0.0557107037915",
+        "damping": "0.00307950959541",
+        "metal_bytes": "432204"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3642",
+        "length": "0.0111603420228",
+        "step": "6",
+        "bits_per_swap": "0.87127189123",
+        "dt": "0.0305445473641",
+        "rms": "0.12499999648",
+        "relative_cg_residual": "0.0612915483932",
+        "damping": "0.00299919676036",
+        "metal_bytes": "432204"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3642",
+        "length": "0.0111603420228",
+        "step": "7",
+        "bits_per_swap": "0.853293569189",
+        "dt": "0.0292515773326",
+        "rms": "0.125000001636",
+        "relative_cg_residual": "0.0680734731629",
+        "damping": "0.00288503966294",
+        "metal_bytes": "432204"
+      },
+      {
+        "level": "2",
+        "groups": "1930",
+        "comparisons": "3642",
+        "length": "0.0111603420228",
+        "step": "8",
+        "bits_per_swap": "0.836904474957",
+        "dt": "0.0280710812658",
+        "rms": "0.125000002889",
+        "relative_cg_residual": "0.0766447592753",
+        "damping": "0.00275193620473",
+        "metal_bytes": "432204"
+      }
+    ]
+  }
+}

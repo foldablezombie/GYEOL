@@ -23,11 +23,16 @@
  */
 
 #include <Accelerate/Accelerate.h>
+#include "metal/pullback.hpp"
+#ifdef ARITHFIELD_METAL
+#include "metal/mdl_select.hpp"
+#endif
 #include <algorithm>
 #include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <iomanip>
@@ -36,6 +41,7 @@
 #include <queue>
 #include <string>
 #include <thread>
+#include <type_traits>
 #include <unordered_map>
 #include <vector>
 
@@ -1066,7 +1072,30 @@ static void pfor_m(size_t n, int nt, Fn&& fn) {
   for (auto& th : pool) th.join();
 }
 
+// 2진 트리 주소의 최하위 비트부터 루트의 첫 분기를 기록한다.
+// 서로 다른 잔여 트리(상위 32비트)의 정점은 공통 경로가 없다.
+struct Coupling {
+  float force = 0, metric = 0;
+  bool shuffle = false;
+  bool enabled() const { return force != 0 || metric != 0; }
+};
+struct Gains { float force = 1, metric = 1; };
+struct Dyadic {
+  static constexpr int max_depth = 28;
+  std::vector<uint64_t> code;
+  std::array<Gains, max_depth+1> gains{};
+  int depth = 0;
+
+  int shared(uint32_t u, uint32_t v) const {
+    uint64_t delta = code[u] ^ code[v];
+    if (delta >> 32) return 0;
+    // ν₂(z_u - z_v) is the number of common low bits. Never call ctz(0).
+    return delta ? std::min(depth, __builtin_ctzll(delta)) : depth;
+  }
+};
+
 struct Level {
+  Dyadic tree;
   uint32_t N = 0;
   std::vector<uint64_t> off;
   std::vector<uint32_t> adj;
@@ -1078,6 +1107,35 @@ struct Level {
   bool use_gap = false;
   std::vector<uint64_t> goff;
   std::vector<uint8_t> gdata;
+
+  // L1의 CSR과 L0의 압축 인접 목록에서 같은 가중치를 두 미분 패스에 공급한다.
+  template <bool Coupled, class Fn>
+  void for_neighbors(uint32_t u, float norm, Fn&& fn) const {
+    auto visit = [&](uint32_t v, float w) {
+      if constexpr (Coupled) {
+        const Gains& gain = tree.gains[tree.shared(u, v)];
+        fn(v, w, w * gain.force, w * gain.metric);
+      } else {
+        fn(v, w, w, w);
+      }
+    };
+    if (use_gap) {
+      if (goff[u] == goff[u+1]) return;
+      const uint8_t* p = gdata.data() + goff[u];
+      const uint8_t* end = gdata.data() + goff[u+1];
+      uint32_t v = uint32_t(int64_t(u) + unzigzag(get_uv(p)));
+      while (true) {
+        visit(v, norm * std::sqrt(cond[u] * cond[v]));
+        if (p >= end) break;
+        v += get_uv(p) + 1u;
+      }
+    } else {
+      for (uint64_t p = off[u]; p < off[u+1]; ++p) {
+        uint32_t v = adj[p];
+        visit(v, is_unit_w ? norm * std::sqrt(cond[u] * cond[v]) : ew[p]);
+      }
+    }
+  }
 };
 
 struct Push { uint32_t imin, imax; float fx, fy, fz; };
@@ -1153,8 +1211,43 @@ static void disentangle_edges(Level& lv, float k_cap, int nt, uint32_t seed) {
   });
 }
 
+// The baseline and all ablations share the same merges, edge samples and initial positions.
+// Center once per resolution, after sparsification, preserving total edge conductance.
+static void center_gains(Level& lv, float er_pair_norm, Coupling beta, uint32_t seed) {
+  auto& tree = lv.tree;
+  if (beta.shuffle) {
+    // Deterministic Fisher-Yates permutation of addresses only (SplitMix64).
+    uint64_t state = seed;
+    for (uint32_t i = lv.N; i > 1; --i) {
+      uint64_t z = (state += 0x9E3779B97F4A7C15ULL);
+      z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
+      z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+      std::swap(tree.code[i-1], tree.code[(z ^ (z >> 31)) % i]);
+    }
+  }
+  double total = 0, weighted = 0;
+  for (uint32_t u = 0; u < lv.N; ++u) {
+    for (uint64_t p = lv.off[u]; p < lv.off[u+1]; ++p) {
+      uint32_t v = lv.adj[p];
+      float w = lv.is_unit_w ? er_pair_norm * std::sqrt(lv.cond[u] * lv.cond[v]) : lv.ew[p];
+      total += w;
+      weighted += w * double(tree.shared(u, v));
+    }
+  }
+  double mean = total > 0 ? weighted / total : 0;
+  for (int k = 0; k <= tree.depth; ++k) {
+    float delta = float((k - mean) / std::max(1, tree.depth));
+    tree.gains[k] = {1 + beta.force * delta, 1 + beta.metric * delta};
+  }
+  std::cout << "  [dyadic] N=" << lv.N << " depth=" << tree.depth
+            << " mean_shared=" << std::setprecision(4) << mean
+            << " force=" << beta.force << " metric=" << beta.metric
+            << " shuffle=" << beta.shuffle << "\n";
+}
+
 static Level coarsen_l1(Level& fine, float er_pair_norm, int rounds, int nt, uint32_t seed,
-                        float k_cap) {
+                        float k_cap, Coupling beta, bool need_tree) {
+  std::vector<std::vector<uint32_t>> parents;
   std::vector<uint32_t> cur_map(fine.N);
   std::iota(cur_map.begin(), cur_map.end(), 0);
   Level cur_proxy;
@@ -1228,20 +1321,53 @@ static Level coarsen_l1(Level& fine, float er_pair_norm, int rounds, int nt, uin
     else { for (uint32_t u = 0; u < fine.N; ++u) cur_map[u] = mp[cur_map[u]]; }
     cur_n = nc;
     if (r + 1 < rounds) { cur_proxy = build_map(*src, mp, nc, false); src = &cur_proxy; }
+    if (need_tree) parents.emplace_back(std::move(mp));
   }
   fine.parent = std::move(cur_map);
   Level out = build_map(fine, fine.parent, cur_n, true);
+  if (need_tree) {
+    // Continue matching on the full coarse graph before sampling its edges.
+    src = &out;
+    for (int r = rounds; r < Dyadic::max_depth && src->N > 1; ++r) {
+      uint32_t nc = 0;
+      auto mp = heavy_edge_match(*src, nc, seed + uint32_t(r * 977));
+      if (nc >= src->N) break;
+      cur_proxy = build_map(*src, mp, nc, false);
+      src = &cur_proxy;
+      parents.emplace_back(std::move(mp));
+    }
+    std::vector<uint64_t> code(src->N);
+    for (uint32_t i = 0; i < src->N; ++i) code[i] = uint64_t(i) << 32;
+    int depth = 0;
+    for (int r = int(parents.size()) - 1; r >= 0; --r) {
+      if (r + 1 == rounds) { out.tree.code = code; out.tree.depth = depth; }
+      const auto& mp = parents[r];
+      std::vector<uint8_t> next(code.size(), 0);
+      std::vector<uint64_t> child(mp.size());
+      for (size_t i = 0; i < mp.size(); ++i) {
+        uint32_t parent = mp[i];
+        child[i] = code[parent] | (uint64_t(next[parent]++) << depth);
+      }
+      code.swap(child);
+      ++depth;
+    }
+    fine.tree.code = std::move(code);
+    fine.tree.depth = depth;
+    if (beta.enabled()) center_gains(fine, er_pair_norm, beta, seed);
+  }
   disentangle_edges(out, k_cap, nt, seed ^ 0x51a7u);
+  if (beta.enabled()) center_gains(out, er_pair_norm, beta, seed ^ 0x51a7u);
   return out;
 }
 
+template <bool Coupled>
 static void run_level(const Level& lv, float er_pair_norm, int iters, int p2_end, int p_trans,
                       bool fixed_p1, float k_hull, float gamma_var, float lambda_var, double m_tot,
                       int nt, FarFft3D& far_fft, DensityPressure64& dpress,
                       const std::vector<std::array<float, 3>>& fib_dirs,
                       std::vector<float>& x, std::vector<float>& y, std::vector<float>& z,
                       std::vector<float>& vx, std::vector<float>& vy, std::vector<float>& vz,
-                      std::vector<float>& tau_u) {
+                      std::vector<float>& tau_u, const pullback::LayoutBudget& budget) {
   const uint32_t N = lv.N;
   const float ref_cell = 45.0f, k_far = float(360.0 / std::max(1000.0, m_tot)), k_press = 9.5f;
   std::vector<uint32_t> all_ids(N);
@@ -1269,7 +1395,6 @@ static void run_level(const Level& lv, float er_pair_norm, int iters, int p2_end
   std::vector<float> accx(N, 0), accy(N, 0), accz(N, 0);
   std::vector<Sym3> T_arr(N, {0, 0, 0, 0, 0, 0});
   std::vector<std::vector<Push>> tpush(nt);
-  const uint8_t* gbase = lv.use_gap ? lv.gdata.data() : nullptr;
   float max_kvar_seen = 0.0f, max_gl_seen = 0.0f, max_spd_seen = 0.0f;
   float min_vd = 1e9f, max_vd = 0.0f, min_dt = 1e9f, max_dt = 0.0f;
 
@@ -1294,82 +1419,44 @@ static void run_level(const Level& lv, float er_pair_norm, int iters, int p2_end
         pool.emplace_back([&, t, s0, e0]() {
           float lmgl = 0.0f;
           for (uint32_t u = s0; u < e0; ++u) {
-            float ux = x[u], uy = y[u], uz = z[u], cu = lv.cond[u];
+            float ux = x[u], uy = y[u], uz = z[u];
             float vux = vx[u], vuy = vy[u], vuz = vz[u];
             float v2 = vux * vux + vuy * vuy + vuz * vuz;
             double sx = 0, sy = 0, sz = 0, wsum = 0, rux = 0, ruy = 0, ruz = 0, dsum = 0;
             float mxx = 0, myy = 0, mzz = 0, mxy = 0, mxz = 0, myz = 0;
             float txx = 0, tyy = 0, tzz = 0, txy = 0, txz = 0, tyz = 0;
+            // τ and its variation retain the original weights. All derivatives of G
+            // use the same metric weights as the second moment, including Γ and log det.
+            double gw_sum = 0, grx = 0, gry = 0, grz = 0;
             float lc0 = 0, lc1 = 0, lc2 = 0;
             Sym3R3 a10{0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-            if (lv.use_gap) {
-              uint64_t gs = lv.goff[u], ge = lv.goff[u + 1];
-              if (gs == ge) {
-                hfx[u] = hfy[u] = hfz[u] = gtaux[u] = gtauy[u] = gtauz[u] = 0;
-                T_arr[u] = {0, 0, 0, 0, 0, 0};
-                q_cur[u] = {0, 0, 0, 0};
-                cvx[u] = cvy[u] = cvz[u] = 0.0f;
-                rbx[u] = rby[u] = rbz[u] = 0.0f;
-                A10_arr[u] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-                continue;
+            lv.for_neighbors<Coupled>(u, er_pair_norm, [&](uint32_t v, float iw, float fw, float gw) {
+              float dx = x[v] - ux, dy = y[v] - uy, dz = z[v] - uz;
+              float d = std::sqrt(dx * dx + dy * dy + dz * dz + 1.0f);
+              float shape = (!lv.use_gap && hb > 0.0f) ? ((1.0f - hb) + hb * (d / 160.0f)) : 1.0f;
+              float id = 1.0f / d;
+              float fmag = (k_hull * fw * shape) * id;
+              sx += dx * fmag; sy += dy * fmag; sz += dz * fmag;
+              float dhx = dx * id, dhy = dy * id, dhz = dz * id;
+              float wi = iw * id, wd = gw * d;
+              float hxx = dhx * dhx, hyy = dhy * dhy, hzz = dhz * dhz;
+              float hxy = dhx * dhy, hxz = dhx * dhz, hyz = dhy * dhz;
+              wsum += iw; rux += iw * dhx; ruy += iw * dhy; ruz += iw * dhz; dsum += iw * d;
+              if constexpr (Coupled) {
+                gw_sum += gw; grx += gw * dhx; gry += gw * dhy; grz += gw * dhz;
               }
-              const uint8_t* p = gbase + gs; const uint8_t* end = gbase + ge;
-              uint32_t v = uint32_t(int64_t(u) + unzigzag(get_uv(p)));
-              while (true) {
-                float dx = x[v] - ux, dy = y[v] - uy, dz = z[v] - uz;
-                float d = std::sqrt(dx * dx + dy * dy + dz * dz + 1.0f);
-                float iw = er_pair_norm * std::sqrt(cu * lv.cond[v]);
-                float id = 1.0f / d;
-                float fmag = (k_hull * iw) * id;
-                sx += dx * fmag; sy += dy * fmag; sz += dz * fmag;
-                float dhx = dx * id, dhy = dy * id, dhz = dz * id;
-                float wi = iw * id, wd = iw * d;
-                float hxx = dhx * dhx, hyy = dhy * dhy, hzz = dhz * dhz;
-                float hxy = dhx * dhy, hxz = dhx * dhz, hyz = dhy * dhz;
-                wsum += iw; rux += iw * dhx; ruy += iw * dhy; ruz += iw * dhz; dsum += wd;
-                mxx += wi * (1.0f - hxx); myy += wi * (1.0f - hyy); mzz += wi * (1.0f - hzz);
-                mxy -= wi * hxy; mxz -= wi * hxz; myz -= wi * hyz;
-                txx += wd * hxx; tyy += wd * hyy; tzz += wd * hzz;
-                txy += wd * hxy; txz += wd * hxz; tyz += wd * hyz;
-                // (2 A_l - B_l) = (1/W) Σ w (s² - 2|v|²) d̂_l (27개 텐서 저장 없이 3개 스칼라로 축약!)
-                float sv = vux * dhx + vuy * dhy + vuz * dhz;
-                float cf = iw * (sv * sv - 2.0f * v2);
-                lc0 += cf * dhx; lc1 += cf * dhy; lc2 += cf * dhz;
-                a10.xxx += iw * hxx * dhx; a10.xxy += iw * hxx * dhy; a10.xxz += iw * hxx * dhz;
-                a10.xyy += iw * dhx * hyy; a10.xyz += iw * dhx * hyz; a10.xzz += iw * dhx * hzz;
-                a10.yyy += iw * hyy * dhy; a10.yyz += iw * hyy * dhz; a10.yzz += iw * dhy * hzz;
-                a10.zzz += iw * hzz * dhz;
-                if (p >= end) break;
-                v += get_uv(p) + 1u;
-              }
-            } else {
-              for (uint64_t p = lv.off[u]; p < lv.off[u + 1]; ++p) {
-                uint32_t v = lv.adj[p];
-                float dx = x[v] - ux, dy = y[v] - uy, dz = z[v] - uz;
-                float d = std::sqrt(dx * dx + dy * dy + dz * dz + 1.0f);
-                float iw = lv.is_unit_w ? (er_pair_norm * std::sqrt(cu * lv.cond[v])) : lv.ew[p];
-                float shape = (hb > 0.0f) ? ((1.0f - hb) + hb * (d / 160.0f)) : 1.0f;
-                float id = 1.0f / d;
-                float fmag = (k_hull * iw * shape) * id;
-                sx += dx * fmag; sy += dy * fmag; sz += dz * fmag;
-                float dhx = dx * id, dhy = dy * id, dhz = dz * id;
-                float wi = iw * id, wd = iw * d;
-                float hxx = dhx * dhx, hyy = dhy * dhy, hzz = dhz * dhz;
-                float hxy = dhx * dhy, hxz = dhx * dhz, hyz = dhy * dhz;
-                wsum += iw; rux += iw * dhx; ruy += iw * dhy; ruz += iw * dhz; dsum += wd;
-                mxx += wi * (1.0f - hxx); myy += wi * (1.0f - hyy); mzz += wi * (1.0f - hzz);
-                mxy -= wi * hxy; mxz -= wi * hxz; myz -= wi * hyz;
-                txx += wd * hxx; tyy += wd * hyy; tzz += wd * hzz;
-                txy += wd * hxy; txz += wd * hxz; tyz += wd * hyz;
-                float sv = vux * dhx + vuy * dhy + vuz * dhz;
-                float cf = iw * (sv * sv - 2.0f * v2);
-                lc0 += cf * dhx; lc1 += cf * dhy; lc2 += cf * dhz;
-                a10.xxx += iw * hxx * dhx; a10.xxy += iw * hxx * dhy; a10.xxz += iw * hxx * dhz;
-                a10.xyy += iw * dhx * hyy; a10.xyz += iw * dhx * hyz; a10.xzz += iw * dhx * hzz;
-                a10.yyy += iw * hyy * dhy; a10.yyz += iw * hyy * dhz; a10.yzz += iw * dhy * hzz;
-                a10.zzz += iw * hzz * dhz;
-              }
-            }
+              mxx += wi * (1.0f - hxx); myy += wi * (1.0f - hyy); mzz += wi * (1.0f - hzz);
+              mxy -= wi * hxy; mxz -= wi * hxz; myz -= wi * hyz;
+              txx += wd * hxx; tyy += wd * hyy; tzz += wd * hzz;
+              txy += wd * hxy; txz += wd * hxz; tyz += wd * hyz;
+              float sv = vux * dhx + vuy * dhy + vuz * dhz;
+              float cf = gw * (sv * sv - 2.0f * v2);
+              lc0 += cf * dhx; lc1 += cf * dhy; lc2 += cf * dhz;
+              a10.xxx += gw * hxx * dhx; a10.xxy += gw * hxx * dhy; a10.xxz += gw * hxx * dhz;
+              a10.xyy += gw * dhx * hyy; a10.xyz += gw * dhx * hyz; a10.xzz += gw * dhx * hzz;
+              a10.yyy += gw * hyy * dhy; a10.yyz += gw * hyy * dhz; a10.yzz += gw * dhy * hzz;
+              a10.zzz += gw * hzz * dhz;
+            });
             hfx[u] = float(sx); hfy[u] = float(sy); hfz[u] = float(sz);
             if (wsum <= 1e-6) {
               gtaux[u] = gtauy[u] = gtauz[u] = 0.0f;
@@ -1400,11 +1487,17 @@ static void run_level(const Level& lv, float er_pair_norm, int iters, int p2_end
             gtaux[u] = gpx - one_m_r * rx;
             gtauy[u] = gpy - one_m_r * ry;
             gtauz[u] = gpz - one_m_r * rz;
-            T_arr[u] = {txx * iw, tyy * iw, tzz * iw, txy * iw, txz * iw, tyz * iw};
-            cvx[u] = lc0 * iw; cvy[u] = lc1 * iw; cvz[u] = lc2 * iw;
-            rbx[u] = rx; rby[u] = ry; rbz[u] = rz;
-            A10_arr[u] = {a10.xxx * iw, a10.xxy * iw, a10.xxz * iw, a10.xyy * iw, a10.xyz * iw,
-                          a10.xzz * iw, a10.yyy * iw, a10.yyz * iw, a10.yzz * iw, a10.zzz * iw};
+            double inv_g = Coupled ? 1.0 / gw_sum : iw_d;
+            float gi = float(inv_g);
+            T_arr[u] = {txx * gi, tyy * gi, tzz * gi, txy * gi, txz * gi, tyz * gi};
+            cvx[u] = lc0 * gi; cvy[u] = lc1 * gi; cvz[u] = lc2 * gi;
+            if constexpr (Coupled) {
+              rbx[u] = float(grx * inv_g); rby[u] = float(gry * inv_g); rbz[u] = float(grz * inv_g);
+            } else {
+              rbx[u] = rx; rby[u] = ry; rbz[u] = rz;
+            }
+            A10_arr[u] = {a10.xxx * gi, a10.xxy * gi, a10.xxz * gi, a10.xyy * gi, a10.xyz * gi,
+                          a10.xzz * gi, a10.yyy * gi, a10.yyz * gi, a10.yzz * gi, a10.zzz * gi};
             if (rl > 1e-5f) {
               float s_q = iw * dbar / rl;
               q_cur[u] = {rx * s_q, ry * s_q, rz * s_q, one_m_r * iw};
@@ -1543,58 +1636,28 @@ static void run_level(const Level& lv, float er_pair_norm, int iters, int p2_end
       // 2패스: 현재 스텝 q_cur[v] 대칭 δτ_v/δx_u + 야코비 ∇ ln φ(φ = det^{-1/3}) 동시 융합
       pfor_m(N, nt, [&](size_t ui) {
         uint32_t u = uint32_t(ui);
-        float ux = x[u], uy = y[u], uz = z[u], cu = lv.cond[u];
+        float ux = x[u], uy = y[u], uz = z[u];
         float sfx = 0, sfy = 0, sfz = 0;
         const Sym3& Gu_inv = Gi_arr[u];
         float lg0 = 0, lg1 = 0, lg2 = 0, wsum2 = 0;
-        if (lv.use_gap) {
-          uint64_t gs = lv.goff[u], ge = lv.goff[u + 1];
-          if (gs == ge) { sym_fx[u] = sym_fy[u] = sym_fz[u] = 0; glpx[u] = glpy[u] = glpz[u] = 0; return; }
-          const uint8_t* p = gbase + gs; const uint8_t* end = gbase + ge;
-          uint32_t v = uint32_t(int64_t(u) + unzigzag(get_uv(p)));
-          while (true) {
-            float dx = x[v] - ux, dy = y[v] - uy, dz = z[v] - uz;
-            float id = 1.0f / std::sqrt(dx * dx + dy * dy + dz * dz + 1.0f);
-            float iw = er_pair_norm * std::sqrt(cu * lv.cond[v]);
-            float dhx = dx * id, dhy = dy * id, dhz = dz * id, wi = iw * id;
-            const Vec4& qv = q_cur[v];
-            float dotq = qv.qx * dhx + qv.qy * dhy + qv.qz * dhz;
-            sfx -= wi * (qv.qx - dotq * dhx) + iw * qv.c * dhx;
-            sfy -= wi * (qv.qy - dotq * dhy) + iw * qv.c * dhy;
-            sfz -= wi * (qv.qz - dotq * dhz) + iw * qv.c * dhz;
-            float gd0 = Gu_inv.xx * dhx + Gu_inv.xy * dhy + Gu_inv.xz * dhz;
-            float gd1 = Gu_inv.xy * dhx + Gu_inv.yy * dhy + Gu_inv.yz * dhz;
-            float gd2 = Gu_inv.xz * dhx + Gu_inv.yz * dhy + Gu_inv.zz * dhz;
-            float dgd = dhx * gd0 + dhy * gd1 + dhz * gd2;
-            lg0 += iw * (dgd * dhx - 2.0f * gd0);
-            lg1 += iw * (dgd * dhy - 2.0f * gd1);
-            lg2 += iw * (dgd * dhz - 2.0f * gd2);
-            wsum2 += iw;
-            if (p >= end) break;
-            v += get_uv(p) + 1u;
-          }
-        } else {
-          for (uint64_t p = lv.off[u]; p < lv.off[u + 1]; ++p) {
-            uint32_t v = lv.adj[p];
-            float dx = x[v] - ux, dy = y[v] - uy, dz = z[v] - uz;
-            float id = 1.0f / std::sqrt(dx * dx + dy * dy + dz * dz + 1.0f);
-            float iw = lv.is_unit_w ? (er_pair_norm * std::sqrt(cu * lv.cond[v])) : lv.ew[p];
-            float dhx = dx * id, dhy = dy * id, dhz = dz * id, wi = iw * id;
-            const Vec4& qv = q_cur[v];
-            float dotq = qv.qx * dhx + qv.qy * dhy + qv.qz * dhz;
-            sfx -= wi * (qv.qx - dotq * dhx) + iw * qv.c * dhx;
-            sfy -= wi * (qv.qy - dotq * dhy) + iw * qv.c * dhy;
-            sfz -= wi * (qv.qz - dotq * dhz) + iw * qv.c * dhz;
-            float gd0 = Gu_inv.xx * dhx + Gu_inv.xy * dhy + Gu_inv.xz * dhz;
-            float gd1 = Gu_inv.xy * dhx + Gu_inv.yy * dhy + Gu_inv.yz * dhz;
-            float gd2 = Gu_inv.xz * dhx + Gu_inv.yz * dhy + Gu_inv.zz * dhz;
-            float dgd = dhx * gd0 + dhy * gd1 + dhz * gd2;
-            lg0 += iw * (dgd * dhx - 2.0f * gd0);
-            lg1 += iw * (dgd * dhy - 2.0f * gd1);
-            lg2 += iw * (dgd * dhz - 2.0f * gd2);
-            wsum2 += iw;
-          }
-        }
+        lv.for_neighbors<Coupled>(u, er_pair_norm, [&](uint32_t v, float iw, float, float gw) {
+          float dx = x[v] - ux, dy = y[v] - uy, dz = z[v] - uz;
+          float id = 1.0f / std::sqrt(dx * dx + dy * dy + dz * dz + 1.0f);
+          float dhx = dx * id, dhy = dy * id, dhz = dz * id, wi = iw * id;
+          const Vec4& qv = q_cur[v];
+          float dotq = qv.qx * dhx + qv.qy * dhy + qv.qz * dhz;
+          sfx -= wi * (qv.qx - dotq * dhx) + iw * qv.c * dhx;
+          sfy -= wi * (qv.qy - dotq * dhy) + iw * qv.c * dhy;
+          sfz -= wi * (qv.qz - dotq * dhz) + iw * qv.c * dhz;
+          float gd0 = Gu_inv.xx * dhx + Gu_inv.xy * dhy + Gu_inv.xz * dhz;
+          float gd1 = Gu_inv.xy * dhx + Gu_inv.yy * dhy + Gu_inv.yz * dhz;
+          float gd2 = Gu_inv.xz * dhx + Gu_inv.yz * dhy + Gu_inv.zz * dhz;
+          float dgd = dhx * gd0 + dhy * gd1 + dhz * gd2;
+          lg0 += gw * (dgd * dhx - 2.0f * gd0);
+          lg1 += gw * (dgd * dhy - 2.0f * gd1);
+          lg2 += gw * (dgd * dhz - 2.0f * gd2);
+          wsum2 += gw;
+        });
         sym_fx[u] = sfx; sym_fy[u] = sfy; sym_fz[u] = sfz;
         if (wsum2 > 1e-6f) {
           float sgl = -alpha_g / (3.0f * wsum2);
@@ -1788,6 +1851,7 @@ static void run_level(const Level& lv, float er_pair_norm, int iters, int p2_end
         fp_cnt += t_fpcnt[t];
       }
     }
+    if (lv.use_gap && budget.reached(step+1)) break;
   }
   std::cout << "  [geodesic " << (lv.use_gap ? "L0" : "L1") << "] max_c=" << std::setprecision(3) << max_cr
             << " mean_|c|/mean_|a|=" << std::setprecision(4) << (sum_ar > 0 ? sum_cr / sum_ar : 0.0)
@@ -1807,8 +1871,10 @@ static void run_mera2(const std::vector<uint32_t>& bb_list, const std::vector<ui
                       FarFft3D& far_fft, DensityPressure64& dpress,
                       const std::vector<std::array<float, 3>>& fib_dirs,
                       std::vector<float>& x_out, std::vector<float>& y_out,
-                      std::vector<float>& z_out, std::vector<float>& tau_out) {
+                      std::vector<float>& z_out, std::vector<float>& tau_out,
+                      Coupling beta, pullback::Options gpu) {
   auto t_start = std::chrono::steady_clock::now();
+  gpu.budget.start = t_start;
   const uint32_t N_all = uint32_t(mass_all.size());
   const uint32_t N0 = uint32_t(bb_list.size());
   std::vector<uint32_t> g2l(N_all, UINT32_MAX);
@@ -1837,7 +1903,8 @@ static void run_mera2(const std::vector<uint32_t>& bb_list, const std::vector<ui
     if (lev.size() >= 2) { L0.events.push_back(std::move(lev)); L0.ev_w.push_back(1.0f); }
   }
 
-  Level L1 = coarsen_l1(L0, er_pair_norm, 2, nt, rng_seed, k_cap);
+  Level L1 = coarsen_l1(L0, er_pair_norm, 2, nt, rng_seed, k_cap, beta, beta.enabled() || gpu.enabled);
+  auto run_level = beta.enabled() ? &mera2::run_level<true> : &mera2::run_level<false>;
   double tc = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_start).count();
   std::cout << "  [mera2] L0=" << N0 << " (E=" << L0.adj.size() << ") -> L1=" << L1.N
             << " (E=" << L1.adj.size() << ", avg_d=" << std::fixed << std::setprecision(1)
@@ -1861,10 +1928,19 @@ static void run_mera2(const std::vector<uint32_t>& bb_list, const std::vector<ui
     by1[i] = r * std::sin(ph) * std::sin(th);
     bz1[i] = r * std::cos(ph);
   }
-  // L1 ≡ L0 동일 물리 법칙(fixed_p1=true): 상전이(p2_end=36/p_trans=12) 및 d/160 스케일 제거
-  run_level(L1, er_pair_norm, 80, 0, 0, true, k_hull, gamma_var, lambda_var, m_tot, nt,
-            far_fft, dpress, fib_dirs, bx1, by1, bz1, bvx1, bvy1, bvz1, bt1);
-  std::cout << "  [mera2] L1 init=R3 quasirandom sphere (1 Big Bang, 0 cherry-pick) -> 80 steps\n";
+#ifdef ARITHFIELD_METAL
+  if (gpu.enabled && !gpu.fineOnly) {
+    if (gpu.affinity == "mdl" && !gpu.fixedLayout) {
+      mdl::coarse(gpu, L1.tree.depth, L1.off, L1.adj, L1.tree.code, bx1, by1, bz1);
+    } else pullback::evolve(gpu, 1, 80, L1.tree.depth, L1.off, L1.adj, L1.tree.code, bx1, by1, bz1);
+  } else
+#endif
+  {
+    // L1 ≡ L0 동일 물리 법칙(fixed_p1=true): 상전이(p2_end=36/p_trans=12) 및 d/160 스케일 제거
+    run_level(L1, er_pair_norm, 80, 0, 0, true, k_hull, gamma_var, lambda_var, m_tot, nt,
+              far_fft, dpress, fib_dirs, bx1, by1, bz1, bvx1, bvy1, bvz1, bt1, gpu.budget);
+    std::cout << "  [mera2] L1 init=R3 quasirandom sphere (1 Big Bang, 0 cherry-pick) -> 80 steps\n";
+  }
 
   // Prolongate L1 -> L0: mt19937 RNG 없이 단일 빅뱅과 동일한 R₃ 저불일치 준난수 구면(r<=2) 미세 분리
   std::vector<float> x0(N0), y0(N0), z0(N0), vx0(N0, 0), vy0(N0, 0), vz0(N0, 0), t0(N0, 0);
@@ -1883,6 +1959,28 @@ static void run_mera2(const std::vector<uint32_t>& bb_list, const std::vector<ui
     t0[i] = bt1[p];
   }
 
+#ifdef ARITHFIELD_METAL
+  if (gpu.enabled) {
+    if (gpu.affinity == "mdl") {
+      // Root and path in active project-index order, before GPU permutation.
+      std::ofstream out(gpu.output+"/mdl-tree.bin",std::ios::binary);
+      uint32_t header[]={0x31544641u,N0,uint32_t(L0.tree.depth),rng_seed};
+      out.write(reinterpret_cast<const char*>(header),sizeof(header));
+      out.write(reinterpret_cast<const char*>(L0.tree.code.data()),N0*sizeof(uint64_t));
+      out.close();
+      if (!out) throw std::runtime_error("cannot save arithmetic tree");
+    }
+    // The GPU sorts the CSR by frozen tree address, then restores input order.
+    pullback::evolve(gpu, 0, l0_iters, L0.tree.depth, L0.off, L0.adj, L0.tree.code, x0, y0, z0);
+    for (uint32_t i = 0; i < N0; ++i) {
+      uint32_t g = l2g[i];
+      x_out[g] = x0[i]; y_out[g] = y0[i]; z_out[g] = z0[i];
+      // Final spatial stress is recomputed on the output graph before export.
+      tau_out[g] = 0;
+    }
+    return;
+  }
+#endif
   // Morton3D Z-order 재정렬 + LEB128 gap-varint 압축 영역 직접 연산!
   auto tm = std::chrono::steady_clock::now();
   float mnx = 1e30f, mxx = -1e30f, mny = 1e30f, mxy = -1e30f, mnz = 1e30f, mxz = -1e30f;
@@ -1904,13 +2002,14 @@ static void run_mera2(const std::vector<uint32_t>& bb_list, const std::vector<ui
   std::sort(keys.begin(), keys.end());
   std::vector<uint32_t> o2n(N0), n2o(N0);
   for (uint32_t r = 0; r < N0; ++r) { o2n[keys[r].second] = r; n2o[r] = keys[r].second; }
-  auto perm_f = [&](std::vector<float>& a) {
-    std::vector<float> b(N0);
+  auto perm_f = [&](auto& a) {
+    std::decay_t<decltype(a)> b(N0);
     for (uint32_t u = 0; u < N0; ++u) b[o2n[u]] = a[u];
     a.swap(b);
   };
   perm_f(x0); perm_f(y0); perm_f(z0); perm_f(vx0); perm_f(vy0); perm_f(vz0); perm_f(t0);
   perm_f(L0.mass); perm_f(L0.cond);
+  if (beta.enabled()) perm_f(L0.tree.code);
   {
     std::vector<uint32_t> nl(N0);
     for (uint32_t u = 0; u < N0; ++u) nl[o2n[u]] = l2g[u];
@@ -1945,7 +2044,7 @@ static void run_mera2(const std::vector<uint32_t>& bb_list, const std::vector<ui
             << std::setprecision(1) << (L0.gdata.size() / 1e6) << " MB) -> " << l0_iters << " steps\n";
 
   run_level(L0, er_pair_norm, l0_iters, 0, 0, true, k_hull, gamma_var, lambda_var, m_tot, nt,
-            far_fft, dpress, fib_dirs, x0, y0, z0, vx0, vy0, vz0, t0);
+            far_fft, dpress, fib_dirs, x0, y0, z0, vx0, vy0, vz0, t0, gpu.budget);
 
   for (uint32_t i = 0; i < N0; ++i) {
     uint32_t g = l2g[i];
@@ -1964,7 +2063,72 @@ int main(int argc, char** argv) {
   const size_t bb_target = (argc >= 3) ? std::stoull(argv[2]) : 25000;
   const int iters_bb = (argc >= 4) ? std::stoi(argv[3]) : 140;
   const bool is_tentri = (argc >= 5 && std::string(argv[4]) == "unified_tentri");
-  const bool is_mera2 = (argc >= 5 && std::string(argv[4]) == "mera2");
+  const bool is_arith = argc >= 5 && std::string(argv[4]) == "mera2_arith";
+  pullback::Options gpu;
+  gpu.fineOnly = argc >= 5 && std::string(argv[4]) == "pullback_fine";
+  gpu.enabled = gpu.fineOnly || (argc >= 5 && std::string(argv[4]) == "pullback_metal");
+  if (argc >= 7 && std::string(argv[argc-2]) == "--budget-seconds") {
+    char* end = nullptr;
+    gpu.budget.seconds = std::strtod(argv[argc-1], &end);
+    if ((!gpu.enabled && std::string(argv[4]) != "mera2") || *end ||
+        !std::isfinite(gpu.budget.seconds) || gpu.budget.seconds <= 0) {
+      std::cerr << "--budget-seconds needs a positive time for mera2 or Metal\n";
+      return 2;
+    }
+    argc -= 2;
+  }
+  if (gpu.enabled) {
+#ifndef ARITHFIELD_METAL
+    std::cerr << "Metal support required. Build with ./metal/build.sh and run ./sim_metal_3d.\n";
+    return 2;
+#else
+    gpu.output = data;
+    auto parse_float = [](const char* arg, float& value) {
+      char* end = nullptr;
+      value = std::strtof(arg, &end);
+      return end != arg && !*end && std::isfinite(value);
+    };
+    if (argc > 13) gpu.affinity = argv[13];
+    if (gpu.affinity == "mdl_fixed") {
+      gpu.fixedLayout = true;
+      gpu.affinity = "mdl";
+    }
+    if (argc > 14) gpu.field = std::string(argv[14]) == "field";
+    if (argc > 16) gpu.meshSide = std::string(argv[16]) == "64" ? 64 :
+                                   std::string(argv[16]) == "128" ? 128 : 0;
+    if (argc > 17) gpu.strengthMass = std::string(argv[17]) == "strength";
+    if (argc > 18) gpu.metricPower = std::string(argv[18]) == "1" ? 1 :
+                                      std::string(argv[18]) == "2" ? 2 : 0;
+    if (argc > 19 || !gpu.metricPower || !gpu.meshSide || (argc > 14 && !gpu.field) ||
+        (argc > 17 && !gpu.strengthMass && std::string(argv[17]) != "unit") ||
+        (argc > 15 && (!parse_float(argv[15], gpu.meshStep) || gpu.meshStep <= 0)) ||
+        (argc > 11 && !parse_float(argv[11], gpu.theta)) ||
+        (argc > 12 && !parse_float(argv[12], gpu.length)) || gpu.theta < 0 || gpu.length <= 0 ||
+        (gpu.affinity != "tree" && gpu.affinity != "plain" && gpu.affinity != "shuffle" && gpu.affinity != "mdl") ||
+        (gpu.affinity == "mdl" && (gpu.fineOnly || !gpu.field || gpu.theta != 0 ||
+                                  !gpu.strengthMass || gpu.metricPower != 2 || gpu.budget.seconds))) {
+      std::cerr << "After l0_iters use [theta >= 0] [length > 0] [tree|plain|shuffle|mdl|mdl_fixed] [field [mesh_step > 0 [64|128 [unit|strength [1|2]]]]]\n";
+      return 2;
+    }
+#endif
+  }
+  const bool is_mera2 = gpu.enabled || is_arith || (argc >= 5 && std::string(argv[4]) == "mera2");
+  mera2::Coupling beta;
+  if (is_arith) {
+    auto parse_beta = [](const char* arg, float& value) {
+      char* end = nullptr;
+      value = std::strtof(arg, &end);
+      return end != arg && !*end && value >= 0 && value < 1;
+    };
+    std::string mode = argc > 13 ? argv[13] : "tree";
+    beta = {0.75f, 0.75f, mode == "shuffle"};
+    if (argc > 14 || (!beta.shuffle && mode != "tree") ||
+        (argc > 11 && !parse_beta(argv[11], beta.force)) ||
+        (argc > 12 && !parse_beta(argv[12], beta.metric))) {
+      std::cerr << "mera2_arith: after l0_iters use [force_beta] [metric_beta] [tree|shuffle], 0 <= beta < 1\n";
+      return 2;
+    }
+  }
   const bool is_var = is_mera2 || (argc >= 5 && std::string(argv[4]) == "unified_var");
   const bool is_tau_shield = (argc >= 5 && std::string(argv[4]) == "unified_tau_shield");
   const bool is_adelic_I = is_var || is_tau_shield || (argc >= 5 && std::string(argv[4]) == "unified_adelic_I");
@@ -1996,6 +2160,11 @@ int main(int argc, char** argv) {
   // eig_efften/korteweg은 고유벡터 시드를 쓰되, phase 모드는 균일 랜덤 출발 + p:2->1 상전이로 자체 수렴한다!
   const bool use_eigen_seed = (!is_pure || is_eig_efften) && !is_phase;
   const uint32_t rng_seed = (argc >= 6) ? uint32_t(std::stoul(argv[5])) : 42u;
+  gpu.seed = rng_seed;
+  if (gpu.enabled && mera_l0_it <= 0) {
+    std::cerr << "pullback requires a positive number of L0 steps\n";
+    return 2;
+  }
   // pure/pure3/tensor 모드도 등가 원리(F = m·a, sqrt(deg) 보정 0)를 공유하되, 시드·구속·어닐링·냉각·슬리핑을 전부 끈다.
   // tensor는 pure3(k_press=13.5)의 스칼라 압력만 3x3 헤시안 이방성 텐서 압력으로 바꾼 대조 실험이다.
   const bool is_newton = (argc >= 5 && (std::string(argv[4]) == "newton" || is_pure));
@@ -2493,9 +2662,14 @@ int main(int argc, char** argv) {
   uint32_t last_slept = 0;
 
   if (is_mera2) {
-    mera2::run_mera2(bb_list, off, adj, events, mass, er_cond, er_pair_norm, rng_seed, k_hull,
-                     abi_gamma, stress_beta, mera_kcap, mera_l0_it, n_threads,
-                     far_fft, dpress, fib_dirs, x, y, z, tau_u);
+    try {
+      mera2::run_mera2(bb_list, off, adj, events, mass, er_cond, er_pair_norm, rng_seed, k_hull,
+                       abi_gamma, stress_beta, mera_kcap, mera_l0_it, n_threads,
+                       far_fft, dpress, fib_dirs, x, y, z, tau_u, beta, gpu);
+    } catch (const std::exception& ex) {
+      std::cerr << "Layout failed: " << ex.what() << "\n";
+      return 3;
+    }
   } else for (int step = 0; step < iters_bb; ++step) {
     auto t_st0 = std::chrono::steady_clock::now();
     float ox = 0, oy = 0, oz = 0, fcell = 1;

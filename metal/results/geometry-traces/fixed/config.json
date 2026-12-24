@@ -1,0 +1,38 @@
+{
+  "modes": [
+    "metal_curvature",
+    "metal_strength",
+    "metal_strength_curvature",
+    "metal_field",
+    "mera2"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "theta": 0.0,
+  "length": 100.0,
+  "steps": 100,
+  "mesh_step": 0.25,
+  "mesh_side": 128,
+  "geometry": {
+    "metal_curvature": [
+      "unit",
+      2
+    ],
+    "metal_strength": [
+      "strength",
+      1
+    ],
+    "metal_strength_curvature": [
+      "strength",
+      2
+    ],
+    "metal_field": [
+      "unit",
+      1
+    ]
+  },
+  "exe_sha256": "69dc74421f15a486b49405829582f5364c2039728a6f59854d4594686dbfdaaa"
+}

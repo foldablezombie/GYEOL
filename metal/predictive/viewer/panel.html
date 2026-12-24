@@ -1,0 +1,17 @@
+<section id="lab" aria-label="실험 결과 탐색">
+ <header><div><small>ARITHFIELD　/　arXiv</small><h1>논문우주 <span>10,000편</span></h1></div>
+ <button type="button" id="fold" aria-expanded="true" aria-label="모델 설정 접기">−</button></header>
+ <div class="inside">
+  <div class="tabs" id="split"><button data-key="random">무작위 분할</button><button data-key="time">시간순 분할</button></div>
+  <div id="choices"></div>
+  <div class="readout"><div><small>Recall@10</small><b id="r10"></b></div><div><small>MRR</small><b id="mrr"></b></div><div><small>bit / 정답</small><b id="bits"></b></div></div>
+  <div id="desc"></div>
+  <div class="line"><label for="seed">배치 시드</label><select id="seed"><option>42</option><option>43</option><option>44</option></select></div>
+  <div class="line"><label for="links">인용선</label><select id="links"><option value="train">훈련 인용</option><option value="test">가린 인용 전체</option><option value="hit">적중 · 동점 포함</option><option value="miss">찾지 못한 인용</option></select></div>
+  <div class="line"><label for="display">좌표 표시</label><select id="display"><option value="spread">겹침 완화</option><option value="exact">원래 좌표</option></select></div>
+  <p id="legend"></p>
+  <p id="explain"></p>
+  <button type="button" id="example">인용 사례 살펴보기　→</button>
+ </div>
+</section>
+<div id="guide">드래그 회전　·　휠 확대　·　Shift + 드래그 이동　·　별 선택</div>

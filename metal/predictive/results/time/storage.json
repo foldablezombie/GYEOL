@@ -1,0 +1,272 @@
+[
+  {
+    "seed": 42,
+    "model": "A",
+    "bytes": 8856,
+    "side": 4183,
+    "payload": 4673,
+    "bits": 0,
+    "seconds": 0.025429916999999413
+  },
+  {
+    "seed": 42,
+    "model": "B",
+    "bytes": 13989,
+    "side": 10044,
+    "payload": 3945,
+    "bits": 3,
+    "seconds": 0.4094811250000001
+  },
+  {
+    "seed": 42,
+    "model": "C",
+    "bytes": 10885,
+    "side": 7083,
+    "payload": 3802,
+    "bits": 0,
+    "seconds": 0.038357582999999806
+  },
+  {
+    "seed": 42,
+    "model": "D",
+    "bytes": 9602,
+    "side": 5561,
+    "payload": 4041,
+    "bits": 3,
+    "seconds": 0.05368133300000011
+  },
+  {
+    "seed": 42,
+    "model": "E",
+    "bytes": 11915,
+    "side": 8651,
+    "payload": 3264,
+    "bits": 3,
+    "seconds": 0.07966866599999989
+  },
+  {
+    "seed": 42,
+    "model": "F",
+    "bytes": 12643,
+    "side": 9200,
+    "payload": 3443,
+    "bits": 3,
+    "seconds": 0.08650191599999957
+  },
+  {
+    "seed": 42,
+    "model": "mera2",
+    "bytes": 11493,
+    "side": 7486,
+    "payload": 4007,
+    "bits": 3,
+    "seconds": 0.05701674999999984
+  },
+  {
+    "seed": 42,
+    "model": "hierarchy",
+    "bytes": 14092,
+    "side": 10898,
+    "payload": 3194,
+    "bits": 3,
+    "seconds": 0.8580237500000001
+  },
+  {
+    "seed": 42,
+    "model": "Z",
+    "bytes": 9773,
+    "side": 5717,
+    "payload": 4056,
+    "bits": 3,
+    "seconds": 0.0591005839999994
+  },
+  {
+    "seed": 42,
+    "model": "late",
+    "bytes": 11897,
+    "side": 8470,
+    "payload": 3427,
+    "bits": 3,
+    "seconds": 0.0887339590000007
+  },
+  {
+    "seed": 43,
+    "model": "A",
+    "bytes": 8856,
+    "side": 4183,
+    "payload": 4673,
+    "bits": 0,
+    "seconds": 0.025434457999999438
+  },
+  {
+    "seed": 43,
+    "model": "B",
+    "bytes": 13988,
+    "side": 10078,
+    "payload": 3910,
+    "bits": 3,
+    "seconds": 0.4272622909999999
+  },
+  {
+    "seed": 43,
+    "model": "C",
+    "bytes": 10885,
+    "side": 7083,
+    "payload": 3802,
+    "bits": 0,
+    "seconds": 0.04206533400000012
+  },
+  {
+    "seed": 43,
+    "model": "D",
+    "bytes": 9521,
+    "side": 5449,
+    "payload": 4072,
+    "bits": 3,
+    "seconds": 0.05781866699999938
+  },
+  {
+    "seed": 43,
+    "model": "E",
+    "bytes": 11903,
+    "side": 8625,
+    "payload": 3278,
+    "bits": 3,
+    "seconds": 0.08515775000000048
+  },
+  {
+    "seed": 43,
+    "model": "F",
+    "bytes": 12625,
+    "side": 9174,
+    "payload": 3451,
+    "bits": 3,
+    "seconds": 0.09101866699999839
+  },
+  {
+    "seed": 43,
+    "model": "mera2",
+    "bytes": 11495,
+    "side": 7466,
+    "payload": 4029,
+    "bits": 3,
+    "seconds": 0.06339033299999919
+  },
+  {
+    "seed": 43,
+    "model": "hierarchy",
+    "bytes": 14470,
+    "side": 11270,
+    "payload": 3200,
+    "bits": 3,
+    "seconds": 0.8499790830000009
+  },
+  {
+    "seed": 43,
+    "model": "Z",
+    "bytes": 9769,
+    "side": 5699,
+    "payload": 4070,
+    "bits": 3,
+    "seconds": 0.057269500000000306
+  },
+  {
+    "seed": 43,
+    "model": "late",
+    "bytes": 11786,
+    "side": 8344,
+    "payload": 3442,
+    "bits": 3,
+    "seconds": 0.08506195800000071
+  },
+  {
+    "seed": 44,
+    "model": "A",
+    "bytes": 8856,
+    "side": 4183,
+    "payload": 4673,
+    "bits": 0,
+    "seconds": 0.02739700000000056
+  },
+  {
+    "seed": 44,
+    "model": "B",
+    "bytes": 13999,
+    "side": 10062,
+    "payload": 3937,
+    "bits": 3,
+    "seconds": 0.45835470899999997
+  },
+  {
+    "seed": 44,
+    "model": "C",
+    "bytes": 10885,
+    "side": 7083,
+    "payload": 3802,
+    "bits": 0,
+    "seconds": 0.045562999999999576
+  },
+  {
+    "seed": 44,
+    "model": "D",
+    "bytes": 9441,
+    "side": 5357,
+    "payload": 4084,
+    "bits": 3,
+    "seconds": 0.06317495899999948
+  },
+  {
+    "seed": 44,
+    "model": "E",
+    "bytes": 11914,
+    "side": 8611,
+    "payload": 3303,
+    "bits": 3,
+    "seconds": 0.0877494590000012
+  },
+  {
+    "seed": 44,
+    "model": "F",
+    "bytes": 12676,
+    "side": 9214,
+    "payload": 3462,
+    "bits": 3,
+    "seconds": 0.09039137499999939
+  },
+  {
+    "seed": 44,
+    "model": "mera2",
+    "bytes": 11602,
+    "side": 7508,
+    "payload": 4094,
+    "bits": 3,
+    "seconds": 0.059284999999999144
+  },
+  {
+    "seed": 44,
+    "model": "hierarchy",
+    "bytes": 13723,
+    "side": 10514,
+    "payload": 3209,
+    "bits": 3,
+    "seconds": 0.8437692499999994
+  },
+  {
+    "seed": 44,
+    "model": "Z",
+    "bytes": 9782,
+    "side": 5686,
+    "payload": 4096,
+    "bits": 3,
+    "seconds": 0.06215433399999881
+  },
+  {
+    "seed": 44,
+    "model": "late",
+    "bytes": 11723,
+    "side": 8242,
+    "payload": 3481,
+    "bits": 3,
+    "seconds": 0.09339141599999934
+  }
+]

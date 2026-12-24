@@ -1,0 +1,975 @@
+{
+  "depth": 4,
+  "dim": 3,
+  "C_depth": 4,
+  "D_dim": 3,
+  "seconds": 11.065520916999999,
+  "records": [
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 0,
+      "dim": 0,
+      "bits": 9240.429503931646,
+      "run": null
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 0,
+      "dim": 1,
+      "bits": 8704.239850811478,
+      "run": {
+        "seed": 42,
+        "depth": 0,
+        "dim": 1,
+        "wall": 0.1961646250000001,
+        "gpu": 0.10651,
+        "bytes": 39299596,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 17773.859102726,
+        "final": 15250.896412373
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 0,
+      "dim": 2,
+      "bits": 8600.374208508485,
+      "run": {
+        "seed": 42,
+        "depth": 0,
+        "dim": 2,
+        "wall": 0.14420158399999994,
+        "gpu": 0.0735871,
+        "bytes": 39299596,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 17606.976939201,
+        "final": 14942.747401476
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 0,
+      "dim": 3,
+      "bits": 8681.411725581796,
+      "run": {
+        "seed": 42,
+        "depth": 0,
+        "dim": 3,
+        "wall": 0.11748162499999992,
+        "gpu": 0.0638002,
+        "bytes": 39299596,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 17493.717099428,
+        "final": 15071.765020609
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 1,
+      "dim": 0,
+      "bits": 8306.447078614956,
+      "run": null
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 1,
+      "dim": 1,
+      "bits": 7976.255229074506,
+      "run": {
+        "seed": 42,
+        "depth": 1,
+        "dim": 1,
+        "wall": 0.15848400000000007,
+        "gpu": 0.099962,
+        "bytes": 39459461,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 14919.764843702,
+        "final": 12759.729992151
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 1,
+      "dim": 2,
+      "bits": 7919.758005026868,
+      "run": {
+        "seed": 42,
+        "depth": 1,
+        "dim": 2,
+        "wall": 0.17778033299999985,
+        "gpu": 0.10352,
+        "bytes": 39459461,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 14760.322479725,
+        "final": 12442.336904526
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 1,
+      "dim": 3,
+      "bits": 7924.494483310156,
+      "run": {
+        "seed": 42,
+        "depth": 1,
+        "dim": 3,
+        "wall": 0.18761204200000003,
+        "gpu": 0.115718,
+        "bytes": 39459461,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 14627.379175186,
+        "final": 12454.53522718
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 2,
+      "dim": 0,
+      "bits": 7798.308950486822,
+      "run": null
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 2,
+      "dim": 1,
+      "bits": 7488.54678931632,
+      "run": {
+        "seed": 42,
+        "depth": 2,
+        "dim": 1,
+        "wall": 0.16693350000000007,
+        "gpu": 0.0867558,
+        "bytes": 40096341,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 12186.43902874,
+        "final": 10105.193969488
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 2,
+      "dim": 2,
+      "bits": 7435.495203146786,
+      "run": {
+        "seed": 42,
+        "depth": 2,
+        "dim": 2,
+        "wall": 0.23503045800000022,
+        "gpu": 0.15392,
+        "bytes": 40096341,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 12023.443405151,
+        "final": 9778.4427086115
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 2,
+      "dim": 3,
+      "bits": 7456.816202670983,
+      "run": {
+        "seed": 42,
+        "depth": 2,
+        "dim": 3,
+        "wall": 0.22486570800000028,
+        "gpu": 0.14005,
+        "bytes": 40096341,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 11881.794293165,
+        "final": 9643.6304805279
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 3,
+      "dim": 0,
+      "bits": 7344.252723045606,
+      "run": null
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 3,
+      "dim": 1,
+      "bits": 7246.57277693846,
+      "run": {
+        "seed": 42,
+        "depth": 3,
+        "dim": 1,
+        "wall": 0.17452233399999972,
+        "gpu": 0.0893927,
+        "bytes": 42594712,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 9566.7478944063,
+        "final": 7753.8618654236
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 3,
+      "dim": 2,
+      "bits": 7144.342753170246,
+      "run": {
+        "seed": 42,
+        "depth": 3,
+        "dim": 2,
+        "wall": 0.1374438330000003,
+        "gpu": 0.0600784,
+        "bytes": 42594712,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 9407.9793089628,
+        "final": 7414.7258943468
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 3,
+      "dim": 3,
+      "bits": 7153.387607988896,
+      "run": {
+        "seed": 42,
+        "depth": 3,
+        "dim": 3,
+        "wall": 0.10530833400000006,
+        "gpu": 0.0428943,
+        "bytes": 42594712,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 9272.7979655266,
+        "final": 7359.1202807277
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 4,
+      "dim": 0,
+      "bits": 7165.3316349956785,
+      "run": null
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 4,
+      "dim": 1,
+      "bits": 7091.029565390232,
+      "run": {
+        "seed": 42,
+        "depth": 4,
+        "dim": 1,
+        "wall": 0.12218600000000013,
+        "gpu": 0.0604413,
+        "bytes": 50872909,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 7786.26804021,
+        "final": 6128.7213915139
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 4,
+      "dim": 2,
+      "bits": 7007.861429193735,
+      "run": {
+        "seed": 42,
+        "depth": 4,
+        "dim": 2,
+        "wall": 0.10046858300000006,
+        "gpu": 0.04473,
+        "bytes": 50872909,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 7647.3478600681,
+        "final": 5861.4383838177
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 4,
+      "dim": 3,
+      "bits": 7025.74521167995,
+      "run": {
+        "seed": 42,
+        "depth": 4,
+        "dim": 3,
+        "wall": 0.11195950000000021,
+        "gpu": 0.0531482,
+        "bytes": 50872909,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 7528.7099286318,
+        "final": 5762.7865788266
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 6,
+      "dim": 0,
+      "bits": 7392.308712802895,
+      "run": null
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 6,
+      "dim": 1,
+      "bits": 7386.763311192138,
+      "run": {
+        "seed": 42,
+        "depth": 6,
+        "dim": 1,
+        "wall": 0.1521570419999998,
+        "gpu": 0.0735185,
+        "bytes": 93613432,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 5944.8591972813,
+        "final": 4611.3925943794
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 6,
+      "dim": 2,
+      "bits": 7346.669287178527,
+      "run": {
+        "seed": 42,
+        "depth": 6,
+        "dim": 2,
+        "wall": 0.16537262499999983,
+        "gpu": 0.0766244,
+        "bytes": 93613432,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 5836.4037938192,
+        "final": 4335.1159818955
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 6,
+      "dim": 3,
+      "bits": 7322.523059281626,
+      "run": {
+        "seed": 42,
+        "depth": 6,
+        "dim": 3,
+        "wall": 0.2033548750000005,
+        "gpu": 0.113007,
+        "bytes": 93613432,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 5735.9022963345,
+        "final": 4182.325511842
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 10,
+      "dim": 0,
+      "bits": 8107.732601964559,
+      "run": null
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 10,
+      "dim": 1,
+      "bits": 8106.923257301927,
+      "run": {
+        "seed": 42,
+        "depth": 10,
+        "dim": 1,
+        "wall": 0.20031933400000046,
+        "gpu": 0.101773,
+        "bytes": 122328032,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 5797.8765119985,
+        "final": 4535.5057625184
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 10,
+      "dim": 2,
+      "bits": 8070.9077223825825,
+      "run": {
+        "seed": 42,
+        "depth": 10,
+        "dim": 2,
+        "wall": 0.2519524999999998,
+        "gpu": 0.158051,
+        "bytes": 122328032,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 5695.3701579645,
+        "final": 4276.9933237284
+      }
+    },
+    {
+      "block": 0,
+      "training": 2570,
+      "events": 857,
+      "depth": 10,
+      "dim": 3,
+      "bits": 8035.211880105221,
+      "run": {
+        "seed": 42,
+        "depth": 10,
+        "dim": 3,
+        "wall": 0.2183324579999999,
+        "gpu": 0.118985,
+        "bytes": 122328032,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 5598.265234068,
+        "final": 4174.0013381159
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 0,
+      "dim": 0,
+      "bits": 9081.545361343347,
+      "run": null
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 0,
+      "dim": 1,
+      "bits": 8658.606061286255,
+      "run": {
+        "seed": 42,
+        "depth": 0,
+        "dim": 1,
+        "wall": 0.1956535000000006,
+        "gpu": 0.119571,
+        "bytes": 53105025,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 23612.346274376,
+        "final": 20644.74625802
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 0,
+      "dim": 2,
+      "bits": 8377.039318328596,
+      "run": {
+        "seed": 42,
+        "depth": 0,
+        "dim": 2,
+        "wall": 0.1645597910000003,
+        "gpu": 0.0970189,
+        "bytes": 53105025,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 23398.237218857,
+        "final": 19937.37861228
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 0,
+      "dim": 3,
+      "bits": 8268.133138002639,
+      "run": {
+        "seed": 42,
+        "depth": 0,
+        "dim": 3,
+        "wall": 0.19841416600000006,
+        "gpu": 0.123469,
+        "bytes": 53105025,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 23222.277136803,
+        "final": 19608.005761623
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 1,
+      "dim": 0,
+      "bits": 8219.251870678403,
+      "run": null
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 1,
+      "dim": 1,
+      "bits": 7787.833681978723,
+      "run": {
+        "seed": 42,
+        "depth": 1,
+        "dim": 1,
+        "wall": 0.19757270900000012,
+        "gpu": 0.121799,
+        "bytes": 53292204,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 19935.103602171,
+        "final": 17139.367625833
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 1,
+      "dim": 2,
+      "bits": 7674.490964199185,
+      "run": {
+        "seed": 42,
+        "depth": 1,
+        "dim": 2,
+        "wall": 0.16902887499999952,
+        "gpu": 0.110087,
+        "bytes": 53292204,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 19705.781364679,
+        "final": 16615.021031141
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 1,
+      "dim": 3,
+      "bits": 7601.075380536398,
+      "run": {
+        "seed": 42,
+        "depth": 1,
+        "dim": 3,
+        "wall": 0.2075717500000005,
+        "gpu": 0.132873,
+        "bytes": 53292204,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 19523.88027072,
+        "final": 16352.846990585
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 2,
+      "dim": 0,
+      "bits": 7765.25515524137,
+      "run": null
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 2,
+      "dim": 1,
+      "bits": 7327.762134093696,
+      "run": {
+        "seed": 42,
+        "depth": 2,
+        "dim": 1,
+        "wall": 0.209967958,
+        "gpu": 0.132292,
+        "bytes": 54034100,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 16373.838507652,
+        "final": 13630.155356646
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 2,
+      "dim": 2,
+      "bits": 7243.89817403043,
+      "run": {
+        "seed": 42,
+        "depth": 2,
+        "dim": 2,
+        "wall": 0.256990375,
+        "gpu": 0.176149,
+        "bytes": 54034100,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 16134.149445772,
+        "final": 13128.191222548
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 2,
+      "dim": 3,
+      "bits": 7208.343935991528,
+      "run": {
+        "seed": 42,
+        "depth": 2,
+        "dim": 3,
+        "wall": 0.2700006660000005,
+        "gpu": 0.181513,
+        "bytes": 54034100,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 15946.422287941,
+        "final": 13132.838755012
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 3,
+      "dim": 0,
+      "bits": 7305.376005948052,
+      "run": null
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 3,
+      "dim": 1,
+      "bits": 7026.923328868046,
+      "run": {
+        "seed": 42,
+        "depth": 3,
+        "dim": 1,
+        "wall": 0.2820309160000001,
+        "gpu": 0.190237,
+        "bytes": 56930617,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 12857.505250752,
+        "final": 10532.464299083
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 3,
+      "dim": 2,
+      "bits": 6911.125914024276,
+      "run": {
+        "seed": 42,
+        "depth": 3,
+        "dim": 2,
+        "wall": 0.16868574999999986,
+        "gpu": 0.089541,
+        "bytes": 56930617,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 12631.885925412,
+        "final": 10096.616084278
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 3,
+      "dim": 3,
+      "bits": 6872.48710082231,
+      "run": {
+        "seed": 42,
+        "depth": 3,
+        "dim": 3,
+        "wall": 0.19977862500000043,
+        "gpu": 0.119406,
+        "bytes": 56930617,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 12457.668012112,
+        "final": 9852.5495472029
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 4,
+      "dim": 0,
+      "bits": 7128.668747483736,
+      "run": null
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 4,
+      "dim": 1,
+      "bits": 6961.108305266587,
+      "run": {
+        "seed": 42,
+        "depth": 4,
+        "dim": 1,
+        "wall": 0.1603301659999996,
+        "gpu": 0.0779522,
+        "bytes": 66445600,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 10494.968055189,
+        "final": 8426.4712237045
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 4,
+      "dim": 2,
+      "bits": 6828.6215544200295,
+      "run": {
+        "seed": 42,
+        "depth": 4,
+        "dim": 2,
+        "wall": 0.1477497500000009,
+        "gpu": 0.0785856,
+        "bytes": 66445600,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 10297.604352921,
+        "final": 7994.0036190301
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 4,
+      "dim": 3,
+      "bits": 6780.587343783001,
+      "run": {
+        "seed": 42,
+        "depth": 4,
+        "dim": 3,
+        "wall": 0.14079970900000127,
+        "gpu": 0.0679235,
+        "bytes": 66445600,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 10145.029334992,
+        "final": 7838.7582909018
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 6,
+      "dim": 0,
+      "bits": 7291.536662545898,
+      "run": null
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 6,
+      "dim": 1,
+      "bits": 7206.153277597608,
+      "run": {
+        "seed": 42,
+        "depth": 6,
+        "dim": 1,
+        "wall": 0.16231683300000022,
+        "gpu": 0.0895029,
+        "bytes": 114195185,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 8033.2107311636,
+        "final": 6373.7437208574
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 6,
+      "dim": 2,
+      "bits": 7089.841349526856,
+      "run": {
+        "seed": 42,
+        "depth": 6,
+        "dim": 2,
+        "wall": 0.193227417000001,
+        "gpu": 0.124645,
+        "bytes": 114195185,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 7878.5780438185,
+        "final": 5972.5149242133
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 6,
+      "dim": 3,
+      "bits": 7042.798243854163,
+      "run": {
+        "seed": 42,
+        "depth": 6,
+        "dim": 3,
+        "wall": 0.17672987499999948,
+        "gpu": 0.0952138,
+        "bytes": 114195185,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 7756.8137227595,
+        "final": 5820.9256981052
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 10,
+      "dim": 0,
+      "bits": 7900.997611253077,
+      "run": null
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 10,
+      "dim": 1,
+      "bits": 7818.498797004172,
+      "run": {
+        "seed": 42,
+        "depth": 10,
+        "dim": 1,
+        "wall": 0.22973566599999984,
+        "gpu": 0.115827,
+        "bytes": 145410392,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 7816.110371694,
+        "final": 6252.259637353
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 10,
+      "dim": 2,
+      "bits": 7710.182584328246,
+      "run": {
+        "seed": 42,
+        "depth": 10,
+        "dim": 2,
+        "wall": 0.2409913330000002,
+        "gpu": 0.149639,
+        "bytes": 145410392,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 7666.0685215294,
+        "final": 5846.255858019
+      }
+    },
+    {
+      "block": 1,
+      "training": 3427,
+      "events": 857,
+      "depth": 10,
+      "dim": 3,
+      "bits": 7642.129087304744,
+      "run": {
+        "seed": 42,
+        "depth": 10,
+        "dim": 3,
+        "wall": 0.27101516699999983,
+        "gpu": 0.142888,
+        "bytes": 145410392,
+        "device": "Apple A18 Pro",
+        "steps": 32,
+        "initial": 7550.9749547392,
+        "final": 5633.1275688075
+      }
+    }
+  ]
+}

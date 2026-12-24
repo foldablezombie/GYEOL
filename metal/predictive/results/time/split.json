@@ -1,0 +1,10 @@
+{
+  "train": 4228,
+  "pairs": 4218,
+  "active": 1649,
+  "test": 936,
+  "warm": 0,
+  "eligible": 8467,
+  "sources": 273,
+  "excluded": 188
+}

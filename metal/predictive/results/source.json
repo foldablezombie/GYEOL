@@ -1,0 +1,20 @@
+{
+  "n": 10000,
+  "reference_sections": 9539,
+  "explicit_ids": 45691,
+  "newer_excluded": 129,
+  "directed": 5352,
+  "undirected": 5339,
+  "manifest_sha": "9eab56cd88bd327d4be53de462de3ef98a86c555fb176e68a45e637ff12e0b10",
+  "clean_bytes": 507621079,
+  "seconds": 23.537580209,
+  "system": "26.6.2",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "zstd": [
+    1,
+    5,
+    7
+  ]
+}

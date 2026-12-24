@@ -1,0 +1,12 @@
+{
+  "blocks": [
+    0,
+    249,
+    499
+  ],
+  "pairs": 300,
+  "max_similarity_error": 1.128661119675911e-06,
+  "max_count_error": 0.0,
+  "max_loss_error_bits": 0.005048321705544367,
+  "max_gain_error_bits": 0.0025207407707057428
+}

@@ -1,0 +1,2 @@
+-r ../isomorphism/requirements.txt
+scipy==1.13.1

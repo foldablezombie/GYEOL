@@ -1,0 +1,28 @@
+{
+  "source": "https://api.openalex.org/works",
+  "first_utc": "2026-12-24T03:05:55.179717+00:00",
+  "last_utc": "2026-12-24T03:09:55.980303+00:00",
+  "target": 1000000,
+  "requested": 99000,
+  "missing_ids": [],
+  "nodes": 99000,
+  "undirected_edges": 673735,
+  "complete": false,
+  "null_cited_by_count": 0,
+  "null_fwci": 1256,
+  "null_publication_year": 10,
+  "null_primary_topic": 31,
+  "references": 5246711,
+  "isolates": 14927,
+  "notes": [
+    "Only exact OpenAlex ID matches, in project order.",
+    "No self-loops. Parallel and reciprocal citations collapse into one edge.",
+    "Unknown layer, flags and null metadata use zero.",
+    "Live OpenAlex export. Original graph and auxiliary files may differ."
+  ],
+  "sha256": {
+    "project_index.u32": "e6df52b2ecb07b14a6793a9c07de3dfc27fafaff63a9c75331e837013670b183",
+    "adj.bin": "0563e9cc4fb9b2906383e9a136b4522ae1969446a591ba7ac34018ba6a11cf4d",
+    "nodes.bin": "658bb1ed41089176efd6468efaa650649f9fca7702cd20aae54bcffa051b136d"
+  }
+}
