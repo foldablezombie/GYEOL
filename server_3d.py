@@ -9,7 +9,7 @@ server_3d.py — GYEOL 3D 뷰어 및 옥트리 스트리밍 서버
   - /api/data/*: 3D 전용 바이너리/메타만 명시적 허용 목록으로 서빙 (SQLite·소스 노출 차단)
 
 엔드포인트:
-  - GET /  |  GET /index.html
+  - GET /  |  GET /index.html  |  GET /openalex.html  |  GET /repositories.html
   - GET /api/meta
   - GET /api/data/<meta_3d.json|coords_3d.bin|nodes.bin|density_3d.bin|edges_3d.bin|louvain_meta.json>
   - GET /api/search?q=...
@@ -36,6 +36,17 @@ from urllib.parse import parse_qs, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEIGHBORS_BIN = os.path.join(HERE, "neighbors_3d")
+TRANSFER_ASSETS = {
+    "/repositories.html": "text/html",
+    "/metal/portability/map-ui.js": "text/javascript",
+    "/metal/portability/results/map.js": "text/javascript",
+    "/metal/portability/results/metrics.csv": "text/csv",
+    "/openalex.html": "text/html",
+    "/metal/transfer/map.css": "text/css",
+    "/metal/transfer/map-ui.js": "text/javascript",
+    "/metal/transfer/results/map.js": "text/javascript",
+    "/metal/transfer/results/metrics.csv": "text/csv",
+}
 INDEX_HTML = os.path.join(HERE, "index.html")
 FTS_SAFE_RE = re.compile(r"[^\w\s가-힣]+", re.UNICODE)
 
@@ -367,6 +378,14 @@ def make_handler(data_dir):
         def do_GET(self):
             parsed = urlparse(self.path)
             path = parsed.path
+
+            if path in TRANSFER_ASSETS:
+                try:
+                    with open(os.path.join(HERE, path[1:]), "rb") as f:
+                        self.send_bytes(200, f.read(), TRANSFER_ASSETS[path] + "; charset=utf-8")
+                except FileNotFoundError:
+                    self.send_bytes(404, b"Missing experiment asset", "text/plain")
+                return
 
             if path in ("/", "/index.html"):
                 if not os.path.exists(INDEX_HTML):

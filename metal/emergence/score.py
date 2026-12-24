@@ -69,13 +69,14 @@ def features(x, ok, mode):
 def gpu(b, Z, q, ok, mode, reps=0):
     t = time.perf_counter()
     # Post each source only to eligible targets. Additional sources are stored after postings.
+    width = Z.shape[0]
     A = sp.diags(ok.astype("f")).dot(Z).tocsc()
     Q = Z[q].tocsr()
     ids = Q.indices
     n = A.nnz + Q.nnz
     jobs = np.stack(
         (
-            np.repeat(np.arange(len(q)) * 10000, np.diff(Q.indptr)),
+            np.repeat(np.arange(len(q)) * width, np.diff(Q.indptr)),
             A.indptr[ids],
             A.indptr[ids + 1],
             A.nnz + np.arange(Q.nnz),
@@ -83,13 +84,13 @@ def gpu(b, Z, q, ok, mode, reps=0):
         1,
     ).astype("<u4")
     with (b / "query").open("wb") as f:
-        f.write(struct.pack("<6I", n, len(jobs), len(q), 10000, mode, reps))
+        f.write(struct.pack("<6I", n, len(jobs), len(q), width, mode, reps))
         for v in (jobs, A.indices, np.zeros(Q.nnz, "i"), A.data, Q.data):
             v.tofile(f)
     data = subprocess.check_output(
         [b / "score", HERE / "score.metal", b / "query", b / "similarity"], text=True
     ).splitlines()
-    scores = np.fromfile(b / "similarity", "<u4").reshape(len(q), 10000).astype("f") / (2.0**24)
+    scores = np.fromfile(b / "similarity", "<u4").reshape(len(q), width).astype("f") / (2.0**24)
     elapsed = time.perf_counter() - t
     dev, buf = data[0].split(",")
     timing = np.array([s.split(",") for s in data[1:]], float)
@@ -108,6 +109,8 @@ def gpu(b, Z, q, ok, mode, reps=0):
         stats["trials"] = [
             timing[(timing[:, 0] > 0) & (timing[:, 1] == m), 2].tolist() for m in [1, 2]
         ]
+        if not mode:
+            stats["trials"] = [timing[timing[:, 0] > 0, 2].tolist()]
     # Independent CPU cross-check against sampled rows.
     u = np.unique(np.linspace(0, len(q) - 1, 13, dtype=int))
     R = Z.astype("d")

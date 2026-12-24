@@ -1,0 +1,134 @@
+group,field,subfield,n
+경제·사회,20,Economics and Econometrics,840
+경제·사회,33,Sociology and Political Science,312
+경제·사회,33,Education,260
+경제·사회,33,Health,146
+경제·사회,20,Finance,124
+경제·사회,33,Library and Information Sciences,51
+경제·사회,33,Urban Studies,38
+경제·사회,33,Demography,38
+경제·사회,20,"General Economics, Econometrics and Finance",36
+경제·사회,33,Communication,33
+경제·사회,33,Gender Studies,22
+경제·사회,33,Transportation,21
+경제·사회,33,Political Science and International Relations,16
+경제·사회,33,General Social Sciences,9
+경제·사회,33,Anthropology,9
+경제·사회,33,Law,9
+경제·사회,33,Human Factors and Ergonomics,8
+경제·사회,33,Cultural Studies,6
+경제·사회,33,Development,5
+경제·사회,33,Public Administration,4
+경제·사회,33,"Geography, Planning and Development",4
+경제·사회,33,Linguistics and Language,3
+경제·사회,33,Archeology,3
+경제·사회,33,Life-span and Life-course Studies,3
+수학·물리,26,Modeling and Simulation,564
+수학·물리,31,"Atomic and Molecular Physics, and Optics",451
+수학·물리,26,Statistics and Probability,385
+수학·물리,31,Condensed Matter Physics,257
+수학·물리,31,Statistical and Nonlinear Physics,80
+수학·물리,31,Astronomy and Astrophysics,73
+수학·물리,31,Radiation,64
+수학·물리,31,Nuclear and High Energy Physics,45
+수학·물리,26,Applied Mathematics,26
+수학·물리,31,Acoustics and Ultrasonics,21
+수학·물리,26,Theoretical Computer Science,16
+수학·물리,31,Instrumentation,9
+수학·물리,26,Mathematical Physics,3
+수학·물리,26,Computational Mathematics,2
+수학·물리,26,Numerical Analysis,2
+수학·물리,26,Discrete Mathematics and Combinatorics,1
+수학·물리,26,Algebra and Number Theory,1
+의학,27,Infectious Diseases,546
+의학,27,Oncology,370
+의학,27,"Public Health, Environmental and Occupational Health",145
+의학,27,Clinical Neurology,122
+의학,27,Health Informatics,81
+의학,27,Cardiology and Cardiovascular Medicine,76
+의학,27,Pulmonary and Respiratory Medicine,70
+의학,27,Psychiatry and Mental health,56
+의학,27,Surgery,52
+의학,27,"Radiology, Nuclear Medicine and Imaging",45
+의학,27,Hematology,44
+의학,27,"Endocrinology, Diabetes and Metabolism",40
+의학,27,Epidemiology,35
+의학,27,Obstetrics and Gynecology,29
+의학,27,Rheumatology,28
+의학,27,Hepatology,26
+의학,27,Physiology (medical),22
+의학,27,"Pediatrics, Perinatology and Child Health",21
+의학,27,Pathology and Forensic Medicine,21
+의학,27,Gastroenterology,19
+의학,27,Microbiology (medical),17
+의학,27,Critical Care and Intensive Care Medicine,17
+의학,27,Nephrology,17
+의학,27,Pharmacology (medical),14
+의학,27,Geriatrics and Gerontology,14
+의학,27,Orthopedics and Sports Medicine,13
+의학,27,Ophthalmology,11
+의학,27,Reproductive Medicine,9
+의학,27,Dermatology,8
+의학,27,Urology,8
+의학,27,Otorhinolaryngology,4
+의학,27,Biochemistry (medical),4
+의학,27,Transplantation,3
+의학,27,Internal Medicine,3
+의학,27,Complementary and alternative medicine,2
+의학,27,Anesthesiology and Pain Medicine,2
+의학,27,Genetics (clinical),2
+의학,27,Emergency Medicine,2
+의학,27,Rehabilitation,1
+의학,27,Immunology and Allergy,1
+인문·예술,12,Archeology (arts and humanities),452
+인문·예술,12,Philosophy,427
+인문·예술,12,Language and Linguistics,336
+인문·예술,12,History and Philosophy of Science,310
+인문·예술,12,Visual Arts and Performing Arts,132
+인문·예술,12,Music,103
+인문·예술,12,History,103
+인문·예술,12,Literature and Literary Theory,45
+인문·예술,12,Museology,40
+인문·예술,12,Religious studies,31
+인문·예술,12,Conservation,17
+인문·예술,12,General Arts and Humanities,3
+인문·예술,12,Classics,1
+컴퓨터·공학,17,Artificial Intelligence,483
+컴퓨터·공학,22,Electrical and Electronic Engineering,478
+컴퓨터·공학,22,Biomedical Engineering,339
+컴퓨터·공학,17,Computer Vision and Pattern Recognition,267
+컴퓨터·공학,17,Information Systems,105
+컴퓨터·공학,22,Mechanical Engineering,79
+컴퓨터·공학,17,Human-Computer Interaction,51
+컴퓨터·공학,22,Industrial and Manufacturing Engineering,34
+컴퓨터·공학,17,Computer Networks and Communications,28
+컴퓨터·공학,22,Civil and Structural Engineering,22
+컴퓨터·공학,17,Signal Processing,17
+컴퓨터·공학,17,Computer Science Applications,17
+컴퓨터·공학,22,Control and Systems Engineering,15
+컴퓨터·공학,17,Computer Graphics and Computer-Aided Design,15
+컴퓨터·공학,22,Automotive Engineering,11
+컴퓨터·공학,22,Aerospace Engineering,8
+컴퓨터·공학,17,Computational Theory and Mathematics,7
+컴퓨터·공학,17,Hardware and Architecture,6
+컴퓨터·공학,17,Software,4
+컴퓨터·공학,22,Building and Construction,4
+컴퓨터·공학,22,Media Technology,4
+컴퓨터·공학,22,"Safety, Risk, Reliability and Quality",3
+컴퓨터·공학,22,Mechanics of Materials,2
+컴퓨터·공학,22,Architecture,1
+화학·생물,13,Molecular Biology,710
+화학·생물,16,Organic Chemistry,473
+화학·생물,16,Spectroscopy,188
+화학·생물,16,Inorganic Chemistry,181
+화학·생물,13,Cancer Research,109
+화학·생물,13,Genetics,107
+화학·생물,16,Analytical Chemistry,86
+화학·생물,16,Physical and Theoretical Chemistry,68
+화학·생물,13,Cell Biology,28
+화학·생물,13,Structural Biology,24
+화학·생물,13,Biophysics,14
+화학·생물,13,Aging,6
+화학·생물,16,Electrochemistry,4
+화학·생물,13,Biotechnology,1
+화학·생물,13,Clinical Biochemistry,1

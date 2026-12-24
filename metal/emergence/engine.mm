@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
       read(w);
       read(mode);
       read(reps);
-      if (n > 15000000 || m > 2000000 || w != 10000 || h > 3000 || !n || !m ||
+      if (n > 15000000 || m > 2000000 || !w || w > 12000 || h > 3000 || !n || !m ||
           mode > 2 || reps > 20)
         throw runtime_error("shape");
       size_t bytes = 0;
@@ -88,6 +88,7 @@ int main(int argc, char **argv) {
       for (uint32_t i = 0; i < (reps ? reps + 1 : 1); i++) {
         for (int turn = 0; turn < (reps ? 2 : 1); turn++) {
           uint32_t flag = reps ? 1 + ((turn + i) % 2) : mode;
+          if (mode == 0) flag = 0;
           if (flag == 2 && mode != 2)
             throw runtime_error("cache");
           auto cmd = [queue commandBuffer];

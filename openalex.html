@@ -1,0 +1,31 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYEOL v0.4.1 · OpenAlex 12,000편</title>
+<link rel="stylesheet" href="metal/transfer/map.css">
+</head><body>
+<header><a href="index.html" class="brand">結　GYEOL</a><span>논문우주　/　OpenAlex</span><a class="more" href="metal/transfer/results/metrics.csv" download>결과 CSV ↓</a></header>
+<main>
+<section class="sky">
+<div class="headline"><small>OPENALEX　 /　12,000 PAPERS</small><h1>분야를 넘어서는 연결</h1><div id="fields"></div></div>
+<canvas id="chart" aria-label="논문 1만 2천 편의 관계 지도. 드래그로 회전하고 점을 선택하세요."></canvas>
+<div class="under"><div class="legend"><span>● 평가 논문</span><span class="blue">━ 예측 10편</span><span class="gold">━ 실제 인용</span><span class="mint">━ 적중</span></div>
+<div class="guide">드래그 회전 · 휠 확대 · 점 선택 <button id="reset">시점 초기화</button></div></div>
+<div id="paper"><div class="actions"><small id="which"></small><button id="next">다음 인용 사례　→</button></div>
+<a id="title" target="_blank" rel="noopener"></a><div id="detail"></div></div>
+</section>
+<section class="lab" id="lab">
+<div class="eyebrow"><small>실험　/　O0 – O7</small><b id="sample"></b></div>
+<div id="split"><button data-x="0">전 분야 학습</button><button data-x="1">평가 분야 제외</button></div>
+<div class="summary" id="stats"></div>
+<div id="compare"><h2>모델 비교</h2><select aria-label="비교 지표" id="metric"></select></div>
+<div id="bars"></div><p id="note"></p>
+<h2>후반부 순절약량 <span id="tag"></span></h2>
+<div id="effects"></div><p>문체는 문자 유형의 배열로, 지식은 모형이 찾은 본문 관계로 근사했습니다. 두 수치는 각각 다른 쪽을 사용한 뒤의 추가 이득입니다. 둘을 더하면 공동 이득과 다를 수 있습니다.</p>
+<details><summary>측정 조건과 지도 읽기</summary>
+<p>OpenAlex의 영어 논문 중 PMC 공개 전문을 확보한 2017~2021년 논문 9,600편을 후보로 삼고 2022~2024년 논문 2,400편을 평가했습니다. 평가 분야 제외 시 해당 분야의 과거 논문을 뺀 8,000편에서 검색합니다. O0·O1의 arXiv 규칙은 고정했습니다.</p>
+<p>원문 절약률은 제목·초록·본문·후주 등 추출 텍스트 전체에서 실제 저장 바이트를 뺀 비율입니다. 후반부는 참고문헌과 식별자를 가린 본문의 앞 75%로 나머지 25%를 예측합니다. 인용 평가에는 후보 안에 정답이 있는 논문만 포함했습니다.</p>
+<p>점의 위치는 O4 관계망의 공통 3차원 투영이며 색은 분야입니다. 분야 제외 실험에서도 위치를 고정하고 선과 지표를 갱신합니다. 선은 선택한 평가 논문의 관계입니다. 출판 시점은 OpenAlex 기록을 따릅니다.</p>
+</details>
+</section></main>
+<script src="metal/transfer/results/map.js"></script><script src="metal/transfer/map-ui.js"></script>
+</body></html>

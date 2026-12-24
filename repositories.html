@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYEOL v0.4.1 · 다섯 자료군 40,000편</title>
+<link rel="stylesheet" href="metal/transfer/map.css">
+<style>
+#split button{width:33.33%;font-size:12px}
+.row{grid-template-columns:26px 100px 1fr 76px;padding:8px 6px}
+#which{letter-spacing:0}#next{white-space:nowrap}
+@media(max-width:480px){.row{grid-template-columns:23px 88px 1fr 70px}#split button{font-size:11px}.eyebrow b{font-size:11px}#which{font-size:10px}}
+</style></head><body>
+<header><a href="index.html" class="brand">結　GYEOL</a><span>논문우주　/　저장소 비교</span><a class="more" href="metal/portability/results/metrics.csv" download>결과 CSV ↓</a></header>
+<main>
+<section class="sky">
+<div class="headline"><small>5 COLLECTIONS　 /　40,000 PAPERS</small><h1>저장소를 건너는 인용</h1><div id="fields"></div></div>
+<canvas id="chart" aria-label="논문 4만 편의 관계 지도. 드래그로 회전하고 인용 사례를 선택하세요."></canvas>
+<div class="under"><div class="legend"><span>● 인용 사례</span><span class="blue">━ 예측 10편</span><span class="gold">━ 실제 인용</span><span class="mint">━ 적중</span></div>
+<div class="guide">드래그 회전 · 휠 확대 · 인용 사례 선택 <button id="reset">시점 초기화</button></div></div>
+<div id="paper"><div class="actions"><small id="which"></small><button id="next">다음 인용 사례　→</button></div>
+<a id="title" target="_blank" rel="noopener"></a><div id="detail"></div></div>
+</section>
+<section class="lab" id="lab">
+<div class="eyebrow"><small>실험　/　O2 + P0 – P7</small><b id="sample"></b></div>
+<div id="split"><button data-x="0">전체 후보</button><button data-x="1">타 저장소 후보</button><button data-x="2">학습에서도 제외</button></div>
+<div class="summary" id="stats"></div>
+<div id="compare"><h2>모델 비교</h2><select aria-label="비교 지표" id="metric"></select></div>
+<div id="bars"></div><p id="note"></p>
+<h2>후반부 순절약량 <span id="tag"></span></h2>
+<div id="effects"></div><p>문체는 문자 유형의 배열로, 지식은 모형이 찾은 본문 관계로 근사했습니다. 두 수치는 각각 다른 쪽을 사용한 뒤의 추가 이득입니다. 둘을 더하면 공동 이득과 다를 수 있습니다.</p>
+<details><summary>측정 조건과 지도 읽기</summary>
+<p>2017년까지 나온 논문으로 학습하고 2018년 이후의 본문 앞 75%로 나머지 25%를 예측했습니다. 연도 경계 양쪽의 제목이나 식별자가 겹치는 평가 문서는 원문 압축에만 포함했습니다. 인용 점수와 사례는 후보 안에서 정답이 확인된 논문에 한합니다.</p>
+<p>‘타 저장소 후보’는 같은 자료군을 검색에서만 제외합니다. ‘학습에서도 제외’는 같은 후보를 두고 문법과 관계망까지 다시 학습합니다. 두 조건의 차이가 학습 자료를 바꾼 효과입니다. DHQ와 Janeway 학술지는 하나의 자료군으로 묶었습니다.</p>
+<p>위치는 P3의 학습 관계망을 3차원에 투영한 뒤 평가 문서를 이웃의 무게중심에 둔 결과입니다. 밝은 점을 선택하면 정답 인용과 상위 후보를 비교할 수 있습니다. 모델과 조건을 바꾸면 선과 수치가 갱신됩니다. 대시는 확인된 인용이 없다는 뜻입니다.</p>
+</details>
+</section></main>
+<script src="metal/portability/results/map.js"></script><script src="metal/portability/map-ui.js"></script>
+</body></html>

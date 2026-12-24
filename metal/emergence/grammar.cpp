@@ -67,61 +67,77 @@ V parse(const B &b) {
   return v;
 }
 int main(int argc, char **argv) {
-  assert(argc == 2);
+  assert(argc >= 2 && argc <= 4);
+  const bool single = argc >= 3, frozen = argc == 4;
   string d = string(argv[1]) + "/";
-  B ok(10000);
+  B ok(single ? stoul(argv[2]) : 10000);
   ifstream(d + "past", ios::binary).read((char *)ok.data(), ok.size());
   for (U i = 0; i < 256; i++)
     add({(unsigned char)i});
-  ifstream train(d + "input", ios::binary);
-  vector<B> sample;
-  for (U i = 0; i < ok.size(); i++) {
-    auto x = read(train);
-    if (ok[i]) {
-      size_t n = min<size_t>(1024, x.size()),
-             at = (i * 2654435761ull) % (x.size() - n + 1);
-      sample.emplace_back(x.begin() + at, x.begin() + at + n);
+  if (frozen) {
+    ifstream source(string(argv[3]) + "/grammar.tsv");
+    assert(source);
+    U id, left, right;
+    while (source >> id >> left >> right) {
+      assert(id == dict.size() && left < id && right < id);
+      auto bytes = dict[left];
+      bytes.insert(bytes.end(), dict[right].begin(), dict[right].end());
+      add(bytes);
+      assert(dict.size() == id + 1);
     }
-  }
-  ofstream log(d + "grammar.tsv");
-  for (U pass = 0; pass < 8; pass++) {
-    unordered_map<U, U> pairs;
-    for (auto &x : sample) {
-      auto v = parse(x);
-      for (U j = 1; j < v.size(); j++)
-        pairs[v[j - 1] * 65536 + v[j]]++;
+  } else {
+    ifstream train(d + "input", ios::binary);
+    vector<B> sample;
+    for (U i = 0; i < ok.size(); i++) {
+      auto x = read(train);
+      if (ok[i]) {
+        size_t n = min<size_t>(1024, x.size()),
+               at = (i * 2654435761ull) % (x.size() - n + 1);
+        sample.emplace_back(x.begin() + at, x.begin() + at + n);
+      }
     }
-    U old = dict.size();
-    vector<U> keys;
-    // Non-overlapping repetition can pay two definition IDs under a fixed-width
-    // proxy.
-    for (auto p : pairs)
-      if (p.second > (p.first >> 16 == (p.first & 65535) ? 5u : 2u))
-        keys.push_back(p.first);
-    sort(keys.begin(), keys.end(), [&](U a, U b) {
-      return pairs[a] != pairs[b] ? pairs[a] > pairs[b] : a < b;
-    });
-    for (auto k : keys) {
-      if (dict.size() >= min(65535u, old + 8192))
+    ofstream log(d + "grammar.tsv");
+    for (U pass = 0; pass < 8; pass++) {
+      unordered_map<U, U> pairs;
+      for (auto &x : sample) {
+        auto v = parse(x);
+        for (U j = 1; j < v.size(); j++)
+          pairs[v[j - 1] * 65536 + v[j]]++;
+      }
+      U old = dict.size();
+      vector<U> keys;
+      // Non-overlapping repetition can pay two definition IDs under a
+      // fixed-width proxy.
+      for (auto p : pairs)
+        if (p.second > (p.first >> 16 == (p.first & 65535) ? 5u : 2u))
+          keys.push_back(p.first);
+      sort(keys.begin(), keys.end(), [&](U a, U b) {
+        return pairs[a] != pairs[b] ? pairs[a] > pairs[b] : a < b;
+      });
+      for (auto k : keys) {
+        if (dict.size() >= min(65535u, old + 8192))
+          break;
+        auto a = dict[k >> 16];
+        auto &b = dict[k & 65535];
+        a.insert(a.end(), b.begin(), b.end());
+        auto before = dict.size();
+        add(a);
+        if (dict.size() > before)
+          log << dict.size() - 1 << '\t' << (k >> 16) << '\t' << (k & 65535)
+              << '\n';
+      }
+      cerr << pass << " " << dict.size() << endl;
+      if (dict.size() == old)
         break;
-      auto a = dict[k >> 16];
-      auto &b = dict[k & 65535];
-      a.insert(a.end(), b.begin(), b.end());
-      auto before = dict.size();
-      add(a);
-      if (dict.size() > before)
-        log << dict.size() - 1 << '\t' << (k >> 16) << '\t' << (k & 65535)
-            << '\n';
     }
-    cerr << pass << " " << dict.size() << endl;
-    if (dict.size() == old)
-      break;
   }
   for (string name : {"input", "unseen", "raw"}) {
+    if (single && name != "input")
+      continue;
     ifstream f(d + name, ios::binary);
     ofstream tokens(d + name + ".tok", ios::binary),
         local(d + name + ".local", ios::binary);
-    for (U i = 0; i < (name == "unseen" ? 1533 : 10000); i++) {
+    for (U i = 0; i < (name == "unseen" ? 1533 : ok.size()); i++) {
       auto b = read(f);
       auto v = parse(b);
       U at = 0;
@@ -132,6 +148,8 @@ int main(int argc, char **argv) {
         }
       assert(at == b.size());
       emit(tokens, v);
+      if (single)
+        continue;
       // Local dyadic grammar. A parent is eligible only if both children were
       // reused.
       V ids(b.begin(), b.end()), keep;

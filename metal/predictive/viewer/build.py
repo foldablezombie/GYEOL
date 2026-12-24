@@ -291,6 +291,12 @@ def build(folder):
         + "\n      (() => {",
     )
     dest = folder.parent / "GYEOL-arXiv.html"
+    # Standalone arXiv builds can link to the optional adjacent OpenAlex viewer.
+    link = '<a class="pill-btn" id="transfer-link" href="openalex.html" style="color:#72e6ce;text-decoration:none">O0~O7 · 1.2만 편</a>'
+    if not (folder.parent / "openalex.html").is_file():
+        switch(link, "")
+    if not (folder.parent / "repositories.html").is_file():
+        switch('<a class="pill-btn" id="source-link" href="repositories.html" style="color:#72e6ce;text-decoration:none">P0~P7 · 4만 편</a>', "")
     dest.write_text(html)
     print(dest, dest.stat().st_size)
 
