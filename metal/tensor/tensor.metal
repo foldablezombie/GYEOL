@@ -5,7 +5,7 @@ using namespace metal;
 // For observed counts f(n)=(n+1)^(n+1)/n^n. The dense background f(0)=1
 // is contracted separately, so neither a dense vocabulary nor T[a,w,j] is stored.
 struct Shape {
-    uint n, d, width, nnz, repeats;
+    uint n, d, width, nnz, repeats, compactWidth;
 };
 
 kernel void marginal(device const float4 *base [[buffer(0)]], device const float *inv [[buffer(1)]],
@@ -20,7 +20,19 @@ kernel void marginal(device const float4 *base [[buffer(0)]], device const float
         uint j = ids[k];
         u = fma(base[j * s.width + x], float4(z[k] * inv[j]), u);
     }
-    ratio[tid] = query[tid] / (base[s.n * s.width + x] + u);
+    float4 m = base[s.n * s.width + x] + u;
+    ratio[tid] = s.compactWidth ? m : query[tid] / m;
+}
+
+// Only the prior marginal is shared. Query-specific numerators, background
+// reductions and all candidate probabilities stay in the original lane order.
+kernel void expandRatio(device const float *marginal [[buffer(0)]],
+                        device const uint *index [[buffer(1)]],
+                        device const float *query [[buffer(2)]],
+                        device float *ratio [[buffer(3)]], constant Shape &s [[buffer(4)]],
+                        uint tid [[thread_position_in_grid]]) {
+    uint w = tid / (4 * s.width), col = tid % (4 * s.width);
+    ratio[tid] = query[tid] / marginal[w * 4 * s.compactWidth + index[col]];
 }
 
 kernel void background(device const float4 *mat [[buffer(0)]], device float4 *out [[buffer(1)]],

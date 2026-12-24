@@ -38,6 +38,24 @@ def build(folder):
                 assert new["H0"]["credit"] == runs[batch["plan"]["auto"]]["credit"]
                 runs.update(new)
             batch["scores"].update(extra["scores"])
+    constraints = folder / "constraint.json"
+    if constraints.exists():
+        if not movement.exists():
+            raise ValueError("constraint.json requires motion.json")
+        grouped = json.loads(constraints.read_text())
+        assert set(grouped) == {"random", "time", "strict"}
+        for tag, extra in grouped.items():
+            batch = dataset[tag]
+            assert batch["test"] == extra["test"]
+            batch["constraint"] = extra["constraint"]
+            for seed, new in extra["seeds"].items():
+                runs = batch["seeds"][seed]
+                assert new["I6"] == new["I7"]
+                for k, ref in [("I0", "H0"), ("I1", "H5")]:
+                    for field in ("top", "credit", "loss", "points"):
+                        assert new[k][field] == runs[ref][field], (tag, seed, k, field)
+                runs.update(new)
+            batch["scores"].update(extra["scores"])
     payload = json.dumps(dataset, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     html = (src.parents[2] / "index.html").read_text()
 
@@ -53,9 +71,13 @@ def build(folder):
         j = html.index(end, i)
         html = html[:i] + body + html[j:]
 
-    block("<title>", "<style>", "<title>GYEOL · arXiv 논문우주 10,000</title>\n")
+    version = (src.parents[2] / "VERSION").read_text().strip()
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", version):
+        raise ValueError("Invalid GYEOL version")
+    block("<title>", "<style>", f"<title>GYEOL v{version} · arXiv 논문우주 10,000</title>\n")
     switch("</style>", (src / "panel.css").read_text() + "</style>")
-    switch('<div class="top-hud">', (src / "panel.html").read_text() + '<div class="top-hud">')
+    panel = (src / "panel.html").read_text().replace("{{version}}", version)
+    switch('<div class="top-hud">', panel + '<div class="top-hud">')
     switch(">인용군집</button>", ">산술 주소</button>")
     switch('placeholder="검색 (/)"', 'placeholder="제목 · 저자 · arXiv ID 검색  /"')
     switch(

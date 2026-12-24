@@ -16,7 +16,7 @@ def combine(bank, w=None):
     return normalize(sum(p * c[:, None] for p, c in zip(bank, w.T)))
 
 
-def kernel(root, bank, w=None):
+def kernel(root, bank, w=None, once=False):
     st = time.perf_counter()
     rows, n = bank[0].shape
     with tempfile.TemporaryDirectory(dir=root) as tmp:
@@ -31,7 +31,8 @@ def kernel(root, bank, w=None):
             (np.zeros((rows, 4)) if w is None else w).astype("<f4").tofile(f)
         sec, size, dev = (
             subprocess.check_output(
-                [root / "bin/response", here / "response.metal", src, dst], text=True
+                [root / "bin/response", here / "response.metal", src, dst] + (["once"] if once else []),
+                text=True,
             )
             .strip()
             .split(",")

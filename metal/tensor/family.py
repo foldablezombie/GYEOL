@@ -130,7 +130,7 @@ class Features:
     def cpu(self, B, q):
         return predict(B, (self.z, self.norm), self.source(q))
 
-    def gpu(self, root, B, q, trials=3):
+    def gpu(self, root, B, q, trials=3, share=False, capture=None):
         with tempfile.TemporaryDirectory(dir=root) as folder:
             src = Path(folder) / "in"
             dst = Path(folder) / "out"
@@ -154,18 +154,18 @@ class Features:
                     arr.indptr.astype("<u4").tofile(f)
                     arr.indices.astype("<u4").tofile(f)
                     arr.data.astype("<f4").tofile(f)
-            sec, size, dev = (
-                subprocess.check_output(
-                    [root / "bin/tensor", here / "tensor.metal", src, dst], text=True
-                )
-                .strip()
-                .split(",")
-            )
+            cmd = [root / "bin/tensor", here / "tensor.metal", src, dst]
+            if share:
+                cmd.append("share")
+            sec, size, dev, *extra = subprocess.check_output(cmd, text=True).strip().split(",")
+            reuse = dict(groups=int(extra[0]), setup_ms=float(extra[1])) if share else {}
+            if capture is not None:
+                capture.append(dst.read_bytes())
             p = np.fromfile(dst, "<f4").reshape(n, 4 * w).T[: len(q)].astype(float, order="C")
             err = float(np.max(abs(p.sum(1) - 1)))
             assert err < 2e-4 and np.all(p >= 0) and not p[B == 0].any(), err
             p /= p.sum(axis=1, keepdims=True)
-            return p, dict(gpu_ms=float(sec) * 1000, buffer_B=int(size), device=dev, mass_error=err)
+            return p, dict(gpu_ms=float(sec) * 1000, buffer_B=int(size), device=dev, mass_error=err, **reuse)
 
 
 def prior(g, q, key, h, x):

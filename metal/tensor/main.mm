@@ -1,6 +1,9 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 #include <algorithm>
+#include <chrono>
+#include <unordered_map>
+#include <vector>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -9,12 +12,13 @@ using namespace std;
 using B = id<MTLBuffer>;
 using P = id<MTLComputePipelineState>;
 struct Params {
-    uint32_t n, d, width, nnz, repeats;
+    uint32_t n, d, width, nnz, repeats, compactWidth;
 };
 int main(int argc, char **argv) {
     @autoreleasepool {
         try {
-            if (argc != 4)
+            const bool share = argc == 5 && string(argv[4]) == "share";
+            if (argc != 4 && !share)
                 return 2;
             auto device = MTLCreateSystemDefaultDevice();
             auto queue = [device newCommandQueue];
@@ -42,8 +46,8 @@ int main(int argc, char **argv) {
             auto first = pipe(@"marginal"), sum = pipe(@"background"), last = pipe(@"contract");
             ifstream in(argv[2], ios::binary);
             in.exceptions(ios::badbit | ios::failbit);
-            Params c;
-            in.read((char *)&c, sizeof(c));
+            Params c = {};
+            in.read((char *)&c, 5 * sizeof(uint32_t));
             size_t n = c.n, d = c.d, w = c.width, m = c.nnz;
             if (!w || w > 512 || !d || d > 8192 || !n || n > 10000 || m > n * d || !m ||
                 (c.repeats != 1 && c.repeats != 3))
@@ -72,6 +76,41 @@ int main(int argc, char **argv) {
             };
             check(cp, ci, d, n);
             check(rp, ri, n, d);
+            // Equality includes every masked prior entry and the separately rounded
+            // background. This dictionary lives only for this batch and this feature law.
+            P expand = share ? pipe(@"expandRatio") : nil;
+            B ix = nil, dictionary = nil, marginal = nil;
+            size_t unique = 4 * w;
+            double setup = 0;
+            if (share) {
+                auto start = chrono::steady_clock::now();
+                unordered_map<string, unsigned> seen;
+                vector<unsigned> parents;
+                const size_t stride = 4 * w;
+                ix = alloc(4 * stride, false);
+                auto index = (unsigned *)ix.contents;
+                const auto p = (const float *)base.contents;
+                for (size_t i = 0; i < stride; ++i) {
+                    string key((n + 1) * sizeof(float), 0);
+                    for (size_t j = 0; j <= n; j++)
+                        memcpy(&key[4 * j], p + j * stride + i, 4);
+                    auto it = seen.emplace(std::move(key), parents.size());
+                    if (it.second) parents.push_back(i);
+                    index[i] = it.first->second;
+                }
+                unique = parents.size();
+                if ((unique + 3) / 4 < w) {
+                    c.compactWidth = (unique + 3) / 4;
+                    const size_t cols = 4 * c.compactWidth;
+                    dictionary = alloc(4 * cols * (n + 1), false);
+                    auto dst = (float *)dictionary.contents;
+                    for (size_t j = 0; j <= n; j++)
+                        for (size_t i = 0; i < cols; i++)
+                            dst[j * cols + i] = p[j * stride + parents[min(i, unique - 1)]];
+                    marginal = alloc(4 * cols * d, false);
+                }
+                setup = chrono::duration<double, milli>(chrono::steady_clock::now() - start).count();
+            }
             int trials = c.repeats;
             double times[3];
             for (int r = trials == 1 ? 0 : -1; r < trials; r++) {
@@ -87,7 +126,14 @@ int main(int argc, char **argv) {
                         threadsPerThreadgroup:MTLSizeMake(256, 1, 1)];
                     [enc endEncoding];
                 };
-                launch(first, d * w, {base, inv, cp, ci, cv, query, ratio});
+                if (c.compactWidth) {
+                    c.width = c.compactWidth;
+                    launch(first, d * c.width, {dictionary, inv, cp, ci, cv, query, marginal});
+                    c.width = w;
+                    launch(expand, 4 * w * d, {marginal, ix, query, ratio});
+                } else {
+                    launch(first, d * w, {base, inv, cp, ci, cv, query, ratio});
+                }
                 launch(sum, w, {ratio, bg});
                 launch(last, n * w, {base, inv, rp, ri, rv, ratio, bg, out});
                 [cmd commit];
@@ -101,7 +147,9 @@ int main(int argc, char **argv) {
             ofstream f(argv[3], ios::binary);
             f.exceptions(ios::badbit | ios::failbit);
             f.write((char *)out.contents, out.length);
-            cout << times[trials / 2] << "," << bytes << "," << device.name.UTF8String << endl;
+            cout << times[trials / 2] << "," << bytes << "," << device.name.UTF8String;
+            if (share) cout << "," << unique << "," << setup;
+            cout << endl;
         } catch (const exception &e) {
             cerr << e.what() << endl;
             return 1;

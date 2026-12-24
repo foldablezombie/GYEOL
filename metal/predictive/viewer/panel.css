@@ -74,3 +74,14 @@
 #compare .trajectory section div{display:grid;grid-template-columns:65px 1fr 47px;align-items:center;margin:4px 0}
 #compare .trajectory meter{width:100%}
 #compare .trajectory span{text-align:right;color:#78efd7}
+#lab #sharing{margin:0 0 7px}
+#lab #sharing summary{padding:0;color:#80dddc}
+#sharing p,.components p{margin:5px 0}
+#sharing section,.components{padding:5px 9px;background:#101d30;border-radius:7px}
+#sharing section p,.components p:has(strong){display:flex;justify-content:space-between}
+#sharing strong,.components strong{color:#b2edff;font-variant-numeric:tabular-nums}
+#compare .components summary{padding:2px 0}
+#effects table{width:100%;margin:8px 0;font-size:11px;border-collapse:collapse;text-align:right}
+#effects table :is(td,th){padding:4px 2px;border-bottom:1px solid #22334a}
+#effects table :is(td,th):first-child{text-align:left}
+#effects th{color:#97b7cd;font-weight:500}

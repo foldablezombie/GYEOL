@@ -11,6 +11,8 @@ extra = path / "tensor.json"
 tensors = json.loads(extra.read_text()) if extra.exists() else {}
 movement = path / "motion.json"
 motion = json.loads(movement.read_text()) if movement.exists() else {}
+extra_i = path / "constraint.json"
+constraints = json.loads(extra_i.read_text()) if extra_i.exists() else {}
 errors = []
 
 with sync_playwright() as pw:
@@ -43,6 +45,25 @@ with sync_playwright() as pw:
         check()
 
     check()
+    version = (Path(__file__).resolve().parents[3] / "VERSION").read_text().strip()
+    assert f"v{version}" in page.title() and f"v{version}" in page.inner_text("#lab h1")
+    if constraints:
+        assert page.input_value("#series") == "constraint"
+        assert page.inner_text("#shape").startswith("I7")
+        click("#sharing summary")
+        assert "I6 → I7" in page.inner_text("#sharing")
+        click("#sharing summary")
+        click("#effects summary")
+        click("#effects button:nth-of-type(5)")
+        assert page.input_value("#baseline") == "I5"
+        click("#effects summary")
+        click("#example")
+        page.wait_for_selector(".components summary")
+        click(".components summary")
+        assert page.locator(".components strong").count() == 4
+        click("#ic-close")
+        click("#split [data-key=random]")
+        change("series", "motion")
     if motion:
         assert page.locator("#choices button").count() == 8
         click("#effects summary")
@@ -88,12 +109,16 @@ with sync_playwright() as pw:
             groups = ["tensor", "ablation"] if tensors else []
             if motion:
                 groups.append("motion")
+            if constraints:
+                groups.append("constraint")
             if split != "strict":
                 groups.append("classic")
             for mode in groups:
                 if tensors:
                     change("series", mode)
-                ds = legacy if mode == "classic" else motion if mode == "motion" else tensors
+                ds = {"classic": legacy, "motion": motion, "constraint": constraints}.get(
+                    mode, tensors
+                )
                 keys = page.locator("#choices button").evaluate_all("a=>a.map(b=>b.dataset.key)")
                 for key in keys:
                     if key in tested:
@@ -114,6 +139,8 @@ with sync_playwright() as pw:
                 expected.update(tensors[split]["seeds"][seed])
             if motion:
                 expected.update(motion[split]["seeds"][seed])
+            if constraints:
+                expected.update(constraints[split]["seeds"][seed])
             assert tested == expected, (tested, expected)
             print(split, seed, len(tested), "OK", flush=True)
     change("display", "exact")

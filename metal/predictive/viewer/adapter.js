@@ -7,8 +7,13 @@ const lab = (() => {
     E:'조건부 공간', F:'주소 + mera2', mera2:'mera2', hierarchy:'계층형 MDL'};
   const classic=['A','B','C','D','E','F','mera2','hierarchy'];
   const hasMotion=!!data.random.effects;
+  const hasConstraints=!!data.random.constraint;
+  const isConstraint=()=>$('series').value==='constraint';
+  const projected=()=>isMotion()||isConstraint();
+  const constraints=['I0','I1','I2','I3','I4','I5','I6','I7'];
+  Object.assign(names,{I0:'기존 자동 선택',I1:'주소별 갱신',I2:'고정 2차',I3:'가변 차수',I4:'홀짝성 예외',I5:'문맥별 예외',I6:'연속 공간 추가',I7:'계산 공유'});
   const isMotion=()=>$('series').value==='motion';
-  const baseline=()=>isMotion()?$('baseline').value:'G0';
+  const baseline=()=>projected()?$('baseline').value:'G0';
   const motion=['H0','H1','H2','H3','H4','H5','H6','H7'];
   Object.assign(names,{H0:'기존 자동 선택',H1:'가변 분할',H2:'규칙 쌍 추가',H3:'균등 혼합',H4:'전역 갱신',H5:'주소별 갱신',H6:'좌표 제거',H7:'반응 공간 압축'});
   const hasTensor=!!data.strict;
@@ -23,6 +28,7 @@ const lab = (() => {
   const signed=x=>(x>0?'+':'')+Number(x.toFixed(2));
   function choices(){
     const s=data[split], mode=$('series').value;
+    if(mode==='constraint')return constraints;
     if(mode==='motion')return motion;
     if(mode==='classic')return classic;
     const p=s.plan;
@@ -31,7 +37,7 @@ const lab = (() => {
   }
   function drawChoices(){
     const set=data[split],metric=$('metric').value;
-    const value=k=>metric==='net_B'&&isMotion()?set.scores[baseline()].archive_B-set.scores[k].archive_B:set.scores[k][metric];
+    const value=k=>metric==='net_B'&&projected()?set.scores[baseline()].archive_B-set.scores[k].archive_B:set.scores[k][metric];
     const keys=choices(),max=Math.max(...keys.map(k=>Math.abs(value(k)||0)),1e-8);
     const list=$('choices');
     list.replaceChildren();
@@ -62,14 +68,18 @@ const lab = (() => {
   }
   function controls(reload,select) {
     pick=select;refresh=reload;
-    if(!hasMotion)$('series').firstElementChild.remove();
-    else {
-      for(const k of motion){
+    if(!hasConstraints)$('series').querySelector('[value=constraint]').remove();
+    if(!hasMotion)$('series').querySelector('[value=motion]').remove();
+    function setBaseline(){
+      $('baseline').replaceChildren();
+      if(!projected())return;
+      for(const k of choices()){
         const opt=el('option',k+' · '+title(k));opt.value=k;
         $('baseline').append(opt);
       }
       $('baseline').onchange=()=>{cursor=0;refresh(true);};
     }
+    setBaseline();
     if(!hasTensor){
       $('split').lastElementChild.remove();$('sets').hidden=true;
       $('series').value='classic';$('links').value='train';
@@ -92,7 +102,8 @@ const lab = (() => {
       cursor=0;refresh();
     };
     $('series').onchange=()=>{
-      model=isClassic()?'E':isMotion()?'H5':data[split].plan.auto;
+      setBaseline();
+      model=isConstraint()?'I7':isClassic()?'E':isMotion()?'H5':data[split].plan.auto;
       cursor=0;refresh();
     };
     $('metric').onchange=drawChoices;
@@ -134,17 +145,57 @@ const lab = (() => {
         year:2000+Number(arxiv.slice(0,2)),search:[arxiv,title,authors,category].join(' ').toLowerCase()};
   });
   const n=all.length;
-  let model=hasMotion?'H5':hasTensor?data.random.plan.auto:'E',split='random',files,neighbors,examples,refresh;
+  let model=hasConstraints?'I7':hasMotion?'H5':hasTensor?data.random.plan.auto:'E',split=hasConstraints?'strict':'random',files,neighbors,examples,refresh;
   const percent=x=>(100*x).toFixed(2)+'%';
   const groupPalette=['#22d3ee','#f59e0b','#34d399','#fb7185','#a78bfa','#facc15','#60a5fa','#f472b6',
     '#4ade80','#fb923c','#2dd4bf','#818cf8','#f87171','#38bdf8','#a3e635','#e879f9'];
   const el=(tag,txt)=>{const node=document.createElement(tag);node.textContent=txt;return node;};
   const group=(items,size)=>Array.from({length:size},(_,i)=>items.filter(p=>p.rank===i));
+  function drawConstraints(c){
+    const box=$('sharing').querySelector('div'),s=c.sharing,law=c.structure.I3;
+    box.replaceChildren();
+    const orders=Object.entries(law.orders).map(([k,n])=>k+'차 '+n+'개').join(' · ');
+    box.append(el('p',orders),el('p','규칙이 참조한 변수 '+law.axes+'개 · 이진 랭크 '+law.rank+' · 정확한 홀짝성 '+law.exact+'개'));
+    if(law.new)box.append(el('p','새 논문 '+law.new.docs.toLocaleString()+'편에서 훈련 중 없던 최소 패턴 '+law.new.holes+'건 관측'));
+    const stats=el('section','');
+    for(const [k,title] of [['gpu_ms','GPU'],['wall_ms','배치 전체']]){
+      const row=el('p',title);
+      row.append(el('strong',s.I6[k].toFixed(1)+' → '+s.I7[k].toFixed(1)+' ms'));
+      stats.append(row);
+    }
+    box.append(stats,el('p','I6 → I7 · '+s.queries+'편의 기준분포를 '+s.groups+'개로 계산 · 색인 '+s.I7.index_ms.toFixed(2)+' ms. 예측과 파일 일치.'),
+      el('p','9회 중앙값 · 배치 시간은 기준분포 계산과 입출력을 포함합니다. 위 표의 GPU는 세 시드별 커널 중앙값의 평균입니다.'));
+    const panel=$('effects').querySelector('div');
+    panel.replaceChildren();
+    if(c.factorial){
+      const table=el('table','');
+      table.setAttribute('aria-label','산술과 공간의 독립 비교');
+      const header=table.insertRow();
+      for(const title of ['추가 요소','Recall@10','인용 파일'])header.append(el('th',title));
+      for(const [key,label] of [['N','없음'],['I5','산술'],['S','공간'],['I6','산술 + 공간']]){
+        const item=c.factorial[key],row=table.insertRow();
+        for(const value of [label,percent(item.r10),item.archive_B.toFixed(2)+' B'])row.insertCell().textContent=value;
+      }
+      panel.append(table);
+    }
+    for(const [key,label] of [['N->I5','산술만'],['N->S','공간만'],['N->I6','산술과 공간 결합'],['S->I6','공간에 산술 추가'],['I5->I6','산술에 공간 추가'],['I2->I3','고정 → 가변 차수'],['I3->I4','홀짝성 예외'],['I4->I5','문맥별 예외'],['I6->I7','계산 공유']]){
+      const [a,b]=key.split('->'), n=c.effects[key], enabled=a.startsWith('I');
+      const row=el('button',label+(enabled?'　'+a+' → '+b:''));
+      row.type='button';row.disabled=!enabled;
+      row.append(el('b',signed(n)+' B'));
+      row.classList.toggle('loss',n<0);
+      if(enabled)row.onclick=()=>{$('baseline').value=a;model=b;cursor=0;refresh(true);};
+      panel.append(row);
+    }
+    panel.append(el('p','본문과 주소를 공통으로 둔 대조입니다. 양수는 파일 절약량이며 각 행은 합산할 수 없습니다. 모델 번호를 누르면 비교 기준도 바뀝니다.'));
+  }
   function prepare(){
     const set=data[split],runs=set.seeds[$('seed').value],rec=runs[model];
     const base=baseline();
     const diffAllowed=!isClassic()&&model!==base;
-    $('versus').hidden=$('effects').hidden=!isMotion();
+    $('versus').hidden=$('effects').hidden=!projected();
+    $('sharing').hidden=!isConstraint();
+    if(isConstraint())drawConstraints(set.constraint);
     $('links').querySelector('[value=gain]').textContent=base+'보다 개선';
     $('links').querySelector('[value=drop]').textContent=base+'보다 하락';
     if(isMotion()){
@@ -170,8 +221,8 @@ const lab = (() => {
     if(!rec.top&&$('links').value==='top')$('links').value='test';
     const mode=$('links').value, spread=$('display').value==='spread';
     const ref=!rec.points&&!model.startsWith('G')&&!model.startsWith('E-');
-    const dims=isMotion()?3:['B','F','mera2','hierarchy'].includes(model)?3:set.dim;
-    const missing=isMotion()||['B','mera2','hierarchy'].includes(model);
+    const dims=projected()?3:['B','F','mera2','hierarchy'].includes(model)?3:set.dim;
+    const missing=projected()||['B','mera2','hierarchy'].includes(model);
     const x=new Int16Array(Uint8Array.from(atob(rec.points||runs.G0?.points||runs.E.points),c=>c.charCodeAt(0)).buffer);
     const prefixes=[...new Set(set.paths.map(v=>v.slice(0,2)))].sort();
     neighbors=all.map(()=>({direct:[],cocite:[]}));
@@ -222,19 +273,19 @@ const lab = (() => {
     function rand(){randState=(Math.imul(1664525,randState)+1013904223)>>>0;return randState/4294967296;}
     const maxCit=Math.max(...all.map(p=>p.cited));
     const radius=i=>Math.hypot(x[3*i],x[3*i+1],x[3*i+2]);
-    const anchorX=isMotion()?new Int16Array(Uint8Array.from(atob(runs.H0.points),c=>c.charCodeAt(0)).buffer):x;
+    const anchorX=projected()?new Int16Array(Uint8Array.from(atob(runs[isConstraint()?'I0':'H0'].points),c=>c.charCodeAt(0)).buffer):x;
     const radii=all.filter(p=>p.deg).map(({idx:i})=>Math.hypot(anchorX[3*i],anchorX[3*i+1],anchorX[3*i+2])).sort((a,b)=>a-b);
     const rMax=radii.at(-1)||1, median=radii[Math.floor(radii.length/2)]||1;
     const recenter=r=>spread?Math.asinh(r/median)/Math.asinh(rMax/median):r/rMax;
     const coords=[];
     for(const p of all){
       const i=p.idx,off=12+12*i,no=8+24*i;
-      const rad=radius(i),scale=S*(isMotion() ? .72 : .94)*recenter(rad)/Math.max(1,rad);
+      const rad=radius(i),scale=S*(projected() ? .72 : .94)*recenter(rad)/Math.max(1,rad);
       const angle=rand()*2*Math.PI,c=dims===2?0:rand()*2-1;
       const unit=[Math.sqrt(1-c*c)*Math.cos(angle),Math.sqrt(1-c*c)*Math.sin(angle),c];
-      const jitter=spread&&(isMotion()?rad===0:!p.deg)?(missing?S*(.86+.12*rand()):model==='D'?S*.22*Math.cbrt(rand()):S*.032*Math.cbrt(rand())):0;
+      const jitter=spread&&(projected()?rad===0:!p.deg)?(missing?S*(.86+.12*rand()):model==='D'?S*.22*Math.cbrt(rand()):S*.032*Math.cbrt(rand())):0;
       const [ax,ay,az]=x.subarray(i*3,i*3+3);
-      const axes=isMotion()?[ax,.6*ay+.8*az,-.8*ay+.6*az]:[ax,ay,az];
+      const axes=projected()?[ax,.6*ay+.8*az,-.8*ay+.6*az]:[ax,ay,az];
       const pos=unit.map((u,k)=>Math.max(-S,Math.min(S,axes[k]*scale+jitter*u)));
       coords.push(pos);
       pos.forEach((v,k)=>raw.setInt16(off+k*2,Math.round(32767*v/S),true));
@@ -285,13 +336,18 @@ const lab = (() => {
       const extra=model==='H7'?' · 반응 랭크 '+set.rank:'';
       $('shape').textContent=model+' · '+(avg.order===3?'3축':'규칙 쌍 포함')+' · 본문 '+avg.d.toLocaleString()+extra;
     }
+    if(isConstraint()){
+      const law=set.constraint.structure;
+      const kind=model==='I0'?'H0 기준':model==='I1'?'H5 혼합':model==='I2'?'고정 2차':'2~'+avg.order+'차';
+      $('shape').textContent=model+' · '+kind+' · '+avg.d.toLocaleString()+'열'+(model==='I6'||model==='I7'?' · 공간 '+law.dim+'D':'');
+    }
     $('r10').textContent=percent(avg.r10);
     $('mrr').textContent=avg.mrr.toFixed(3);
     $('bitLabel').textContent=scientific?'비트/건':'논문별 비트';
     $('bits').textContent=(scientific?avg.event_bits:avg.bits).toFixed(3);
     const cost=$('cost');cost.hidden=!scientific;
     if(scientific){
-      cost.replaceChildren(el('span',base+' 대비 순절약'),el('b',signed(isMotion()?set.scores[base].archive_B-avg.archive_B:avg.net_B)+' B'),
+      cost.replaceChildren(el('span',base+' 대비 순절약'),el('b',signed(projected()?set.scores[base].archive_B-avg.archive_B:avg.net_B)+' B'),
           el('span','GPU'),el('b',avg.gpu_ms==null?'미측정':avg.gpu_ms.toFixed(1)+' ms'));
       cost.title='학습 자료와 본문 특징 공유 · 규칙 '+avg.rule_B+' B 포함 · 인용 파일 '+avg.archive_B.toFixed(2)+' B';
     }
@@ -301,6 +357,10 @@ const lab = (() => {
     $('explain').textContent=(ref?'자체 좌표가 없어 E 지도에 표시합니다. ':'')+(spread?'중심 확대 · '+(missing?'미배치 논문은 외곽에 표시':'고립점 겹침 완화'):'선형 축척 · 동일 좌표는 겹침')+
       (scientific?' · 학습 자료와 본문 특징 공유, 구조 정보 '+avg.rule_B+' B 포함. GPU는 채점 커널 시간.':'');
     $('layoutNote').textContent=(ref?'표시용 지도 · ':'')+(scientific||ref?'E':model)+' 좌표　/　'+dims+'D';
+    if(isConstraint()){
+      $('layoutNote').textContent='예측 분포 · I0 공통 3D 투영';
+      $('explain').textContent='표시 위치는 예측 분포를 I0의 세 주성분에 투영한 값입니다. I6·I7의 거리 계산에는 학습된 E 좌표를 씁니다. '+(spread?'분포가 없는 논문은 외곽에 표시합니다.':'분포가 없는 논문은 원점에 표시합니다.')+' 인용 파일에는 규칙 '+avg.rule_B+' B가 포함됩니다. GPU는 채점 커널 시간입니다.';
+    }
     if(isMotion()){
       $('layoutNote').textContent='예측 분포 · H0 공통 3D 투영';
       $('explain').textContent='주소별 인용 예측 분포의 제곱근을 H0의 세 주성분에 투영합니다. '+(spread?'중심을 확대하고 분포가 없는 점은 외곽에 표시합니다.':'분포가 없는 점은 원점에 둡니다.')+' 본문 수는 주 모델의 축 크기입니다. 혼합에는 전체 본문도 사용합니다. GPU는 채점 커널 시간입니다.';
@@ -329,6 +389,22 @@ const lab = (() => {
     if(!rec.top)return;
     const diff=indices.reduce((s,j)=>s+runs[baseline()].loss[j]-rec.loss[j],0);
     box.append(el('p',baseline()+' 대비 예측 절약량　'+signed(diff)+' bit · 규칙 비용 제외'));
+    if(isConstraint()){
+      const ctrl=set.constraint.controls[$('seed').value];
+      const bits=k=>ctrl[k][i];
+      const detail=el('details','');
+      detail.className='components';
+      detail.append(el('summary','이 논문에서 줄어든 예측 비트'));
+      for(const [a,b,title] of [['N','I5','산술만'],['N','S','공간만'],['I5','I6','산술 뒤 공간'],['S','I6','공간 뒤 산술']]){
+        const line=el('p',title);
+        const diff=bits(a)-bits(b);
+        const value=Math.abs(diff)<0.00005?'≈ 0':(diff>0?'+':'')+diff.toFixed(4);
+        line.append(el('strong',value+' bit'));
+        detail.append(line);
+      }
+      detail.append(el('p','본문과 주소를 공유한 네 대조의 예측 비용 차이입니다. 파일 단위의 부호 비용은 제외합니다.'));
+      box.append(detail);
+    }
     if(isMotion()&&Number(model[1])>=4){
       const step=set.trace.steps,keys=Object.keys(step),pos=set.trace.ids.indexOf(i);
       const track=el('details','');track.className='trajectory';
