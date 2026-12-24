@@ -13,6 +13,16 @@ movement = path / "motion.json"
 motion = json.loads(movement.read_text()) if movement.exists() else {}
 extra_i = path / "constraint.json"
 constraints = json.loads(extra_i.read_text()) if extra_i.exists() else {}
+extra_j = path / "intrinsic.json"
+intrinsic = json.loads(extra_j.read_text()) if extra_j.exists() else {}
+extra_k = path / "relative.json"
+relative = json.loads(extra_k.read_text()) if extra_k.exists() else {}
+extra_l = path / "refinement.json"
+refinement = json.loads(extra_l.read_text()) if extra_l.exists() else {}
+extra_m = path / "activation.json"
+activation = json.loads(extra_m.read_text()) if extra_m.exists() else {}
+extra_n = path / "emergence.json"
+emergence = json.loads(extra_n.read_text()) if extra_n.exists() else {}
 errors = []
 
 with sync_playwright() as pw:
@@ -47,6 +57,64 @@ with sync_playwright() as pw:
     check()
     version = (Path(__file__).resolve().parents[3] / "VERSION").read_text().strip()
     assert f"v{version}" in page.title() and f"v{version}" in page.inner_text("#lab h1")
+    if emergence:
+        assert page.input_value("#series") == "emergence"
+        assert page.inner_text("#shape").startswith("N2")
+        assert "1,533" in page.inner_text("#legend")
+        click("#evidence summary")
+        assert "1,440" in page.inner_text("#evidence")
+        click("#evidence summary")
+        change("links", "test")
+        change("series", "activation")
+    if activation:
+        assert page.input_value("#series") == "activation"
+        assert page.inner_text("#shape").startswith("M7")
+        click("#evidence summary")
+        page.locator("#evidence input").fill("0")
+        assert "2017년 10월" in page.inner_text("#evidence")
+        click("#evidence summary")
+        click("#effects summary")
+        click("#effects button:nth-of-type(1)")
+        assert page.input_value("#baseline") == "M5" and page.inner_text("#shape").startswith("M6")
+        click("#effects summary")
+        change("series", "refinement")
+    if refinement:
+        assert page.input_value("#series") == "refinement"
+        assert page.inner_text("#shape").startswith("L7")
+        click("#evidence summary")
+        page.locator("#evidence input").fill("0")
+        assert "2017년 10월" in page.inner_text("#evidence")
+        click("#evidence summary")
+        click("#effects summary")
+        click("#effects button:nth-of-type(1)")
+        assert page.input_value("#baseline") == "L3" and page.inner_text("#shape").startswith("L4")
+        click("#effects summary")
+        change("series", "relative")
+    if relative:
+        assert page.input_value("#series") == "relative"
+        assert page.inner_text("#shape").startswith("K7")
+        click("#evidence summary")
+        assert page.locator("#evidence tr").count() == 5
+        page.locator("#evidence input").fill("0")
+        assert "2017년 10월" in page.inner_text("#evidence")
+        click("#evidence summary")
+        click("#effects summary")
+        click("#effects button:nth-of-type(1)")
+        assert page.input_value("#baseline") == "K1" and page.inner_text("#shape").startswith("K3")
+        click("#effects summary")
+        change("series", "intrinsic")
+    if intrinsic:
+        assert page.input_value("#series") == "intrinsic"
+        assert page.inner_text("#shape").startswith("J7")
+        for j in range(len(intrinsic["strict"]["frames"])):
+            change("vintage", str(j))
+        assert "사후" in page.inner_text("#month")
+        change("vintage", "0")
+        click("#effects summary")
+        click("#effects button:nth-of-type(4)")
+        assert page.input_value("#baseline") == "J3" and not page.is_visible("#timeline")
+        click("#effects summary")
+        change("series", "constraint")
     if constraints:
         assert page.input_value("#series") == "constraint"
         assert page.inner_text("#shape").startswith("I7")
@@ -111,6 +179,16 @@ with sync_playwright() as pw:
                 groups.append("motion")
             if constraints:
                 groups.append("constraint")
+            if intrinsic:
+                groups.append("intrinsic")
+            if relative:
+                groups.append("relative")
+            if refinement:
+                groups.append("refinement")
+            if activation:
+                groups.append("activation")
+            if emergence and split == "strict":
+                groups.append("emergence")
             if split != "strict":
                 groups.append("classic")
             for mode in groups:
@@ -124,7 +202,27 @@ with sync_playwright() as pw:
                     if key in tested:
                         continue
                     click('#choices [data-key="' + key + '"]')
-                    run = ds[split]["seeds"][seed][key]
+                    if mode == "emergence":
+                        run = emergence["runs"][key]
+                    elif mode == "activation":
+                        run = activation[split]["runs"][key]
+                    elif mode == "refinement":
+                        run = refinement[split]["runs"][key]
+                    elif mode == "relative":
+                        run = (
+                            constraints[split]["seeds"][seed]["I0"]
+                            if key == "K0"
+                            else relative[split]["runs"][key]
+                        )
+                    elif mode == "intrinsic":
+                        ref = {"J0": "I0", "J1": "I7"}.get(key)
+                        run = (
+                            constraints[split]["seeds"][seed][ref]
+                            if ref
+                            else intrinsic[split]["runs"][key]
+                        )
+                    else:
+                        run = ds[split]["seeds"][seed][key]
                     assert f'{run["r10"]:.2%}' in page.inner_text("#desc"), (split, key, seed)
                     assert (
                         page.evaluate(
@@ -141,6 +239,16 @@ with sync_playwright() as pw:
                 expected.update(motion[split]["seeds"][seed])
             if constraints:
                 expected.update(constraints[split]["seeds"][seed])
+            if intrinsic:
+                expected.update(intrinsic[split]["scores"])
+            if relative:
+                expected.update(relative[split]["scores"])
+            if refinement:
+                expected.update(refinement[split]["scores"])
+            if activation:
+                expected.update(activation[split]["scores"])
+            if emergence and split == "strict":
+                expected.update(emergence["rows"])
             assert tested == expected, (tested, expected)
             print(split, seed, len(tested), "OK", flush=True)
     change("display", "exact")

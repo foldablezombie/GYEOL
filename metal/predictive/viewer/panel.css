@@ -85,3 +85,32 @@
 #effects table :is(td,th){padding:4px 2px;border-bottom:1px solid #22334a}
 #effects table :is(td,th):first-child{text-align:left}
 #effects th{color:#97b7cd;font-weight:500}
+#timeline{padding:7px 10px;background:#101d30;border-radius:7px;margin:5px 0 9px}
+#timeline label{display:flex;justify-content:space-between;color:#afc9df;font-size:11px}
+#timeline b{color:#89f3dc}
+#timeline input{accent-color:#65dcca;width:100%;margin:6px 0 2px}
+#timeline #drift{font-size:11px;line-height:1.45;margin:0}
+#lab #evidence{margin:0 0 7px}
+#lab #evidence summary{color:#80dddc;padding:0}
+#evidence input{width:100%;accent-color:#65dcca}
+#evidence table{width:100%;border-collapse:collapse;text-align:right;font:10.5px system-ui;font-variant-numeric:tabular-nums}
+#evidence :is(td,th){padding:4px 1px;border-bottom:1px solid #22334a}
+#evidence :is(td,th):first-child{text-align:left}
+#evidence th{color:#97b7cd;font-weight:500}
+#evidence .savings{display:flex;height:54px;gap:3px;position:relative;background:linear-gradient(transparent 26px,#38546a 26px 27px,transparent 27px)}
+#lab #evidence .savings button{position:relative;flex:1;padding:0;border:1px solid transparent;background:transparent;border-radius:4px}
+#lab #evidence .savings button:is(:hover,[aria-pressed=true]){background:#98c5de15;border-color:#91adca70}
+#evidence .savings span{position:absolute;bottom:50%;width:60%;left:20%;background:#65dcca}
+#evidence .savings span.loss{bottom:auto;top:50%;background:#ffa48e}
+#evidence .activity{display:flex;gap:4px;align-items:stretch;margin:7px 0}
+#lab #evidence .activity button{display:flex;flex:1;min-height:74px;padding:3px;flex-direction:column;justify-content:flex-end;background:#101d30;border:1px solid transparent}
+#lab #evidence .activity button:is(:hover,[aria-pressed=true]){border-color:#91adca;background:#213a51}
+#evidence .activity span{width:100%;display:block}
+#evidence .activity .birth{background:#65dcca}
+#evidence .activity .kept{background:#3d84b8}
+#evidence .activity .death{background:#ffa48e}
+#evidence p:has(strong),#sharing p:has(strong){display:flex;justify-content:space-between;gap:4px;font-size:11px}
+#evidence strong{color:#79e8d3}
+#sharing table{width:100%;border-collapse:collapse;text-align:right;font-size:11px}
+#sharing :is(td,th){padding:4px;border-bottom:1px solid #263849}
+#evidence>div>button{width:100%;padding:7px;color:#8cead6}

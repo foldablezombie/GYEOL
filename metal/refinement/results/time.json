@@ -1,0 +1,1865 @@
+{
+  "queries": 273,
+  "events": 936,
+  "effects": {
+    "L0->L1": {
+      "net_B": 0,
+      "ideal_bits": 0.19701713177214586,
+      "recall_pp": 0.0,
+      "mrr": 0.00013771174839124304,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "bits_per_event_ci": [
+        -0.0005004104593909296,
+        0.0009219152177020135
+      ],
+      "better": 0,
+      "worse": 0
+    },
+    "L0->L2": {
+      "net_B": 2,
+      "ideal_bits": 7.785809006782331,
+      "recall_pp": 0.6332964421199716,
+      "mrr": 0.007145835054407063,
+      "recall_ci": [
+        -0.6713749841577894,
+        1.8939640152875434
+      ],
+      "bits_per_event_ci": [
+        -0.02728365008027712,
+        0.04289230906515592
+      ],
+      "better": 16,
+      "worse": 12
+    },
+    "L0->L3": {
+      "net_B": 3,
+      "ideal_bits": 25.33725541415606,
+      "recall_pp": 1.2454212454212454,
+      "mrr": 0.01204629000873097,
+      "recall_ci": [
+        0.25641025641025644,
+        2.515262515262515
+      ],
+      "bits_per_event_ci": [
+        0.009585218254432214,
+        0.045105844001148
+      ],
+      "better": 8,
+      "worse": 2
+    },
+    "L0->L4": {
+      "net_B": 7,
+      "ideal_bits": 52.43171609527754,
+      "recall_pp": 2.0945258445258443,
+      "mrr": 0.019529469436747313,
+      "recall_ci": [
+        0.4827152014652016,
+        3.9515415140415135
+      ],
+      "bits_per_event_ci": [
+        0.032129114147263396,
+        0.08172422086569374
+      ],
+      "better": 14,
+      "worse": 4
+    },
+    "L0->L5": {
+      "net_B": 6,
+      "ideal_bits": 51.44544391010815,
+      "recall_pp": 1.891025641025641,
+      "mrr": 0.019363831575466645,
+      "recall_ci": [
+        0.36473595848595847,
+        3.6019917582417587
+      ],
+      "bits_per_event_ci": [
+        0.031266069286729,
+        0.08004448594312877
+      ],
+      "better": 13,
+      "worse": 3
+    },
+    "L0->L6": {
+      "net_B": 6,
+      "ideal_bits": 48.928988166730115,
+      "recall_pp": 1.7307692307692306,
+      "mrr": 0.01884407881658863,
+      "recall_ci": [
+        0.2501526251526252,
+        3.3945360195360177
+      ],
+      "bits_per_event_ci": [
+        0.030139324359440958,
+        0.07542851671167973
+      ],
+      "better": 13,
+      "worse": 3
+    },
+    "L2->L6": {
+      "net_B": 4,
+      "ideal_bits": 41.143179159947785,
+      "recall_pp": 1.0974727886492592,
+      "mrr": 0.01169824376218157,
+      "recall_ci": [
+        -0.7907415192483063,
+        3.0910225971029135
+      ],
+      "bits_per_event_ci": [
+        -0.005319269671398775,
+        0.09556357487216133
+      ],
+      "better": 22,
+      "worse": 16
+    },
+    "L3->L4": {
+      "net_B": 4,
+      "ideal_bits": 27.09446068112148,
+      "recall_pp": 0.8491045991045991,
+      "mrr": 0.007483179428016342,
+      "recall_ci": [
+        -0.43512159137159134,
+        2.268531237281237
+      ],
+      "bits_per_event_ci": [
+        0.019640123988296912,
+        0.040119059821480826
+      ],
+      "better": 7,
+      "worse": 3
+    },
+    "L4->L5": {
+      "net_B": -1,
+      "ideal_bits": -0.9862721851693861,
+      "recall_pp": -0.20350020350020354,
+      "mrr": -0.00016563786128066522,
+      "recall_ci": [
+        -1.098901098901099,
+        0.3673178673178525
+      ],
+      "bits_per_event_ci": [
+        -0.002479110941233324,
+        0.00014476500714020012
+      ],
+      "better": 2,
+      "worse": 1
+    },
+    "L5->L6": {
+      "net_B": 0,
+      "ideal_bits": -2.5164557433780343,
+      "recall_pp": -0.16025641025641024,
+      "mrr": -0.0005197527588780181,
+      "recall_ci": [
+        -0.4884004884004884,
+        0.045787545787545784
+      ],
+      "bits_per_event_ci": [
+        -0.0059996014697290415,
+        0.00018465718435031923
+      ],
+      "better": 1,
+      "worse": 2
+    },
+    "L6->L7": {
+      "net_B": 0,
+      "ideal_bits": 0.0,
+      "recall_pp": 0.0,
+      "mrr": 0.0,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "bits_per_event_ci": [
+        0.0,
+        0.0
+      ],
+      "better": 0,
+      "worse": 0
+    },
+    "L3->L5": {
+      "net_B": 3,
+      "ideal_bits": 26.108188495952092,
+      "recall_pp": 0.6456043956043955,
+      "mrr": 0.007317541566735677,
+      "recall_ci": [
+        -0.5723443223443223,
+        1.8774038461538445
+      ],
+      "bits_per_event_ci": [
+        0.019067074884315163,
+        0.03847236584758902
+      ],
+      "better": 6,
+      "worse": 2
+    },
+    "L3->coarseMove": {
+      "net_B": 0,
+      "ideal_bits": -2.3066650702312748,
+      "recall_pp": 0.0,
+      "mrr": -0.00010182147216436621,
+      "recall_ci": [
+        0.0,
+        0.0
+      ],
+      "bits_per_event_ci": [
+        -0.00512987055324895,
+        -0.00020445819705505316
+      ],
+      "better": 0,
+      "worse": 0
+    },
+    "L4->fullMove": {
+      "net_B": -1,
+      "ideal_bits": -2.4886668937323675,
+      "recall_pp": -0.4044566544566544,
+      "mrr": -0.0003324129782582512,
+      "recall_ci": [
+        -1.2517170329670326,
+        0.045787545787545784
+      ],
+      "bits_per_event_ci": [
+        -0.006114170485767324,
+        0.0003312205337944925
+      ],
+      "better": 1,
+      "worse": 2
+    },
+    "coarseMove->fullMove": {
+      "net_B": 3,
+      "ideal_bits": 26.912458857620386,
+      "recall_pp": 0.44464794464794466,
+      "mrr": 0.007252587921922458,
+      "recall_ci": [
+        -0.7356532356532356,
+        1.6198616198616198
+      ],
+      "bits_per_event_ci": [
+        0.019783305624460026,
+        0.03986985059334176
+      ],
+      "better": 6,
+      "worse": 3
+    },
+    "coarseMove->L6": {
+      "net_B": 3,
+      "ideal_bits": 25.898397822805332,
+      "recall_pp": 0.48534798534798546,
+      "mrr": 0.006899610280022025,
+      "recall_ci": [
+        -0.6868131868131867,
+        1.654532967032966
+      ],
+      "bits_per_event_ci": [
+        0.019107090026229515,
+        0.037960619424233656
+      ],
+      "better": 6,
+      "worse": 2
+    },
+    "fullMove->L6": {
+      "net_B": 0,
+      "ideal_bits": -1.014061034815053,
+      "recall_pp": 0.0407000407000407,
+      "mrr": -0.00035297764190043225,
+      "recall_ci": [
+        0.0,
+        0.1221001221001221
+      ],
+      "bits_per_event_ci": [
+        -0.0023557171791821646,
+        -1.1570766508404369e-05
+      ],
+      "better": 1,
+      "worse": 0
+    },
+    "L5->fixedTree": {
+      "net_B": 0,
+      "ideal_bits": -2.7329102204833005,
+      "recall_pp": -0.0992063492063492,
+      "mrr": -0.0005339352191142963,
+      "recall_ci": [
+        -0.3663003663003663,
+        0.06868131868131869
+      ],
+      "bits_per_event_ci": [
+        -0.006195454125390115,
+        -5.411999727703188e-05
+      ],
+      "better": 1,
+      "worse": 1
+    },
+    "fixedTree->L6": {
+      "net_B": 0,
+      "ideal_bits": 0.2164544771052661,
+      "recall_pp": -0.06105006105006104,
+      "mrr": 1.4182460236278166e-05,
+      "recall_ci": [
+        -0.1831501831501831,
+        0.0
+      ],
+      "bits_per_event_ci": [
+        -0.00019592124665735488,
+        0.000667593628732745
+      ],
+      "better": 0,
+      "worse": 1
+    },
+    "pair64->mixed64": {
+      "net_B": -2,
+      "ideal_bits": -13.792948380473298,
+      "recall_pp": -0.7122507122507123,
+      "mrr": 0.002713175996807113,
+      "recall_ci": [
+        -2.177452177452177,
+        0.6308506308506309
+      ],
+      "bits_per_event_ci": [
+        -0.027213662425818543,
+        -0.002947869638385024
+      ],
+      "better": 2,
+      "worse": 8
+    },
+    "pair128->L6": {
+      "net_B": 0,
+      "ideal_bits": 4.238350925842319,
+      "recall_pp": -0.4792429792429792,
+      "mrr": 0.000275472625762934,
+      "recall_ci": [
+        -1.93246336996337,
+        0.8882783882783882
+      ],
+      "bits_per_event_ci": [
+        -0.011450304445646008,
+        0.02055844980408454
+      ],
+      "better": 5,
+      "worse": 6
+    },
+    "pair64->pair128": {
+      "net_B": 1,
+      "ideal_bits": 7.987046903708441,
+      "recall_pp": -0.12210012210012214,
+      "mrr": 0.01077534066527683,
+      "recall_ci": [
+        -1.098901098901099,
+        0.7326007326007326
+      ],
+      "bits_per_event_ci": [
+        0.0008162822108650652,
+        0.016602229496110565
+      ],
+      "better": 2,
+      "worse": 3
+    },
+    "mixed64->L6": {
+      "net_B": 3,
+      "ideal_bits": 26.018346210024056,
+      "recall_pp": 0.1109076109076109,
+      "mrr": 0.00833763729423265,
+      "recall_ci": [
+        -0.9513888888888888,
+        0.9758089133089128
+      ],
+      "bits_per_event_ci": [
+        0.015186688126494608,
+        0.041304223586310654
+      ],
+      "better": 7,
+      "worse": 3
+    }
+  },
+  "interaction": {
+    "net_B": -1,
+    "ideal_bits": -0.18200182350109273,
+    "recall_pp": -0.40445665445665446
+  },
+  "sharing": {
+    "trials": [
+      {
+        "L6": {
+          "gpu_ms": 213.01229999999998,
+          "wall_ms": 604.8735000000107,
+          "ratio_gpu_ms": 39.5132,
+          "base_gpu_ms": 173.4991,
+          "buffer_B": 98815192
+        },
+        "L7": {
+          "gpu_ms": 141.69455,
+          "wall_ms": 526.9300830000105,
+          "ratio_gpu_ms": 8.38825,
+          "base_gpu_ms": 133.3063,
+          "buffer_B": 101297368
+        }
+      },
+      {
+        "L7": {
+          "gpu_ms": 156.74224999999998,
+          "wall_ms": 511.0509169999915,
+          "ratio_gpu_ms": 9.13375,
+          "base_gpu_ms": 147.6085,
+          "buffer_B": 101297368
+        },
+        "L6": {
+          "gpu_ms": 187.5839,
+          "wall_ms": 526.2110839999963,
+          "ratio_gpu_ms": 35.085,
+          "base_gpu_ms": 152.4989,
+          "buffer_B": 98815192
+        }
+      },
+      {
+        "L6": {
+          "gpu_ms": 186.92839999999998,
+          "wall_ms": 554.1531249999991,
+          "ratio_gpu_ms": 36.5581,
+          "base_gpu_ms": 150.3703,
+          "buffer_B": 98815192
+        },
+        "L7": {
+          "gpu_ms": 159.4487,
+          "wall_ms": 512.1457910000089,
+          "ratio_gpu_ms": 11.793700000000001,
+          "base_gpu_ms": 147.655,
+          "buffer_B": 101297368
+        }
+      },
+      {
+        "L7": {
+          "gpu_ms": 196.136,
+          "wall_ms": 538.4267080000029,
+          "ratio_gpu_ms": 12.857199999999999,
+          "base_gpu_ms": 183.2788,
+          "buffer_B": 101297368
+        },
+        "L6": {
+          "gpu_ms": 186.77859999999998,
+          "wall_ms": 487.3932509999861,
+          "ratio_gpu_ms": 36.5954,
+          "base_gpu_ms": 150.1832,
+          "buffer_B": 98815192
+        }
+      },
+      {
+        "L6": {
+          "gpu_ms": 167.4962,
+          "wall_ms": 461.3383340000041,
+          "ratio_gpu_ms": 32.8087,
+          "base_gpu_ms": 134.6875,
+          "buffer_B": 98815192
+        },
+        "L7": {
+          "gpu_ms": 127.48080999999999,
+          "wall_ms": 415.3615839999958,
+          "ratio_gpu_ms": 9.088709999999999,
+          "base_gpu_ms": 118.3921,
+          "buffer_B": 101297368
+        }
+      },
+      {
+        "L7": {
+          "gpu_ms": 124.79697,
+          "wall_ms": 409.93829200000675,
+          "ratio_gpu_ms": 9.510869999999999,
+          "base_gpu_ms": 115.2861,
+          "buffer_B": 101297368
+        },
+        "L6": {
+          "gpu_ms": 181.1744,
+          "wall_ms": 476.4660010000057,
+          "ratio_gpu_ms": 34.469899999999996,
+          "base_gpu_ms": 146.7045,
+          "buffer_B": 98815192
+        }
+      },
+      {
+        "L6": {
+          "gpu_ms": 166.83839999999998,
+          "wall_ms": 450.41437499999404,
+          "ratio_gpu_ms": 32.2172,
+          "base_gpu_ms": 134.6212,
+          "buffer_B": 98815192
+        },
+        "L7": {
+          "gpu_ms": 121.16109,
+          "wall_ms": 406.7306259999981,
+          "ratio_gpu_ms": 8.141290000000001,
+          "base_gpu_ms": 113.0198,
+          "buffer_B": 101297368
+        }
+      },
+      {
+        "L7": {
+          "gpu_ms": 136.5134,
+          "wall_ms": 428.4245420000019,
+          "ratio_gpu_ms": 9.4805,
+          "base_gpu_ms": 127.03289999999998,
+          "buffer_B": 101297368
+        },
+        "L6": {
+          "gpu_ms": 183.66389999999998,
+          "wall_ms": 493.5569580000134,
+          "ratio_gpu_ms": 33.0135,
+          "base_gpu_ms": 150.6504,
+          "buffer_B": 98815192
+        }
+      },
+      {
+        "L6": {
+          "gpu_ms": 169.31220000000002,
+          "wall_ms": 448.47179200000653,
+          "ratio_gpu_ms": 31.9429,
+          "base_gpu_ms": 137.3693,
+          "buffer_B": 98815192
+        },
+        "L7": {
+          "gpu_ms": 127.29383000000001,
+          "wall_ms": 426.80512499998713,
+          "ratio_gpu_ms": 9.33083,
+          "base_gpu_ms": 117.96300000000001,
+          "buffer_B": 101297368
+        }
+      }
+    ],
+    "device": "Apple A18 Pro",
+    "lookups": 349440000,
+    "entries": 104536,
+    "identical": true,
+    "L6": {
+      "gpu_ms": 183.66389999999998,
+      "wall_ms": 487.3932509999861,
+      "ratio_gpu_ms": 34.469899999999996,
+      "base_gpu_ms": 150.1832,
+      "buffer_B": 98815192.0
+    },
+    "L7": {
+      "gpu_ms": 136.5134,
+      "wall_ms": 428.4245420000019,
+      "ratio_gpu_ms": 9.33083,
+      "base_gpu_ms": 127.03289999999998,
+      "buffer_B": 101297368.0
+    },
+    "gpu_ms_wins": 8,
+    "wall_ms_wins": 8,
+    "ratio_gpu_ms_wins": 9
+  },
+  "scores": {
+    "L0": {
+      "archive_B": 1789,
+      "payload_B": 1061,
+      "rule_B": 7,
+      "r10": 0.1626587082146229,
+      "mrr": 0.1941400371973432,
+      "event_bits": 9.107508250940764,
+      "gpu_ms": 143.7775,
+      "wall_ms": 391.4732920000006,
+      "buffer_B": 98815192,
+      "device": "Apple A18 Pro",
+      "error": 1.2415287006795062e-07,
+      "net_B": 0,
+      "bit_error": 4.026868918316495e-07
+    },
+    "L1": {
+      "archive_B": 1789,
+      "payload_B": 1061,
+      "rule_B": 7,
+      "r10": 0.1626587082146229,
+      "mrr": 0.19427774894573446,
+      "event_bits": 9.10729776255212,
+      "gpu_ms": 138.0798,
+      "wall_ms": 407.1511249999986,
+      "buffer_B": 98815192,
+      "device": "Apple A18 Pro",
+      "error": 1.2415287006795062e-07,
+      "net_B": 0,
+      "bit_error": 4.024644386646514e-07
+    },
+    "L2": {
+      "archive_B": 1787,
+      "payload_B": 1059,
+      "rule_B": 7,
+      "r10": 0.1689916726358226,
+      "mrr": 0.20128587225175026,
+      "event_bits": 9.09919007892497,
+      "gpu_ms": 652.7547,
+      "wall_ms": 1095.2240420000053,
+      "buffer_B": 108063936,
+      "device": "Apple A18 Pro",
+      "error": 1.1920919074093206e-07,
+      "net_B": 2,
+      "bit_error": 3.605651439642088e-07
+    },
+    "L3": {
+      "archive_B": 1786,
+      "payload_B": 1058,
+      "rule_B": 7,
+      "r10": 0.17511292066883535,
+      "mrr": 0.2061863272060742,
+      "event_bits": 9.080438533617947,
+      "gpu_ms": 240.0539,
+      "wall_ms": 621.6368340000002,
+      "buffer_B": 98815192,
+      "prep_ms": 92.74350000000453,
+      "ratio_gpu_ms": 96.2764,
+      "error": 1.239860465268583e-07,
+      "net_B": 3,
+      "bit_error": 3.779317356844558e-07
+    },
+    "L4": {
+      "archive_B": 1782,
+      "payload_B": 1054,
+      "rule_B": 7,
+      "r10": 0.18360396665988132,
+      "mrr": 0.21366950663409054,
+      "event_bits": 9.051491460240682,
+      "gpu_ms": 232.0548,
+      "wall_ms": 597.9086250000023,
+      "buffer_B": 98815192,
+      "prep_ms": 100.35133400000262,
+      "ratio_gpu_ms": 88.2773,
+      "error": 1.4857263226641937e-07,
+      "net_B": 7,
+      "bit_error": 3.713577676478508e-07
+    },
+    "L5": {
+      "archive_B": 1783,
+      "payload_B": 1055,
+      "rule_B": 7,
+      "r10": 0.1815689646248793,
+      "mrr": 0.21350386877280986,
+      "event_bits": 9.05254516984022,
+      "gpu_ms": 187.8126,
+      "wall_ms": 540.2325830000052,
+      "buffer_B": 98815192,
+      "prep_ms": 88.04091599999708,
+      "ratio_gpu_ms": 44.0351,
+      "error": 1.266100211477772e-07,
+      "net_B": 6,
+      "bit_error": 3.8027018867126117e-07
+    },
+    "L6": {
+      "archive_B": 1783,
+      "payload_B": 1055,
+      "rule_B": 7,
+      "r10": 0.1799664005223152,
+      "mrr": 0.21298411601393186,
+      "event_bits": 9.055233690933575,
+      "gpu_ms": 219.2612,
+      "wall_ms": 612.1151669999989,
+      "buffer_B": 98815192,
+      "prep_ms": 98.73891600000206,
+      "ratio_gpu_ms": 75.4837,
+      "error": 1.266100211477772e-07,
+      "net_B": 6,
+      "bit_error": 3.8206263752726954e-07
+    },
+    "L7": {
+      "archive_B": 1783,
+      "payload_B": 1055,
+      "rule_B": 7,
+      "r10": 0.1799664005223152,
+      "mrr": 0.21298411601393186,
+      "event_bits": 9.055233690933575,
+      "gpu_ms": 218.04119999999998,
+      "wall_ms": 837.0863749999842,
+      "buffer_B": 101297368,
+      "prep_ms": 92.32999999998981,
+      "ratio_gpu_ms": 10.6641,
+      "error": 1.266100211477772e-07,
+      "net_B": 6,
+      "bit_error": 3.8206263752726954e-07
+    },
+    "fixedTree": {
+      "archive_B": 1783,
+      "payload_B": 1055,
+      "rule_B": 7,
+      "r10": 0.1805769011328158,
+      "mrr": 0.21296993355369556,
+      "event_bits": 9.055464945716807,
+      "gpu_ms": 187.6514,
+      "wall_ms": 547.1235420000085,
+      "buffer_B": 98815192,
+      "prep_ms": 77.51070900000911,
+      "ratio_gpu_ms": 43.8739,
+      "error": 1.266100211477772e-07,
+      "net_B": 6,
+      "bit_error": 3.8705887561718555e-07
+    },
+    "coarseMove": {
+      "archive_B": 1786,
+      "payload_B": 1058,
+      "rule_B": 7,
+      "r10": 0.17511292066883535,
+      "mrr": 0.20608450573390985,
+      "event_bits": 9.08290291937674,
+      "gpu_ms": 187.3429,
+      "wall_ms": 530.3317920000126,
+      "buffer_B": 98815192,
+      "prep_ms": 68.73412499999176,
+      "ratio_gpu_ms": 43.5654,
+      "error": 1.239860465268583e-07,
+      "net_B": 3,
+      "bit_error": 3.8297694260336357e-07
+    },
+    "pair128": {
+      "archive_B": 1783,
+      "payload_B": 1055,
+      "rule_B": 7,
+      "r10": 0.18475883031474497,
+      "mrr": 0.21270864338816892,
+      "event_bits": 9.059761843632122,
+      "gpu_ms": 182.06130000000002,
+      "wall_ms": 506.1011670000113,
+      "buffer_B": 98815192,
+      "prep_ms": 63.93016599999157,
+      "ratio_gpu_ms": 38.2838,
+      "error": 1.1954987158557806e-07,
+      "net_B": 6,
+      "bit_error": 3.9220278935658826e-07
+    },
+    "mixed64": {
+      "archive_B": 1786,
+      "payload_B": 1058,
+      "rule_B": 7,
+      "r10": 0.1788573244132391,
+      "mrr": 0.20464647871969918,
+      "event_bits": 9.083031069363086,
+      "gpu_ms": 170.9247,
+      "wall_ms": 511.83945900000083,
+      "buffer_B": 98815192,
+      "prep_ms": 38.82604099999298,
+      "ratio_gpu_ms": 27.1472,
+      "error": 1.3403747470275285e-07,
+      "net_B": 3,
+      "bit_error": 3.896837394989916e-07
+    },
+    "fullMove": {
+      "archive_B": 1783,
+      "payload_B": 1055,
+      "rule_B": 7,
+      "r10": 0.17955940011531477,
+      "mrr": 0.21333709365583228,
+      "event_bits": 9.054150292392105,
+      "gpu_ms": 215.7058,
+      "wall_ms": 563.2215830000007,
+      "buffer_B": 98815192,
+      "prep_ms": 71.3203749999991,
+      "ratio_gpu_ms": 71.92830000000001,
+      "error": 1.4857263226641937e-07,
+      "net_B": 6,
+      "bit_error": 3.7552476150892744e-07
+    },
+    "pair64": {
+      "archive_B": 1784,
+      "payload_B": 1056,
+      "rule_B": 7,
+      "r10": 0.1859798315357462,
+      "mrr": 0.2019333027228921,
+      "event_bits": 9.068295013401043,
+      "gpu_ms": 172.53470000000002,
+      "wall_ms": 491.93629200000544,
+      "buffer_B": 98815192,
+      "prep_ms": 32.56758400000592,
+      "ratio_gpu_ms": 28.7572,
+      "error": 1.2450101750938192e-07,
+      "net_B": 5,
+      "bit_error": 3.9165107956762313e-07
+    }
+  },
+  "structure": {
+    "L3": {
+      "leaves": 256,
+      "tree_bits": 384,
+      "entries": 2376,
+      "axes": 1188,
+      "rank": 83,
+      "effective": 2.9830412980409173,
+      "orders": {
+        "2": 43,
+        "3": 43,
+        "4": 42
+      }
+    },
+    "L4": {
+      "leaves": 1188,
+      "tree_bits": 1060,
+      "entries": 14192,
+      "axes": 1188,
+      "rank": 626,
+      "effective": 4.41823900630915,
+      "orders": {
+        "2": 43,
+        "3": 43,
+        "4": 42
+      }
+    },
+    "L5": {
+      "leaves": 979,
+      "tree_bits": 1006,
+      "entries": 11528,
+      "axes": 1188,
+      "rank": 539,
+      "effective": 4.3633989766619825,
+      "orders": {
+        "2": 43,
+        "3": 43,
+        "4": 42
+      }
+    },
+    "L6": {
+      "leaves": 979,
+      "tree_bits": 1006,
+      "entries": 11528,
+      "axes": 1188,
+      "rank": 539,
+      "effective": 4.3633989766619825,
+      "orders": {
+        "2": 43,
+        "3": 43,
+        "4": 42
+      }
+    },
+    "L7": {
+      "leaves": 979,
+      "tree_bits": 1006,
+      "entries": 11528,
+      "axes": 1188,
+      "rank": 539,
+      "effective": 4.3633989766619825,
+      "orders": {
+        "2": 43,
+        "3": 43,
+        "4": 42
+      }
+    },
+    "fixedTree": {
+      "leaves": 979,
+      "tree_bits": 1006,
+      "entries": 11528,
+      "axes": 1188,
+      "rank": 539,
+      "effective": 4.3633989766619825,
+      "orders": {
+        "2": 43,
+        "3": 43,
+        "4": 42
+      }
+    },
+    "coarseMove": {
+      "leaves": 256,
+      "tree_bits": 384,
+      "entries": 2376,
+      "axes": 1188,
+      "rank": 83,
+      "effective": 2.9830412980409173,
+      "orders": {
+        "2": 43,
+        "3": 43,
+        "4": 42
+      }
+    },
+    "pair128": {
+      "leaves": 474,
+      "tree_bits": 384,
+      "entries": 1896,
+      "axes": 512,
+      "rank": 180,
+      "effective": 9.033201041333962,
+      "orders": {
+        "2": 128
+      }
+    },
+    "mixed64": {
+      "leaves": 485,
+      "tree_bits": 500,
+      "entries": 5708,
+      "axes": 592,
+      "rank": 280,
+      "effective": 4.073945519525316,
+      "orders": {
+        "2": 22,
+        "3": 21,
+        "4": 21
+      }
+    },
+    "fullMove": {
+      "leaves": 1188,
+      "tree_bits": 1060,
+      "entries": 14192,
+      "axes": 1188,
+      "rank": 626,
+      "effective": 4.41823900630915,
+      "orders": {
+        "2": 43,
+        "3": 43,
+        "4": 42
+      }
+    },
+    "pair64": {
+      "leaves": 239,
+      "tree_bits": 192,
+      "entries": 956,
+      "axes": 256,
+      "rank": 95,
+      "effective": 6.819223017136139,
+      "orders": {
+        "2": 64
+      }
+    }
+  },
+  "tracks": {
+    "L3": [
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 2,
+        "events": 140,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 3,
+        "events": 157,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 4,
+        "events": 36,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 5,
+        "events": 44,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 6,
+        "events": 97,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 7,
+        "events": 72,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 8,
+        "events": 216,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 9,
+        "events": 78,
+        "known": 4228,
+        "changed": 0
+      }
+    ],
+    "L4": [
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 2,
+        "events": 140,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 3,
+        "events": 157,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 4,
+        "events": 36,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 5,
+        "events": 44,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 6,
+        "events": 97,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 7,
+        "events": 72,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 8,
+        "events": 216,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 9,
+        "events": 78,
+        "known": 4228,
+        "changed": 0
+      }
+    ],
+    "L5": [
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 2,
+        "events": 140,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 3,
+        "events": 157,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 4,
+        "events": 36,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 5,
+        "events": 44,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 6,
+        "events": 97,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 7,
+        "events": 72,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 8,
+        "events": 216,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 9,
+        "events": 78,
+        "known": 4228,
+        "changed": 0
+      }
+    ],
+    "L6": [
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0,
+        "movement_bits": 0.0,
+        "partition_bits": 0.0,
+        "recall_pp": 0.0
+      },
+      {
+        "leaves": 978,
+        "tree_bits": 1006,
+        "entries": 11504,
+        "period": 2,
+        "events": 140,
+        "known": 4324,
+        "changed": 5,
+        "movement_bits": -0.07146458223602092,
+        "partition_bits": 0.09546113600918282,
+        "recall_pp": 0.0
+      },
+      {
+        "leaves": 983,
+        "tree_bits": 1006,
+        "entries": 11552,
+        "period": 3,
+        "events": 157,
+        "known": 4464,
+        "changed": 10,
+        "movement_bits": 0.5177228621740912,
+        "partition_bits": 0.03730590866584649,
+        "recall_pp": 0.0
+      },
+      {
+        "leaves": 991,
+        "tree_bits": 1014,
+        "entries": 11648,
+        "period": 4,
+        "events": 36,
+        "known": 4621,
+        "changed": 8,
+        "movement_bits": -0.6598667335294612,
+        "partition_bits": -0.0048659637908361475,
+        "recall_pp": 0.0
+      },
+      {
+        "leaves": 992,
+        "tree_bits": 1008,
+        "entries": 11640,
+        "period": 5,
+        "events": 44,
+        "known": 4657,
+        "changed": 7,
+        "movement_bits": 0.0209401120106536,
+        "partition_bits": 0.09365846654160581,
+        "recall_pp": -1.9607843137254901
+      },
+      {
+        "leaves": 994,
+        "tree_bits": 1008,
+        "entries": 11664,
+        "period": 6,
+        "events": 97,
+        "known": 4701,
+        "changed": 4,
+        "movement_bits": -1.1260889909938632,
+        "partition_bits": 0.030955440448729554,
+        "recall_pp": 0.0
+      },
+      {
+        "leaves": 995,
+        "tree_bits": 1010,
+        "entries": 11664,
+        "period": 7,
+        "events": 72,
+        "known": 4798,
+        "changed": 7,
+        "movement_bits": -0.08822043134694724,
+        "partition_bits": -0.016316505435264972,
+        "recall_pp": 0.0
+      },
+      {
+        "leaves": 997,
+        "tree_bits": 1008,
+        "entries": 11680,
+        "period": 8,
+        "events": 216,
+        "known": 4870,
+        "changed": 6,
+        "movement_bits": -0.9431270650568608,
+        "partition_bits": -0.08716886364918164,
+        "recall_pp": 0.13297872340425532
+      },
+      {
+        "leaves": 995,
+        "tree_bits": 1008,
+        "entries": 11656,
+        "period": 9,
+        "events": 78,
+        "known": 5086,
+        "changed": 10,
+        "movement_bits": -0.1663509143996258,
+        "partition_bits": 0.06742485831518419,
+        "recall_pp": -0.8333333333333331
+      }
+    ],
+    "L7": [
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 978,
+        "tree_bits": 1006,
+        "entries": 11504,
+        "period": 2,
+        "events": 140,
+        "known": 4324,
+        "changed": 5
+      },
+      {
+        "leaves": 983,
+        "tree_bits": 1006,
+        "entries": 11552,
+        "period": 3,
+        "events": 157,
+        "known": 4464,
+        "changed": 10
+      },
+      {
+        "leaves": 991,
+        "tree_bits": 1014,
+        "entries": 11648,
+        "period": 4,
+        "events": 36,
+        "known": 4621,
+        "changed": 8
+      },
+      {
+        "leaves": 992,
+        "tree_bits": 1008,
+        "entries": 11640,
+        "period": 5,
+        "events": 44,
+        "known": 4657,
+        "changed": 7
+      },
+      {
+        "leaves": 994,
+        "tree_bits": 1008,
+        "entries": 11664,
+        "period": 6,
+        "events": 97,
+        "known": 4701,
+        "changed": 4
+      },
+      {
+        "leaves": 995,
+        "tree_bits": 1010,
+        "entries": 11664,
+        "period": 7,
+        "events": 72,
+        "known": 4798,
+        "changed": 7
+      },
+      {
+        "leaves": 997,
+        "tree_bits": 1008,
+        "entries": 11680,
+        "period": 8,
+        "events": 216,
+        "known": 4870,
+        "changed": 6
+      },
+      {
+        "leaves": 995,
+        "tree_bits": 1008,
+        "entries": 11656,
+        "period": 9,
+        "events": 78,
+        "known": 5086,
+        "changed": 10
+      }
+    ],
+    "fixedTree": [
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 2,
+        "events": 140,
+        "known": 4324,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 3,
+        "events": 157,
+        "known": 4464,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 4,
+        "events": 36,
+        "known": 4621,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 5,
+        "events": 44,
+        "known": 4657,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 6,
+        "events": 97,
+        "known": 4701,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 7,
+        "events": 72,
+        "known": 4798,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 8,
+        "events": 216,
+        "known": 4870,
+        "changed": 0
+      },
+      {
+        "leaves": 979,
+        "tree_bits": 1006,
+        "entries": 11528,
+        "period": 9,
+        "events": 78,
+        "known": 5086,
+        "changed": 0
+      }
+    ],
+    "coarseMove": [
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 2,
+        "events": 140,
+        "known": 4324,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 3,
+        "events": 157,
+        "known": 4464,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 4,
+        "events": 36,
+        "known": 4621,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 5,
+        "events": 44,
+        "known": 4657,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 6,
+        "events": 97,
+        "known": 4701,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 7,
+        "events": 72,
+        "known": 4798,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 8,
+        "events": 216,
+        "known": 4870,
+        "changed": 0
+      },
+      {
+        "leaves": 256,
+        "tree_bits": 384,
+        "entries": 2376,
+        "period": 9,
+        "events": 78,
+        "known": 5086,
+        "changed": 0
+      }
+    ],
+    "pair128": [
+      {
+        "leaves": 474,
+        "tree_bits": 384,
+        "entries": 1896,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 474,
+        "tree_bits": 384,
+        "entries": 1896,
+        "period": 2,
+        "events": 140,
+        "known": 4324,
+        "changed": 4
+      },
+      {
+        "leaves": 476,
+        "tree_bits": 384,
+        "entries": 1904,
+        "period": 3,
+        "events": 157,
+        "known": 4464,
+        "changed": 6
+      },
+      {
+        "leaves": 477,
+        "tree_bits": 384,
+        "entries": 1908,
+        "period": 4,
+        "events": 36,
+        "known": 4621,
+        "changed": 1
+      },
+      {
+        "leaves": 476,
+        "tree_bits": 384,
+        "entries": 1904,
+        "period": 5,
+        "events": 44,
+        "known": 4657,
+        "changed": 1
+      },
+      {
+        "leaves": 477,
+        "tree_bits": 384,
+        "entries": 1908,
+        "period": 6,
+        "events": 97,
+        "known": 4701,
+        "changed": 1
+      },
+      {
+        "leaves": 476,
+        "tree_bits": 384,
+        "entries": 1904,
+        "period": 7,
+        "events": 72,
+        "known": 4798,
+        "changed": 1
+      },
+      {
+        "leaves": 477,
+        "tree_bits": 384,
+        "entries": 1908,
+        "period": 8,
+        "events": 216,
+        "known": 4870,
+        "changed": 1
+      },
+      {
+        "leaves": 478,
+        "tree_bits": 384,
+        "entries": 1912,
+        "period": 9,
+        "events": 78,
+        "known": 5086,
+        "changed": 1
+      }
+    ],
+    "mixed64": [
+      {
+        "leaves": 485,
+        "tree_bits": 500,
+        "entries": 5708,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 485,
+        "tree_bits": 500,
+        "entries": 5708,
+        "period": 2,
+        "events": 140,
+        "known": 4324,
+        "changed": 2
+      },
+      {
+        "leaves": 489,
+        "tree_bits": 500,
+        "entries": 5744,
+        "period": 3,
+        "events": 157,
+        "known": 4464,
+        "changed": 5
+      },
+      {
+        "leaves": 495,
+        "tree_bits": 508,
+        "entries": 5824,
+        "period": 4,
+        "events": 36,
+        "known": 4621,
+        "changed": 6
+      },
+      {
+        "leaves": 494,
+        "tree_bits": 502,
+        "entries": 5792,
+        "period": 5,
+        "events": 44,
+        "known": 4657,
+        "changed": 5
+      },
+      {
+        "leaves": 495,
+        "tree_bits": 502,
+        "entries": 5808,
+        "period": 6,
+        "events": 97,
+        "known": 4701,
+        "changed": 1
+      },
+      {
+        "leaves": 495,
+        "tree_bits": 504,
+        "entries": 5808,
+        "period": 7,
+        "events": 72,
+        "known": 4798,
+        "changed": 4
+      },
+      {
+        "leaves": 494,
+        "tree_bits": 500,
+        "entries": 5792,
+        "period": 8,
+        "events": 216,
+        "known": 4870,
+        "changed": 2
+      },
+      {
+        "leaves": 493,
+        "tree_bits": 500,
+        "entries": 5768,
+        "period": 9,
+        "events": 78,
+        "known": 5086,
+        "changed": 7
+      }
+    ],
+    "fullMove": [
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 2,
+        "events": 140,
+        "known": 4324,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 3,
+        "events": 157,
+        "known": 4464,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 4,
+        "events": 36,
+        "known": 4621,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 5,
+        "events": 44,
+        "known": 4657,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 6,
+        "events": 97,
+        "known": 4701,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 7,
+        "events": 72,
+        "known": 4798,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 8,
+        "events": 216,
+        "known": 4870,
+        "changed": 0
+      },
+      {
+        "leaves": 1188,
+        "tree_bits": 1060,
+        "entries": 14192,
+        "period": 9,
+        "events": 78,
+        "known": 5086,
+        "changed": 0
+      }
+    ],
+    "pair64": [
+      {
+        "leaves": 239,
+        "tree_bits": 192,
+        "entries": 956,
+        "period": 1,
+        "events": 96,
+        "known": 4228,
+        "changed": 0
+      },
+      {
+        "leaves": 241,
+        "tree_bits": 192,
+        "entries": 964,
+        "period": 2,
+        "events": 140,
+        "known": 4324,
+        "changed": 2
+      },
+      {
+        "leaves": 241,
+        "tree_bits": 192,
+        "entries": 964,
+        "period": 3,
+        "events": 157,
+        "known": 4464,
+        "changed": 4
+      },
+      {
+        "leaves": 241,
+        "tree_bits": 192,
+        "entries": 964,
+        "period": 4,
+        "events": 36,
+        "known": 4621,
+        "changed": 0
+      },
+      {
+        "leaves": 241,
+        "tree_bits": 192,
+        "entries": 964,
+        "period": 5,
+        "events": 44,
+        "known": 4657,
+        "changed": 0
+      },
+      {
+        "leaves": 241,
+        "tree_bits": 192,
+        "entries": 964,
+        "period": 6,
+        "events": 97,
+        "known": 4701,
+        "changed": 0
+      },
+      {
+        "leaves": 241,
+        "tree_bits": 192,
+        "entries": 964,
+        "period": 7,
+        "events": 72,
+        "known": 4798,
+        "changed": 0
+      },
+      {
+        "leaves": 241,
+        "tree_bits": 192,
+        "entries": 964,
+        "period": 8,
+        "events": 216,
+        "known": 4870,
+        "changed": 0
+      },
+      {
+        "leaves": 241,
+        "tree_bits": 192,
+        "entries": 964,
+        "period": 9,
+        "events": 78,
+        "known": 5086,
+        "changed": 0
+      }
+    ]
+  },
+  "months": [
+    1710,
+    1711,
+    1712,
+    1801,
+    1802,
+    1803,
+    1804,
+    1805,
+    1806
+  ]
+}

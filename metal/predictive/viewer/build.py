@@ -56,6 +56,85 @@ def build(folder):
                         assert new[k][field] == runs[ref][field], (tag, seed, k, field)
                 runs.update(new)
             batch["scores"].update(extra["scores"])
+    intrinsic = folder / "intrinsic.json"
+    if intrinsic.exists():
+        if not constraints.exists():
+            raise ValueError("intrinsic.json requires constraint.json")
+        grouped = json.loads(intrinsic.read_text())
+        assert set(grouped) == {"random", "time", "strict"}
+        for tag, extra in grouped.items():
+            batch = dataset[tag]
+            assert batch["test"] == extra.pop("test")
+            scores = extra.pop("scores")
+            for k, old in [("J0", "I0"), ("J1", "I7")]:
+                for metric in ("archive_B", "r10", "event_bits", "mrr"):
+                    assert abs(scores[k][metric] - batch["scores"][old][metric]) < 1e-9
+            assert len(extra["frames"]) == 1 + len(extra["months"])
+            assert extra["runs"]["J6"] == extra["runs"]["J7"]
+            batch["intrinsic"] = extra
+            batch["scores"].update(scores)
+    relative = folder / "relative.json"
+    if relative.exists():
+        if not intrinsic.exists():
+            raise ValueError("relative.json requires intrinsic.json")
+        grouped = json.loads(relative.read_text())
+        assert set(grouped) == {"random", "time", "strict"}
+        for tag, extra in grouped.items():
+            batch = dataset[tag]
+            assert batch["test"] == extra.pop("test")
+            scores = extra.pop("scores")
+            for k, old in [("K0", "J0"), ("K1", "J7")]:
+                for metric in ("archive_B", "r10", "event_bits", "mrr"):
+                    assert abs(scores[k][metric] - batch["scores"][old][metric]) < 1e-9
+            assert extra["runs"]["K6"] == extra["runs"]["K7"]
+            batch["relative"] = extra
+            batch["scores"].update(scores)
+    refinement = folder / "refinement.json"
+    if refinement.exists():
+        if not relative.exists():
+            raise ValueError("refinement.json requires relative.json")
+        grouped = json.loads(refinement.read_text())
+        assert set(grouped) == {"random", "time", "strict"}
+        for tag, extra in grouped.items():
+            batch = dataset[tag]
+            assert batch["test"] == extra.pop("test")
+            scores = extra.pop("scores")
+            for k, old in [("L0", "K2"), ("L1", "K3"), ("L2", "K6")]:
+                for metric in ("r10", "event_bits", "mrr"):
+                    assert abs(scores[k][metric] - batch["scores"][old][metric]) < 1e-9
+            assert extra["runs"]["L6"] == extra["runs"]["L7"]
+            batch["refinement"] = extra
+            batch["scores"].update(scores)
+    activation = folder / "activation.json"
+    if activation.exists():
+        if not refinement.exists():
+            raise ValueError("activation.json requires refinement.json")
+        grouped = json.loads(activation.read_text())
+        assert set(grouped) == {"random", "time", "strict"}
+        for tag, extra in grouped.items():
+            batch = dataset[tag]
+            assert batch["test"] == extra.pop("test")
+            scores = extra.pop("scores")
+            for k, old in [("M0", "L4"), ("M1", "L6")]:
+                for metric in ("r10", "event_bits", "mrr"):
+                    assert abs(scores[k][metric] - batch["scores"][old][metric]) < 1e-9
+            assert extra["runs"]["M6"] == extra["runs"]["M7"]
+            batch["activation"] = extra
+            batch["scores"].update(scores)
+    emergence = folder / "emergence.json"
+    if emergence.exists():
+        if not activation.exists():
+            raise ValueError("emergence.json requires activation.json")
+        batch = dataset["strict"]
+        extra = json.loads(emergence.read_text())
+        assert batch["test"] == extra.pop("test")
+        assert extra["runs"]["N6"] == extra["runs"]["N7"]
+        for k in ("M2","M6","M7"):
+            assert abs(extra["rows"][k]["r10"] - batch["scores"][k]["r10"]) < 1e-10
+            assert extra["runs"].pop(k)["credit"] == batch["activation"]["runs"][k]["credit"]
+        for k in extra["runs"]:
+            batch["scores"][k] = dict(extra["rows"][k], rule_B=7, gpu_ms=None)
+        batch["emergence"] = extra
     payload = json.dumps(dataset, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     html = (src.parents[2] / "index.html").read_text()
 

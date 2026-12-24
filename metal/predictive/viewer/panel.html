@@ -4,17 +4,23 @@
  <div class="inside">
   <div class="tabs" id="split" aria-label="인용 평가 조건"><button data-key="random">무작위</button><button data-key="time">시간순</button><button data-key="strict">시간순 · 과거</button></div>
   <p id="cohort"></p>
-  <div class="line" id="sets"><select aria-label="모델 비교군" id="series"><option value="constraint">산술 제약 I0~I7</option><option value="motion">자기조직화 H0~H7</option><option value="tensor">자동 선택과 G0~G5</option><option value="ablation">텐서 구조 비교</option><option value="classic">기존 8개 모델</option></select>
-  <select id="metric" aria-label="비교 지표"><option value="r10">Recall@10</option><option value="net_B">순절약 B</option><option value="event_bits">비트/건</option><option value="gpu_ms">GPU ms</option></select></div>
+  <div class="line" id="sets"><select aria-label="모델 비교군" id="series"><option value="emergence">원문 N0~N7 · M 비교</option><option value="activation">구별 가능성 M0~M7</option><option value="refinement">예측 상태 L0~L7</option><option value="relative">상대 기하 K0~K7</option><option value="intrinsic">내재 공간 J0~J7</option><option value="constraint">산술 제약 I0~I7</option><option value="motion">자기조직화 H0~H7</option><option value="tensor">자동 선택과 G0~G5</option><option value="ablation">텐서 구조 비교</option><option value="classic">기존 8개 모델</option></select>
+  <select id="metric" aria-label="비교 지표"><option value="r10">Recall@10</option><option value="ratio">원문 절약률</option><option value="formula_r10">수식@10</option><option value="net_suffix_B">후반부 B</option><option value="mrr">MRR</option><option value="net_B">순절약 B</option><option value="event_bits">비트/건</option><option value="gpu_ms">GPU ms</option></select></div>
   <div class="line" id="versus" hidden><label for="baseline">비교 기준</label><select id="baseline"></select></div>
   <div id="choices"></div>
   <div id="shape"></div>
   <div class="readout"><div><small>Recall@10</small><b id="r10"></b></div><div><small>MRR</small><b id="mrr"></b></div><div><small id="bitLabel">비트/건</small><b id="bits"></b></div></div>
   <div id="cost"></div>
   <div id="desc"></div>
+  <div id="timeline" hidden>
+   <label for="vintage">본문 누적 시점 <b id="month"></b></label>
+   <input id="vintage" type="range" min="0" value="0" step="1">
+   <p id="drift"></p>
+  </div>
+  <details id="evidence" hidden><summary>구조별 비중과 월별 변화</summary><div></div></details>
   <details id="sharing" hidden><summary>계산 공유와 텐서 구조</summary><div></div></details>
   <details id="effects" hidden><summary>요인별 순압축 이득</summary><div></div></details>
-  <div class="line"><label for="links">인용선</label><select id="links"><option value="train">훈련 인용</option><option value="test" selected>가린 인용 전체</option><option value="top">예측 상위 10편</option><option value="gain">G0보다 개선</option><option value="drop">G0보다 하락</option><option value="hit">적중 · 동점 포함</option><option value="miss">찾지 못한 인용</option></select></div>
+  <div class="line"><label for="links">인용선</label><select id="links"><option value="transfer">후반부 압축 관계</option><option value="train">훈련 인용</option><option value="test" selected>가린 인용 전체</option><option value="top">예측 상위 10편</option><option value="gain">G0보다 개선</option><option value="drop">G0보다 하락</option><option value="hit">적중 · 동점 포함</option><option value="miss">찾지 못한 인용</option></select></div>
   <p id="legend"></p>
   <button type="button" id="example">인용 사례 살펴보기　→</button>
   <details id="more"><summary>시드와 좌표 표시</summary>
