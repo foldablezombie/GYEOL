@@ -11,13 +11,13 @@
 
 - **프로젝트명** — GYEOL
 - **이론명** — 생성적 정보 압축 이론 *(Generative Information Compression Theory)*
-- **핵심 원리** — 예측적 최소 기술 원리 *(Principle of Minimum Predictive Description)*
+- **핵심 원리** — 예측적 최소 기술 원리 *(Principle of Minimum Predictive Description)*<br/>
 
 **존재는 관계를 통해 구별되는 차이이다.**<br/>
 **산술은 반복되는 차이를 기억하고, 텐서는 그 차이들이 결합되는 구조를 표현한다.**<br/>
 **공간은 미래의 관계를 구별하는 데 필요한 독립적인 변화 방향들로부터 형성된다.**<br/>
 **기하학은 그 차이가 얼마나 구별되는지를 나타내며, 운동은 새로운 관계의 발생에 따라 기억과 공간이 갱신되는 과정이다.**<br/>
-**이 모든 구조는 자신을 유지하는 비용과 아직 관측되지 않은 관계를 설명하는 비용에 의해 선택된다.**<br/>
+**이 모든 구조는 자신을 유지하는 비용과 아직 관측되지 않은 관계를 설명하는 비용에 의해 선택된다.**<br/><br/>
 
 [**논문우주 열기 ↗**](https://foldablezombie.github.io/GYEOL/) · [사용 방법](#quickstart) · [핵심 원리](#idea) · [산술 텐서 실험](#tensor) · [공간 실험](#predictive) · [평행이동과 곡률](#transport) · [연구 기록](./RESEARCH.md)
 
