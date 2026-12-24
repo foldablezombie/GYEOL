@@ -4,7 +4,7 @@
 
 **현재 결정**　공개 지도와 CPU 기준선은 `mera2`로 유지한다. Metal에서 밀도장을 켜고 기하학적 엔트로피를 끈 채 질량과 관계 계량의 효과를 분리한다. [Metal MDL](./metal/MDL.md)은 D 계량을 유지하고 최소 기술 길이로 산술 깊이와 공간 배치 후보를 고른다.
 
-[현재 엔진](./README.md#pullback) · [100만 편 실험](./metal/FIELD_RESULTS.md) · [압축 분석](./metal/COMPRESSION.md) · [질량과 계량의 네 조건](#comparison) · [구현 순서](#implementation) · [개발 인수인계](./HANDOFF.md)
+[현재 엔진](./RESEARCH.md#pullback) · [100만 편 실험](./metal/FIELD_RESULTS.md) · [압축 분석](./metal/COMPRESSION.md) · [질량과 계량의 네 조건](#comparison) · [구현 순서](#implementation) · [개발 인수인계](./HANDOFF.md)
 
 | 단계 | 확정한 범위 | 남은 질문 |
 |---|---|---|

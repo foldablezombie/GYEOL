@@ -2,7 +2,7 @@
 
 **직접 인용 이웃 보존과 실제 인용망 저장량은 `mera2`가 세 시드 모두 가장 좋았다. 분야 거리비는 단위 질량과 기본 계량을 쓴 A가 세 번 모두 가장 높았다.** 연결 강도를 질량으로 쓴 C·D는 다른 두 Metal 조건보다 계산이 빨랐지만 분야 거리비가 낮아졌다. 두 품질 목표에서 동시에 `mera2`를 앞선 조건은 없었다.
 
-[운동 방정식](../README.md#geometry-law) · [모형의 가정](../ROADMAP.md#metric) · [실험 재현](./README.md#geometry-run) · [저장 형식과 복호 검사](./COMPRESSION.md#stream)
+[운동 방정식](../RESEARCH.md#geometry-law) · [모형의 가정](../ROADMAP.md#metric) · [실험 재현](./README.md#geometry-run) · [저장 형식과 복호 검사](./COMPRESSION.md#stream)
 
 ## 같은 단계 수에서 얻은 결과
 
@@ -18,7 +18,7 @@
 
 - **A → B**는 단위 질량에서 관계 텐서 분모를 $q$에서 $q^2$으로 바꾼다. **C → D**는 연결 강도 질량에서 같은 변경을 한다.
 - **A → C**와 **B → D**는 계량 지수를 고정한 채 위치 변화 비용을 1에서 $d_i$로 바꾼다. 모든 Metal 조건에 같은 산술 친화도와 밀도장, $\theta=0$, $\ell=100$을 적용했다. 물리 격자는 $128^3$, 간격은 0.25, FFT 격자는 $256^3$이다.
-- [기존 `mera2`](../README.md#geometry)는 국소 응력 계량과 관성, 자체 밀도 압력과 원거리 상호작용을 쓴다. `mera2`와 Metal의 차이에는 운동 법칙과 계산 장치가 모두 영향을 준다.
+- [기존 `mera2`](../RESEARCH.md#geometry)는 국소 응력 계량과 관성, 자체 밀도 압력과 원거리 상호작용을 쓴다. `mera2`와 Metal의 차이에는 운동 법칙과 계산 장치가 모두 영향을 준다.
 
 ![시드 42에서 같은 축척으로 투영한 기존 지도와 Metal 네 조건](../assets/metal-geometry-xy.png)
 

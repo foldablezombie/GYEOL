@@ -1,6 +1,6 @@
 # arXiv 전문에서 구조적 유사성과 정보 전이 측정하기
 
-[주요 결과](../../README.md#full-text) · [전체 통계](results/results.json) · [논문 목록](results/manifest.tsv) · [GPU 검산](results/validation.json)
+[주요 결과](../../RESEARCH.md#full-text) · [전체 통계](results/results.json) · [논문 목록](results/manifest.tsv) · [GPU 검산](results/validation.json)
 
 어떤 논문의 전반부만 읽었다고 하자. 같은 세부 분야의 열 편 중에서 수식 구조가 가장 비슷한 두 편을 고르면, 구조가 가장 다른 두 편을 고를 때보다 후반부를 더 잘 예측할 수 있을까?
 

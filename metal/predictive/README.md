@@ -1,6 +1,6 @@
 # 방향 인용을 예측하는 산술 트리와 조건부 공간
 
-[주요 결과와 신뢰구간 그림](../../README.md#predictive) · [무작위 분할](results/random/report.json) · [시간순 분할](results/time/report.json) · [Metal 커널](conditional.metal)
+[주요 결과와 신뢰구간 그림](../../RESEARCH.md#predictive) · [무작위 분할](results/random/report.json) · [시간순 분할](results/time/report.json) · [Metal 커널](conditional.metal)
 
 훈련 인용을 조금씩 더 공개하면서 다음 인용을 가장 짧게 기술하는 깊이와 차원을 선택했다. 무작위로 가린 기존 관계에는 산술 주소와 3차원 공간의 조합이, 이전 훈련망에 없는 새 출발 논문에는 주소만 쓰는 구성이 선택됐다. 두 분할은 표본, 출발 논문, 후보와 난도가 달라 분할 안에서 비교해야 한다.
 

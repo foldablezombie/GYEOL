@@ -16,7 +16,7 @@ arXiv 1만 편의 [논문우주 뷰어](metal/predictive/README.md#논문우주�
 
 ## 개발을 이어받을 때
 
-[계층형 조건부 압축 엔진](./metal/residual/README.md)은 독립 실행형 Metal 실험입니다. 기존 MDL의 시드별 트리를 읽어 깊이 20, 23, 논문 순으로 갱신합니다. [100만 편 결과](./README.md#hierarchy)에서 직접 인용 @10은 독립 초기화 16.60%, 결합 초기화 33.46%였습니다. 결합 초기화에는 기존 지도가 두 개 필요합니다. 지도와 별개로 저장 비용은 16개 조합에서 검사합니다. 시드별 선택 파일은 인용망을 복원하며 논문별 16비트 지도는 따로 보관합니다.
+[계층형 조건부 압축 엔진](./metal/residual/README.md)은 독립 실행형 Metal 실험입니다. 기존 MDL의 시드별 트리를 읽어 깊이 20, 23, 논문 순으로 갱신합니다. [100만 편 결과](./RESEARCH.md#hierarchy)에서 직접 인용 @10은 독립 초기화 16.60%, 결합 초기화 33.46%였습니다. 결합 초기화에는 기존 지도가 두 개 필요합니다. 지도와 별개로 저장 비용은 16개 조합에서 검사합니다. 시드별 선택 파일은 인용망을 복원하며 논문별 16비트 지도는 따로 보관합니다.
 
 [압축 기반 Metal 실험](./metal/MDL_RESULTS.md)에서 `metal_mdl`은 세 시드 모두 1차원과 L0 갱신 전 배치를 선택했습니다. `metal_mdl_fixed`는 3차원에서 직접 인용 @10이 29.97%였지만 분야 거리비는 0.9974였습니다. [재현 절차](./metal/MDL.md)는 학습한 친화도, 탐색, 복호와 세 시드 대조군을 포함합니다.
 
@@ -25,7 +25,7 @@ arXiv 1만 편의 [논문우주 뷰어](metal/predictive/README.md#논문우주�
 | 작업 | 시작점 | 확인할 사항 |
 |---|---|---|
 | 공개 지도 열기·재생성 | [빠른 시작](./README.md#quickstart) · [기존 CPU 파이프라인](#cpu-build) | `data/`의 공개 옥트리와 실험 출력을 분리합니다. |
-| 실험 입력 복원 | [OpenAlex 수집](./README.md#build) · [검증한 입력](./metal/results/openalex-1m-input.json) | 100만 ID, 무방향 간선 16,558,609개, 활성 정점 951,545개, 분류 가능 951,108개입니다. |
+| 실험 입력 복원 | [OpenAlex 수집](./RESEARCH.md#build) · [검증한 입력](./metal/results/openalex-1m-input.json) | 100만 ID, 무방향 간선 16,558,609개, 활성 정점 951,545개, 분류 가능 951,108개입니다. |
 | 실행 결과 대조 | [Metal 빌드와 실행](./metal/README.md#run) · [밀도장과 엔트로피 결과](./metal/FIELD_RESULTS.md) | `mera2`와 Metal 네 조건을 시드 42·43·44로 비교했습니다. |
 | 새 운동 법칙 검토 | [수식과 가정](./ROADMAP.md#metric) · [다음 개발 순서](#next) | [Metal 네 조건](./metal/README.md#geometry-run)을 두 해상도에서 모두 실행할 수 있습니다. |
 | 인용망 압축 분석 | [계산 방법과 집계표](./metal/COMPRESSION.md) · [모형 선택 가설](./ROADMAP.md#compression) | [Metal MDL](./metal/MDL.md)은 기록 길이로 배치를 선택합니다. [세 모델의 조건부 기여도](./metal/MDL_RESULTS.md)를 확인합니다. |
@@ -65,7 +65,7 @@ arXiv 1만 편의 [논문우주 뷰어](metal/predictive/README.md#논문우주�
 
 ## 3. 공개 지도의 수식과 관측량
 
-이 절은 배포 당시 `mera2`와 보조 파일 생성 과정을 설명합니다. 재수집한 그래프를 쓰는 실험의 정점 수와 점수는 [Metal 실험 기록](./metal/FIELD_RESULTS.md)을 기준으로 확인하세요. [Metal의 에너지와 계량](./README.md#pullback)은 별도로 정리했습니다.
+이 절은 배포 당시 `mera2`와 보조 파일 생성 과정을 설명합니다. 재수집한 그래프를 쓰는 실험의 정점 수와 점수는 [Metal 실험 기록](./metal/FIELD_RESULTS.md)을 기준으로 확인하세요. [Metal의 에너지와 계량](./RESEARCH.md#pullback)은 별도로 정리했습니다.
 
 ### (1) 물리 시뮬레이션 (`sim_cosmic_3d.cpp`, `mera2`)
 - **2계층 MERA + Disentangler + `Morton3D gap-varint`**: `L0(951,533, 3,312만 간선) → L1(242,676, 796만 간선)`, `L1 ≡ L0` 단일 물리 법칙(`fixed_p1=true`, `p2_end`/`d/160` 상전이 제거).

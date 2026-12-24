@@ -1,8 +1,8 @@
 # GYEOL의 Metal 풀백 엔진
 
-**방향 인용 예측**　[조건부 공간과 Fisher 계량](predictive/README.md)을 사용해 본문 주소로 대상 집단을 정하고 그 안에서 인용 논문을 찾는다. [무작위·시간순 8모델 비교](../README.md#predictive)에서 산술 주소와 좌표의 기여를 측정했다.
+**방향 인용 예측**　[조건부 공간과 Fisher 계량](predictive/README.md)을 사용해 본문 주소로 대상 집단을 정하고 그 안에서 인용 논문을 찾는다. [무작위·시간순 8모델 비교](../RESEARCH.md#predictive)에서 산술 주소와 좌표의 기여를 측정했다.
 
-**본문 압축과 미관측 인용**　[산술 주소와 Fisher 계량을 쓰는 Metal 엔진](arithmetic/README.md)은 본문으로 만든 주소를 조건으로 인용 확률을 학습한다. [arXiv 1만 편 결과](../README.md#arxiv-flow)에서 같은 훈련망의 `mera2`, 계층형 MDL과 비교한다.
+**본문 압축과 미관측 인용**　[산술 주소와 Fisher 계량을 쓰는 Metal 엔진](arithmetic/README.md)은 본문으로 만든 주소를 조건으로 인용 확률을 학습한다. [arXiv 1만 편 결과](../RESEARCH.md#arxiv-flow)에서 같은 훈련망의 `mera2`, 계층형 MDL과 비교한다.
 
 **arXiv 전문 실험**　[수식과 압축 규칙의 구조 비교](isomorphism/README.md)에서 별도 Metal 커널로 논문 쌍의 유사도와 후반부 예측 손실을 계산한다.
 
@@ -27,7 +27,7 @@ data-local/metal-env/bin/python -m pip install numpy scipy
 data-local/metal-env/bin/python -B metal/check.py
 ```
 
-[원본 데이터 구성](../README.md#build) 후 실행한다. 비교 스크립트는 입력 파일의 해시를 대조하고 기존 결과 폴더가 있으면 중단한다. 그래프에서 분야와 대분류는 좌표가 결정된 뒤에만 평가에 사용한다. 입력 디렉터리의 `nodes.bin`과 `adj.bin`만 연결하므로 다른 보조 파일은 실험에서 제외된다.
+[원본 데이터 구성](../RESEARCH.md#build) 후 실행한다. 비교 스크립트는 입력 파일의 해시를 대조하고 기존 결과 폴더가 있으면 중단한다. 그래프에서 분야와 대분류는 좌표가 결정된 뒤에만 평가에 사용한다. 입력 디렉터리의 `nodes.bin`과 `adj.bin`만 연결하므로 다른 보조 파일은 실험에서 제외된다.
 
 ```bash
 PY=data-local/metal-env/bin/python
@@ -126,7 +126,7 @@ ln -s "$PWD/data-local/openalex/graph/adj.bin" "$WORK/adj.bin"
 
 ## 실제로 적분하는 식
 
-[메인 문서의 풀백 계량](../README.md#pullback)을 일반화해 $W_e=a_e r_e r_e^\top/q_e^p$로 둔다. 기본값은 $p=1$, $m_i=1$이다. $G$의 대각 블록과 정점별 역행렬을 다음처럼 둔다.
+[연구 기록의 풀백 계량](../RESEARCH.md#pullback)을 일반화해 $W_e=a_e r_e r_e^\top/q_e^p$로 둔다. 기본값은 $p=1$, $m_i=1$이다. $G$의 대각 블록과 정점별 역행렬을 다음처럼 둔다.
 
 ```math
 D_i=m_i I_3+\sum_{e\ni i} W_e,\quad C_i=D_i^{-1},\quad

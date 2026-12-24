@@ -1,6 +1,6 @@
 # 산술 조건을 보존하는 세 단계의 Metal 엔진
 
-[100만 편 비교표](../../README.md#hierarchy) · [입력 해시](../results/openalex-1m-input.json) · [배치와 공통 압축 결과](../results/hierarchy-1m.csv) · [운동 기록](../results/hierarchy-trace.csv) · [16개 조합](../results/hierarchy-subsets.csv) · [기여도](../results/hierarchy-attribution.csv) · [복호 해시](../results/hierarchy-selected.csv)
+[100만 편 비교표](../../RESEARCH.md#hierarchy) · [입력 해시](../results/openalex-1m-input.json) · [배치와 공통 압축 결과](../results/hierarchy-1m.csv) · [운동 기록](../results/hierarchy-trace.csv) · [16개 조합](../results/hierarchy-subsets.csv) · [기여도](../results/hierarchy-attribution.csv) · [복호 해시](../results/hierarchy-selected.csv)
 
 ## 무엇을 학습하는가
 

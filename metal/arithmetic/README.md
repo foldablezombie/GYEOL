@@ -1,6 +1,6 @@
 # 전문에서 만든 산술 주소와 인용으로 학습한 연속 공간
 
-[주요 결과](../../README.md#arxiv-flow) · [압축·시간 집계](results/report.json) · [시드별 예측](results/metrics.csv) · [대응 비교](results/bootstrap.json) · [학습 기록](results/steps.csv)
+[주요 결과](../../RESEARCH.md#arxiv-flow) · [압축·시간 집계](results/report.json) · [시드별 예측](results/metrics.csv) · [대응 비교](results/bootstrap.json) · [학습 기록](results/steps.csv)
 
 논문마다 자주 쓰는 표현을 세고, 그 분포를 함께 기록할 때 절약되는 논문들에 공통 주소를 부여한다. 훈련 인용으로 주소 깊이의 설명력을 추정한다. 좌표는 이 설명을 조건으로 실제 이웃의 확률을 높이도록 움직인다. 확률분포는 이동의 이득과 이동 비용을 함께 결정한다. 주소가 주어진 뒤의 좌표 학습에 이 원리를 적용했다. 본문 분할, 인용 학습, 최종 파일 선택은 순서대로 실행된다. 한 번의 최적화로 세 단계를 풀었다고 가정하지 않는다.
 
