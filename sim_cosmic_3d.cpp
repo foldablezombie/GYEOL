@@ -1,7 +1,7 @@
 /**
  * sim_cosmic_3d.cpp
  *
- * ArithField — 산술적 구조와 벡터·텐서 기하에 기반한 자기조직화 네트워크 엔진
+ * GYEOL — 산술적 구조와 벡터·텐서 기하에 기반한 자기조직화 네트워크 엔진
  * mera2 모드에서는 R₃ 수열로 초기 위치를 정하고 이웃 변위와 응력 텐서로 배치를 갱신한다.
  * 아래는 초기 실험 모드에서 사용한 기법과 출력 형식이다.
  *   1) 결정론적 3D 초기 시드: H D_e^-1 H^T 상위 비자명 고유벡터 (v_2, v_3, v_4)
@@ -24,7 +24,7 @@
 
 #include <Accelerate/Accelerate.h>
 #include "metal/pullback.hpp"
-#ifdef ARITHFIELD_METAL
+#ifdef GYEOL_METAL
 #include "metal/mdl_select.hpp"
 #endif
 #include <algorithm>
@@ -1928,7 +1928,7 @@ static void run_mera2(const std::vector<uint32_t>& bb_list, const std::vector<ui
     by1[i] = r * std::sin(ph) * std::sin(th);
     bz1[i] = r * std::cos(ph);
   }
-#ifdef ARITHFIELD_METAL
+#ifdef GYEOL_METAL
   if (gpu.enabled && !gpu.fineOnly) {
     if (gpu.affinity == "mdl" && !gpu.fixedLayout) {
       mdl::coarse(gpu, L1.tree.depth, L1.off, L1.adj, L1.tree.code, bx1, by1, bz1);
@@ -1959,7 +1959,7 @@ static void run_mera2(const std::vector<uint32_t>& bb_list, const std::vector<ui
     t0[i] = bt1[p];
   }
 
-#ifdef ARITHFIELD_METAL
+#ifdef GYEOL_METAL
   if (gpu.enabled) {
     if (gpu.affinity == "mdl") {
       // Root and path in active project-index order, before GPU permutation.
@@ -2078,7 +2078,7 @@ int main(int argc, char** argv) {
     argc -= 2;
   }
   if (gpu.enabled) {
-#ifndef ARITHFIELD_METAL
+#ifndef GYEOL_METAL
     std::cerr << "Metal support required. Build with ./metal/build.sh and run ./sim_metal_3d.\n";
     return 2;
 #else

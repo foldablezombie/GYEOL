@@ -1,6 +1,6 @@
 <div align="center">
 
-# ArithField
+# GYEOL
 
 **Arithmetic Structures and Vector Geometry for Self-Organizing Networks**<br/>
 산술적 구조와 벡터·텐서 기하에 기반한 자기조직화 네트워크 엔진
@@ -21,15 +21,17 @@ G(x)\dot x=-\nabla_x\left(E_A(x)+\eta U(x)-\frac{\theta}{2}L_{\mathrm{pair}}(x)\
 <strong>실험 엔진 · Metal</strong>　산술 주소로 인력과 계량을 정합니다. 연결 강도는 밀도장의 원천이며 움직임의 비용에도 쓸 수 있습니다.<br/>
 <strong>전문과 인용 · Metal</strong>　본문을 함께 압축하기 좋은 논문끼리 주소를 공유합니다. 인용 확률의 Fisher 정보로 좌표를 갱신합니다.<br/>
 <strong>계층형 실험 · Metal</strong>　산술 조건이 같은 인용 후보를 비교해 집단 중심에서 논문별 위치까지 세 단계로 학습합니다.<br/>
-<strong>공개 지도 · mera2</strong>　국소 응력 텐서와 밀도장을 이용해 배치한 기존 지도입니다.
+<strong>기존 지도 · mera2</strong>　국소 응력 텐서와 밀도장을 이용해 배치한 기존 지도입니다.
 
-[**3D 인용 지도 열기**](https://foldablezombie.github.io/ArithField/) · [**인용 예측 8모델 비교**](#predictive) · [이전 인용 실험](#arxiv-flow) · [**전문 1만 편 구조 비교**](#full-text) · [**계층형 Metal 실험**](#hierarchy) · [**산술 풀백 계량**](#pullback) · [**압축 기반 Metal 실험**](#mdl) · [질량·계량 비교](#geometry-results) · [밀도장·엔트로피 비교](#metal-results) · [인용망 압축](#compression) · [다음 연구](#roadmap) · [기존 계량](#geometry) · [연구 질문과 설계](#overview) · [빠른 시작](#quickstart) · [지도 탐색](#ux) · [검증 결과](#validation) · [빌드](#build)
+[**arXiv 논문우주 실행 방법**](metal/predictive/README.md#논문우주에서-탐색하기) · [100만 편 지도 실행 방법](#quickstart) · [**인용 예측 8모델 비교**](#predictive) · [이전 인용 실험](#arxiv-flow) · [**전문 1만 편 구조 비교**](#full-text) · [**계층형 Metal 실험**](#hierarchy) · [**산술 풀백 계량**](#pullback) · [**압축 기반 Metal 실험**](#mdl) · [질량·계량 비교](#geometry-results) · [밀도장·엔트로피 비교](#metal-results) · [인용망 압축](#compression) · [다음 연구](#roadmap) · [기존 계량](#geometry) · [연구 질문과 설계](#overview) · [빠른 시작](#quickstart) · [지도 탐색](#ux) · [검증 결과](#validation) · [빌드](#build)
 
-<img src="./assets/preview_jump.png" alt="ArithField에서 이종 융합을 선택한 화면. 인용 지도 위의 번호 핀이 오른쪽 논문 다섯 편과 대응한다." width="78%" />
+<img src="./assets/preview_jump.png" alt="GYEOL에서 이종 융합을 선택한 화면. 인용 지도 위의 번호 핀이 오른쪽 논문 다섯 편과 대응한다." width="78%" />
 
 <sub>OpenAlex 논문 100만 편으로 만든 3D 인용 지도 · C++17 · Metal · Accelerate FFT · WebGL2</sub>
 
 </div>
+
+GYEOL은 [ArithField](https://github.com/foldablezombie/ArithField)에서 분기한 프로젝트입니다. 아래의 실험 결과는 분기 시점에 이어받은 기준값입니다.
 
 <a id="overview"></a>
 
@@ -37,7 +39,7 @@ G(x)\dot x=-\nabla_x\left(E_A(x)+\eta U(x)-\frac{\theta}{2}L_{\mathrm{pair}}(x)\
 
 **분야 이름을 가린 채 인용 관계를 따라 논문을 배치하면, 같은 분야의 논문은 얼마나 가까이 모일까요?** 개별 논문을 보면 또 다른 질문이 생깁니다. 이웃 수가 같아도 여러 방향의 연구가 모이는 중심과 두 집단을 잇는 다리를 구분할 수 있을까요?
 
-ArithField는 이 두 질문을 공간 전체와 개별 정점에서 각각 살펴봅니다. 아래의 100만 편 비교 실험에서는 학문 분류와 Louvain 군집 라벨을 위치 갱신이나 연결 점수 계산에 사용하지 않습니다. 좌표가 정해진 뒤에 분류 정보를 대조해 공간에 나타난 패턴을 확인합니다.
+GYEOL은 이 두 질문을 공간 전체와 개별 정점에서 각각 살펴봅니다. 아래의 100만 편 비교 실험에서는 학문 분류와 Louvain 군집 라벨을 위치 갱신이나 연결 점수 계산에 사용하지 않습니다. 좌표가 정해진 뒤에 분류 정보를 대조해 공간에 나타난 패턴을 확인합니다.
 
 **인용망을 더 짧게 기록할 수 있는 공간을 찾으면 학문 구조도 함께 나타날까요?** 산술 주소와 3차원 좌표를 기록하는 데 비용이 들지만, 가까운 논문끼리 자주 인용한다면 남은 간선 정보를 그만큼 줄일 수 있습니다. [기존 배치의 압축 효과](#compression)를 측정한 뒤, [최소 기술 길이로 배치를 고르는 Metal 실험](#mdl)에서 산술 주소와 공간 좌표가 각각 얼마나 더 절약하는지 비교했습니다.
 
@@ -523,7 +525,7 @@ Ruby와 WEBrick이 설치된 macOS에서는 `index.html`이 있는 폴더에서 
 ruby -run -e httpd -- --bind-address=127.0.0.1 --port=8768 .
 ```
 
-브라우저에서 [ArithField 정적 뷰어 열기](http://127.0.0.1:8768/?static=1)를 선택하세요. 로컬 환경에서는 `?static=1`이 정적 파일을 읽는 모드를 켭니다. 서버는 `Ctrl+C`로 종료합니다.
+브라우저에서 [GYEOL 정적 뷰어 열기](http://127.0.0.1:8768/?static=1)를 선택하세요. 로컬 환경에서는 `?static=1`이 정적 파일을 읽는 모드를 켭니다. 서버는 `Ctrl+C`로 종료합니다.
 
 > [!NOTE]
 > 정적 검색은 `static_papers.json`에 수록된 **24,958편**을 대상으로 합니다. 그 밖의 논문을 선택하면 OpenAlex에서 상세 정보를 가져올 수 있습니다. 정적 모드에서는 직접 인용·동시인용 이웃 목록을 제공하지 않습니다. 전체 그래프와 검색 DB가 있다면 [로컬 API 서버](#server)를 사용할 수 있습니다.
@@ -677,7 +679,7 @@ C_S=\frac{3\lambda_3}{t}
 
 ```mermaid
 flowchart LR
-  A["그래프와 동시인용 관계"] --> B["ArithField · mera2"]
+  A["그래프와 동시인용 관계"] --> B["GYEOL · mera2"]
   B --> C["3D 좌표 · 간선 · 밀도장"]
   C --> D["옥트리 타일"]
   C --> E["국소 형태 · FA"]

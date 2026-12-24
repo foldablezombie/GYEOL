@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-server_3d.py — ArithField 3D 뷰어 및 옥트리 스트리밍 서버
+server_3d.py — GYEOL 3D 뷰어 및 옥트리 스트리밍 서버
 
 특징:
   - render_tiles / coords_hull.bin / coords_direct.bin / tiles_* / nebula_* / adelic.bin 미사용
@@ -680,7 +680,7 @@ class FastHTTPServer(ThreadingHTTPServer):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="ArithField 3D viewer and octree streaming server")
+    ap = argparse.ArgumentParser(description="GYEOL 3D viewer and octree streaming server")
     ap.add_argument("--data", default=os.path.join(HERE, "data"))
     ap.add_argument("--port", type=int, default=8768)
     args = ap.parse_args()
@@ -693,7 +693,7 @@ def main():
         raise SystemExit(f"neighbors_3d binary missing: {NEIGHBORS_BIN}")
 
     server = FastHTTPServer(("127.0.0.1", args.port), make_handler(args.data))
-    print(f"ArithField standalone server running at http://127.0.0.1:{args.port}/ (data={args.data})", flush=True)
+    print(f"GYEOL standalone server running at http://127.0.0.1:{args.port}/ (data={args.data})", flush=True)
     server.serve_forever()
 
 

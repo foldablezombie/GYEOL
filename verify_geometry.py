@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ArithField README의 세 가지 비교를 재실행한다.
+"""GYEOL README의 세 가지 비교를 재실행한다.
 
 python3 verify_geometry.py /path/to/project
 Python 3.9+ 표준 라이브러리와 C++17 컴파일러가 필요하다.

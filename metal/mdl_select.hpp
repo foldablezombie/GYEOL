@@ -65,7 +65,7 @@ struct Selection {
     }
 };
 
-#ifdef ARITHFIELD_METAL
+#ifdef GYEOL_METAL
 // Two coordinate searches on the coarse graph. Keep the chosen trajectory
 // and its diagnostics; rejected candidates still count toward wall time.
 inline void coarse(pullback::Options& opt,int h,const std::vector<L>& off,const std::vector<U>& adj,

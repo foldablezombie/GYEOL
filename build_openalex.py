@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert the cached OpenAlex works to an induced, undirected ArithField graph."""
+"""Convert the cached OpenAlex works to an induced, undirected GYEOL graph."""
 from array import array
 import argparse
 from bisect import bisect_left

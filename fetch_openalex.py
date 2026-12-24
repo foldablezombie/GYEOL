@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resume ArithField's OpenAlex export. Only free daily requests, 100 work IDs at a time."""
+"""Resume GYEOL's OpenAlex export. Only free daily requests, 100 work IDs at a time."""
 import argparse
 import concurrent.futures
 import datetime
@@ -52,7 +52,7 @@ def check(works, requested):
 
 
 def request(conn, path, key):
-    headers = {'User-Agent': 'ArithField/1.0 (https://github.com/foldablezombie/ArithField)',
+    headers = {'User-Agent': 'GYEOL/1.0',
                'Accept-Encoding': 'gzip'}
     if key:
         headers['Authorization'] = 'Bearer ' + key

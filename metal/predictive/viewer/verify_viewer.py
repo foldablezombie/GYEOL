@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("request", lambda r: errors.append(r.url[:80]) if r.url.startswith("http") else None)
-    page.goto((path.parent / "ArithField-arXiv.html").as_uri())
+    page.goto((path.parent / "GYEOL-arXiv.html").as_uri())
 
     def check():
         page.wait_for_function("document.body.dataset.ready==='yes'", timeout=15000)

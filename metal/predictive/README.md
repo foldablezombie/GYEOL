@@ -13,7 +13,7 @@ input=data-local/experiments/iso-v1
 out=data-local/experiments/arxiv-pred
 "$input/env/bin/python" metal/predictive/viewer/pack.py "$out" "$input" "$out/viewer"
 "$input/env/bin/python" metal/predictive/viewer/build.py "$out/viewer"
-open "$out/ArithField-arXiv.html"
+open "$out/GYEOL-arXiv.html"
 ```
 
 - 처음에는 무작위 분할, E, 시드 42의 훈련 인용을 보여 준다. 왼쪽 지표 세 개는 세 시드 평균이다. 아래에 현재 시드의 Recall@10을 따로 표시한다.

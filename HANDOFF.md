@@ -1,4 +1,4 @@
-# ArithField — 개발 인수인계 문서
+# GYEOL — 개발 인수인계 문서
 
 > **Arithmetic Structures and Vector Geometry for Self-Organizing Networks**<br/>
 > 산술적 구조와 벡터·텐서 기하에 기반한 자기조직화 네트워크 엔진
@@ -7,6 +7,12 @@
 > 배포 파일만으로 지도를 열려면 [README의 빠른 시작](./README.md#quickstart)을 참고하세요.
 
 ---
+
+## GYEOL 분기 기준
+
+ArithField의 미커밋 변경을 포함한 분기 기준은 `a7ef54c`입니다. 원본과 별도 저장소에서 개발하며, 기존 실험 결과는 비교 기준으로 보존합니다. 로컬 데이터는 `data-local/`에 있고 Git 추적에서 제외합니다. OpenAlex API 키는 복사하지 않았습니다.
+
+arXiv 1만 편의 [논문우주 뷰어](metal/predictive/README.md#논문우주에서-탐색하기)는 프로젝트 루트에서 `open data-local/experiments/arxiv-pred/GYEOL-arXiv.html`로 열 수 있습니다.
 
 ## 개발을 이어받을 때
 
@@ -26,7 +32,7 @@
 
 ## 1. 프로젝트 개요 및 핵심 철학
 
-- **ArithField**는 산술적 구조와 벡터·텐서 기하를 결합해 그래프를 3차원에 배치합니다. 현재 응용 사례는 OpenAlex 논문 **100만 편**을 옥트리 스트리밍과 WebGL2로 탐색하는 인용 지도입니다.
+- **GYEOL**은 산술적 구조와 벡터·텐서 기하를 결합해 그래프를 3차원에 배치합니다. 현재 응용 사례는 OpenAlex 논문 **100만 편**을 옥트리 스트리밍과 WebGL2로 탐색하는 인용 지도입니다.
 - **설계와 검증 원칙**
   1. **분야 라벨 사용 범위**　`Louvain`·`dom`·`fld`는 사후 검증, 지도 색상과 UI 표시에만 사용합니다. 물리 법칙, `adelic_q`, 옥트리 승격과 구조·도약 지표에는 사용하지 않습니다.
   2. **초기 배치와 대조군**　초기 구면, L1에서 L0로 복원할 때의 미세 변위와 고립점 배치에는 `R₃` 저불일치 수열(`x⁴ = x + 1`, `φ₃ ≈ 1.220744`)을 씁니다. 주소를 섞는 대조군과 평가 표본 추출에는 시드를 기록합니다.

@@ -1,4 +1,4 @@
-# ArithField의 Metal 풀백 엔진
+# GYEOL의 Metal 풀백 엔진
 
 **방향 인용 예측**　[조건부 공간과 Fisher 계량](predictive/README.md)을 사용해 본문 주소로 대상 집단을 정하고 그 안에서 인용 논문을 찾는다. [무작위·시간순 8모델 비교](../README.md#predictive)에서 산술 주소와 좌표의 기여를 측정했다.
 

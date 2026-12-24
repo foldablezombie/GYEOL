@@ -21,7 +21,7 @@ def build(folder):
         j = html.index(end, i)
         html = html[:i] + body + html[j:]
 
-    block("<title>", "<style>", "<title>ArithField · arXiv 논문우주 10,000</title>\n")
+    block("<title>", "<style>", "<title>GYEOL · arXiv 논문우주 10,000</title>\n")
     switch("</style>", (src / "panel.css").read_text() + "</style>")
     switch('<div class="top-hud">', (src / "panel.html").read_text() + '<div class="top-hud">')
     switch(">인용군집</button>", ">산술 주소</button>")
@@ -143,7 +143,7 @@ def build(folder):
         + (src / "adapter.js").read_text()
         + "\n      (() => {",
     )
-    dest = folder.parent / "ArithField-arXiv.html"
+    dest = folder.parent / "GYEOL-arXiv.html"
     dest.write_text(html)
     print(dest, dest.stat().st_size)
 
