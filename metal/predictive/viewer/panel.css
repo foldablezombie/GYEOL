@@ -62,3 +62,15 @@
 @media(max-height:790px){#lab{padding:11px 13px}#lab .tabs{margin:7px 0 4px}#lab .line{margin:5px 0}#lab #desc{margin:4px 0;padding-bottom:4px}#choices button{min-height:23px;padding:3px 7px}#lab #shape{margin:7px 0 5px}#lab header small{display:none}}
 @media(max-width:930px){#guide,#stats{display:none!important}#lab{left:10px}#info-card{max-width:calc(100vw - 26px)}}
 @media(max-width:610px){#lab{top:56px;max-width:calc(100vw - 20px);max-height:calc(100dvh - 124px)}.top-hud{left:10px;right:10px;top:10px;gap:4px}.top-hud .search-wrap{flex:1;min-width:0}.top-hud .pill-btn{padding:0 7px}#info-card{top:56px;right:10px;max-height:calc(100dvh - 120px)}}
+#lab #versus{margin:3px 0 7px;color:#b6c5db;font-size:11px}
+#versus select{width:158px}
+#lab #effects{border-bottom:1px solid #23374f;padding:0 0 8px;margin:0 0 8px}
+#lab #effects summary{padding:0;color:#80dddc}
+#lab #effects button{display:flex;justify-content:space-between;width:100%;padding:5px 7px;margin:4px 0;font-size:11px}
+#lab #effects b{color:#78efd7}
+#lab #effects .loss b{color:#ffa48e}
+#lab #effects button:disabled{cursor:default;background:transparent}
+#compare .trajectory input{accent-color:#57dec5;width:100%}
+#compare .trajectory section div{display:grid;grid-template-columns:65px 1fr 47px;align-items:center;margin:4px 0}
+#compare .trajectory meter{width:100%}
+#compare .trajectory span{text-align:right;color:#78efd7}

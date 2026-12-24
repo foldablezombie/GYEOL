@@ -1,0 +1,20 @@
+{
+  "random": {
+    "events": 857,
+    "max_response_error": 1.8208108225380507e-15,
+    "prequential_bits": 6597.718737517683,
+    "evidence_error": 1.8189894035458565e-12
+  },
+  "time": {
+    "events": 791,
+    "max_response_error": 1.6865391200346296e-15,
+    "prequential_bits": 7089.226372465816,
+    "evidence_error": 0.0
+  },
+  "strict/time": {
+    "events": 791,
+    "max_response_error": 1.4080224579392396e-15,
+    "prequential_bits": 7153.111306324101,
+    "evidence_error": 5.4569682106375694e-12
+  }
+}

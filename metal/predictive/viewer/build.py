@@ -23,6 +23,21 @@ def build(folder):
                     assert batch["seeds"][seed]["G0"]["points"] == runs["E"]["points"]
                     batch["seeds"][seed].update(runs)
             dataset[tag] = batch
+    movement = folder / "motion.json"
+    if movement.exists():
+        if not supplement.exists():
+            raise ValueError("motion.json requires tensor.json")
+        for tag, extra in json.loads(movement.read_text()).items():
+            batch = dataset[tag]
+            assert batch["test"] == extra["test"]
+            batch["effects"] = extra["effects"]
+            batch["rank"] = extra["rank"]
+            batch["trace"] = extra["trace"]
+            for seed, new in extra["seeds"].items():
+                runs = batch["seeds"][seed]
+                assert new["H0"]["credit"] == runs[batch["plan"]["auto"]]["credit"]
+                runs.update(new)
+            batch["scores"].update(extra["scores"])
     payload = json.dumps(dataset, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     html = (src.parents[2] / "index.html").read_text()
 

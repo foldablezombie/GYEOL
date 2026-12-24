@@ -9,6 +9,8 @@ path = Path(sys.argv[1]).resolve()
 legacy = json.loads((path / "map.json").read_text())
 extra = path / "tensor.json"
 tensors = json.loads(extra.read_text()) if extra.exists() else {}
+movement = path / "motion.json"
+motion = json.loads(movement.read_text()) if movement.exists() else {}
 errors = []
 
 with sync_playwright() as pw:
@@ -41,6 +43,21 @@ with sync_playwright() as pw:
         check()
 
     check()
+    if motion:
+        assert page.locator("#choices button").count() == 8
+        click("#effects summary")
+        click("#effects button:nth-child(4)")
+        assert page.input_value("#baseline") == "H3"
+        click("#effects summary")
+        change("links", "gain")
+        click("#example")
+        page.wait_for_selector(".trajectory summary")
+        click(".trajectory summary")
+        page.locator(".trajectory input").fill("0")
+        assert "25.0%" in page.inner_text(".trajectory")
+        click("#ic-close")
+        change("links", "test")
+        change("series", "tensor")
     if tensors:
         assert page.inner_text("#r10") == "44.76%"
         click("#split [data-key=strict]")
@@ -69,12 +86,14 @@ with sync_playwright() as pw:
             change("seed", seed)
             tested = set()
             groups = ["tensor", "ablation"] if tensors else []
+            if motion:
+                groups.append("motion")
             if split != "strict":
                 groups.append("classic")
             for mode in groups:
                 if tensors:
                     change("series", mode)
-                ds = legacy if mode == "classic" else tensors
+                ds = legacy if mode == "classic" else motion if mode == "motion" else tensors
                 keys = page.locator("#choices button").evaluate_all("a=>a.map(b=>b.dataset.key)")
                 for key in keys:
                     if key in tested:
@@ -93,6 +112,8 @@ with sync_playwright() as pw:
             expected = set(legacy[split]["seeds"][seed]) if split != "strict" else set()
             if tensors:
                 expected.update(tensors[split]["seeds"][seed])
+            if motion:
+                expected.update(motion[split]["seeds"][seed])
             assert tested == expected, (tested, expected)
             print(split, seed, len(tested), "OK", flush=True)
     change("display", "exact")
