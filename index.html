@@ -46,6 +46,30 @@
         flex-wrap: wrap;
         gap: 6px;
       }
+      #experiment-links { display: flex; gap: 6px; }
+      #map-toggle, .map-switch:not(:has(a)) { display: none; }
+      @media (max-width: 1350px) {
+        .map-switch { position: relative; }
+        #map-toggle { display: inline-flex; }
+        #experiment-links {
+          display: none;
+          position: absolute;
+          top: 36px;
+          right: 0;
+          padding: 8px;
+          border: 1px solid #2a3b52;
+          background: #060d1b;
+          border-radius: 14px;
+          max-height: calc(100dvh - 62px);
+          overflow: auto;
+          white-space: nowrap;
+        }
+        #map-toggle[aria-expanded="true"] + #experiment-links { display: grid; }
+        #experiment-links a { height: 36px; }
+      }
+      @media (max-width: 390px) {
+        #experiment-links { position: fixed; top: 46px; right: 10px; }
+      }
       .pill-btn {
         height: 30px;
         padding: 0 11px;
@@ -1235,8 +1259,17 @@
         <button id="search-clear" type="button" title="검색 지우기">×</button>
         <div id="search-results" role="listbox"></div>
       </div>
-      <a class="pill-btn" id="source-link" href="repositories.html" style="color:#72e6ce;text-decoration:none">P0~P7 · 4만 편</a>
-      <a class="pill-btn" id="transfer-link" href="openalex.html" style="color:#72e6ce;text-decoration:none">O0~O7 · 1.2만 편</a>
+      <div class="map-switch">
+        <button type="button" class="pill-btn" id="map-toggle" aria-expanded="false" aria-controls="experiment-links">비교 지도 ▾</button>
+        <nav id="experiment-links" aria-label="논문 비교 지도">
+          <a class="pill-btn" id="reproduction-link" href="reproduction.html" style="color:#72e6ce;text-decoration:none">T0~T7 · 4만 편</a>
+          <a class="pill-btn" id="states-link" href="states.html" style="color:#72e6ce;text-decoration:none">S0~S7 · 4만 편</a>
+          <a class="pill-btn" id="adaptive-link" href="adaptive.html" style="color:#72e6ce;text-decoration:none">R0~R7 · 4만 편</a>
+          <a class="pill-btn" id="coding-link" href="coding.html" style="color:#72e6ce;text-decoration:none">Q0~Q7 · 4만 편</a>
+          <a class="pill-btn" id="source-link" href="repositories.html" style="color:#72e6ce;text-decoration:none">P0~P7 · 4만 편</a>
+          <a class="pill-btn" id="transfer-link" href="openalex.html" style="color:#72e6ce;text-decoration:none">O0~O7 · 1.2만 편</a>
+        </nav>
+      </div>
       <button id="btn-reset" class="pill-btn" type="button" title="전체 보기">◎ 초기화</button>
       <button id="btn-spin" class="pill-btn" type="button" title="자동 공전 토글">
         회전
@@ -1438,6 +1471,17 @@
     <script>
       (() => {
         // GitHub Pages 등 정적 호스팅 환경 자동 감지 (로컬 server_3d.py와 완전 호환)
+        const mapToggle = document.getElementById('map-toggle');
+        document.addEventListener('click', event => {
+          const open = mapToggle.contains(event.target) && mapToggle.getAttribute('aria-expanded') !== 'true';
+          mapToggle.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && mapToggle.getAttribute('aria-expanded') === 'true') {
+            mapToggle.setAttribute('aria-expanded', 'false');
+            mapToggle.focus();
+          }
+        });
         const _urlParams = new URLSearchParams(location.search);
         const staticMode =
           _urlParams.get('static') === '1' ||

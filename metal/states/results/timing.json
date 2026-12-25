@@ -1,0 +1,16 @@
+{
+  "gpu": "Apple A18 Pro",
+  "pack_s": 11.2204,
+  "total_gpu_job_s": 25.3202,
+  "max_error": 1.42389e-06,
+  "buffers_B": 163577856,
+  "runs": {
+    "solo": "solo 40000 232.829 120000",
+    "share": "share 40000 161.055 90756",
+    "suffix": "suffix 40000 122.733 254481",
+    "js_raw": "js_raw 40000 30.9322 23098",
+    "js_suffix": "js_suffix 40000 15.6395 42469",
+    "select": "seconds 5.969736417",
+    "control": "cases 4472 seconds 13.1972"
+  }
+}

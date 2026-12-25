@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYEOL v0.5 · 예측 상태와 지식의 계승</title>
+<link rel="stylesheet" href="metal/transfer/map.css">
+<style>
+#split button{width:33.333%;font-size:12px}
+#view{display:flex;gap:4px;pointer-events:auto;margin-top:12px}
+#view button{font-size:12px;color:#b2c3d6;background:#081224cc;padding:7px 10px;border-radius:6px}
+#view .on{color:var(--mint);background:#173848}
+#paper{height:142px;overflow:auto}.under{bottom:174px}
+#which{letter-spacing:0}#next{white-space:nowrap}
+#detail,#trace{line-height:1.5}
+#trace{font-size:12px;margin:4px 0;color:#9fb5c9}
+#trace b{color:#67e6cd}
+#chart{touch-action:none}
+#basis,#cases{border-top:1px solid var(--line);padding-top:10px}
+#cases{display:flex;gap:10px}
+#cases div{flex:1;background:#101e30;padding:12px 10px;border-radius:9px;color:#b2c3d6;font-size:11px}
+#cases b{display:block;color:#e8effa;margin:5px 0;font-size:18px}
+#speed{font-size:12px}
+#compare select{max-width:63%}
+#legend{font-size:12px}
+.row{padding:8px;grid-template-columns:25px 96px 1fr 78px}
+h1{font-size:clamp(23px,2.45vw,37px)}
+#depth{display:flex;height:6px;border-radius:6px;overflow:hidden;background:var(--line)}
+#depth i{display:block}
+#axis{margin:7px 0;color:#bccddd;font-size:11px}
+@media(max-width:850px){#which{font-size:10px}.sky{height:max(715px,90dvh)}#paper{height:209px}.under{bottom:232px}.legend{font-size:10px}.row{grid-template-columns:22px 87px 1fr 73px}#trace{font-size:11px}#view button{font-size:11px}#legend{font-size:10px}}
+</style></head><body>
+<header><a href="index.html" class="brand">結　GYEOL</a><a href="adaptive.html">R 실험 보기</a><a class="more" href="metal/states/results/metrics.csv" download="states.csv">결과 CSV ↓</a></header>
+<main>
+<section class="sky">
+<div class="headline"><small>5 COLLECTIONS　 /　40,000 PAPERS</small><h1>어떤 관계를 공유할 수 있을까?</h1>
+<div id="fields"></div>
+<div id="view"><button>인용 예측</button><button>압축 참조</button><button>S6 대조 실험</button></div></div>
+<canvas id="chart" aria-label="논문 4만 편의 지도. 드래그하면 회전하고 밝은 점을 누르면 사례가 바뀝니다."></canvas>
+<div class="under"><div id="legend"></div><div class="guide">드래그 회전 <button id="reset">시점 초기화</button></div></div>
+<div id="paper"><div class="actions"><small id="which"></small><button id="next">다음 사례　→</button></div>
+<a id="title" target="_blank" rel="noopener"></a><div id="detail"></div><div id="trace"></div></div>
+</section>
+<section class="lab" id="lab">
+<div class="eyebrow"><small>실험　/　S0 – S7</small><b id="sample"></b></div>
+<div id="split"><button>전체 후보</button><button>타 저장소 후보</button><button>색인에서도 제외</button></div>
+<div class="summary" id="stats"></div>
+<div id="compare"><h2>모델 비교</h2><select aria-label="비교 지표" id="metric"></select></div>
+<div id="bars"></div><p id="note"></p>
+<h2 id="model"></h2><div id="depth"></div><div id="axis"></div><p id="description"></p>
+<h2>분리해서 측정한 순절약량</h2><div id="effects"></div><p id="basis"></p>
+<h2>인용이 확인되지 않은 S6 후보</h2><div id="cases"></div><p id="study"></p>
+<h2>계산 공유 · S6 → S7</h2><p id="speed"></p>
+<details><summary>조건과 지도 읽기</summary><p>좌표는 Q 실험의 관측 바이트 전이 분포를 3차원에 투영한 결과입니다. S 모델이 학습한 거리를 뜻하지 않습니다. 밝은 점은 인용 정답을 확인할 수 있는 논문입니다. 대조 실험에서는 교체 가능한 후보가 있는 논문만 밝게 표시합니다.</p>
+<p>2017년까지의 문헌에서 선행 자료를 찾습니다. 이후 문헌에서 본문 앞 75%의 표본으로 후보를 정하고 뒤 25%를 부호화했습니다. 타 저장소 두 조건에서는 저장소 밖의 인용만 평가합니다. 원문과 차수 통계는 전체 후보 기준입니다.</p></details>
+</section></main>
+<script src="metal/states/results/map.js"></script>
+<script src="metal/states/map-ui.js"></script></body></html>

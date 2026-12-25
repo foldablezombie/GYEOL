@@ -295,6 +295,14 @@ def build(folder):
     link = '<a class="pill-btn" id="transfer-link" href="openalex.html" style="color:#72e6ce;text-decoration:none">O0~O7 · 1.2만 편</a>'
     if not (folder.parent / "openalex.html").is_file():
         switch(link, "")
+    if not (folder.parent / "reproduction.html").is_file():
+        switch('<a class="pill-btn" id="reproduction-link" href="reproduction.html" style="color:#72e6ce;text-decoration:none">T0~T7 · 4만 편</a>', "")
+    if not (folder.parent / "states.html").is_file():
+        switch('<a class="pill-btn" id="states-link" href="states.html" style="color:#72e6ce;text-decoration:none">S0~S7 · 4만 편</a>', "")
+    if not (folder.parent / "adaptive.html").is_file():
+        switch('<a class="pill-btn" id="adaptive-link" href="adaptive.html" style="color:#72e6ce;text-decoration:none">R0~R7 · 4만 편</a>', "")
+    if not (folder.parent / "coding.html").is_file():
+        switch('<a class="pill-btn" id="coding-link" href="coding.html" style="color:#72e6ce;text-decoration:none">Q0~Q7 · 4만 편</a>', "")
     if not (folder.parent / "repositories.html").is_file():
         switch('<a class="pill-btn" id="source-link" href="repositories.html" style="color:#72e6ce;text-decoration:none">P0~P7 · 4만 편</a>', "")
     dest.write_text(html)

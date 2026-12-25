@@ -1,0 +1,24 @@
+:root{--gold:#ffd38c}
+header{gap:19px}header .more{margin-left:auto}
+#lab{padding-top:21px}.summary{margin:12px 0;padding-bottom:14px}
+.eyebrow small{font-size:13px}.eyebrow b{font-size:11px}
+#view,#effectSwitch,#perfSwitch{display:flex;gap:5px;pointer-events:auto;flex-wrap:wrap;margin-top:12px}
+:is(#view,#effectSwitch,#perfSwitch) button{font-size:12px;border-radius:7px;color:#b3c8dc;background:#0b1828ed;padding:8px 10px;border:1px solid var(--line)}
+:is(#view,#effectSwitch,#perfSwitch) button.on{color:var(--mint);background:#13303a;border-color:#2b5c67}
+#split button{width:33.33%;font-size:12px}
+#paper{height:164px;overflow:auto}.under{bottom:194px}
+#trace,#detail{font-size:12px;line-height:1.55;word-break:keep-all}
+#trace{color:#8faec8;margin-top:5px}
+#legend{font-size:12px}#next,#prev{padding:3px 8px}
+#which{letter-spacing:0}#title{margin:6px 0}
+h1{font-size:clamp(22px,2.45vw,37px);letter-spacing:-1.35px}
+#compare select{max-width:62%}.row{padding:8px 7px;grid-template-columns:25px 85px 1fr 76px}
+#bars{margin-top:4px}#scale{font-size:11px}#description{padding:12px;border-left:2px solid #376b78;background:#0a1e2b;color:#c8dce8}
+#cases{display:flex;gap:8px}#cases div{background:#121f31;flex:1;padding:12px;border-radius:10px;line-height:1.6;font-size:11px;color:#afc5db}
+#cases strong{display:block;color:white;font-size:18px}
+.lab a{font-size:12px;color:var(--mint)}.lab details{margin-top:15px;border-top:1px solid var(--line)}
+#effects div,.entry{display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:12px;padding:10px 0;color:#c3d4e6;border-bottom:1px solid var(--line)}
+#effects strong,.entry strong{text-align:right;color:var(--mint)}#effects strong.neg{color:#ffa58d}
+#perform{margin-top:16px}.entry span{color:#c1d5e9}#effects h3{margin:20px 0 5px;font-size:13px;color:white}
+@media(max-width:850px){.sky{height:max(685px,85dvh)}.under{bottom:209px}#paper{height:180px}#legend{font-size:11px}header{gap:10px;font-size:11px}#view button{font-size:11px;padding:6px 8px}.headline{top:16px}.lab{padding-bottom:42px}.summary b{font-size:19px}}
+@media(max-width:440px){header span{display:none}#fields button{font-size:10px}#title{font-size:13px}.row{grid-template-columns:23px 78px 1fr 70px}}

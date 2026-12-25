@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYEOL v0.5 · 문맥과 다중 관계 40,000편</title>
+<link rel="stylesheet" href="metal/transfer/map.css">
+<style>
+#split button{width:33.33%;font-size:12px}
+.row{grid-template-columns:26px 100px 1fr 76px;padding:8px 6px}
+#which{letter-spacing:0}#next{white-space:nowrap}
+@media(max-width:480px){.row{grid-template-columns:23px 88px 1fr 70px}#split button{font-size:11px}.eyebrow b{font-size:11px}#which{font-size:10px}}
+#stream{display:flex;gap:4px;padding-bottom:8px}
+#stream button{font-size:12px;color:#abc4d9;padding:6px 12px;border-radius:6px}
+#stream .on{background:#19394a;color:#67e6cd}
+#effects strong{white-space:nowrap}#effects div{font-size:13px}
+details{padding:8px 0}#lab{scrollbar-width:thin}
+#scatter{height:158px;width:100%;border:1px solid var(--line);border-radius:8px;background:#09111d}
+#relate{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#relate select{background:#101e30;color:var(--mint);border:1px solid var(--line);padding:4px;border-radius:6px}
+#edges{font-weight:650;color:var(--mint)}.guide button{pointer-events:auto}
+h1{font-size:clamp(21px,3vw,36px)}
+@media(max-width:480px){#effects div{font-size:11px}.under{flex-wrap:wrap}.legend{font-size:10px}#which{letter-spacing:0}}
+</style></head><body>
+<header><a href="index.html" class="brand">結　GYEOL</a><span><a href="coding.html">Q 실험 보기</a></span><a class="more" href="metal/adaptive/results/metrics.csv" download>결과 CSV ↓</a></header>
+<main>
+<section class="sky">
+<div class="headline"><small>5 COLLECTIONS　 /　40,000 PAPERS</small><h1>스스로 고르는 문맥과 관계</h1><div id="fields"></div></div>
+<canvas id="chart" aria-label="논문 4만 편의 관계 지도. 드래그로 회전하고 인용 사례를 선택하세요."></canvas>
+<div class="under"><div class="legend"><span>● 인용 사례</span><span class="blue"><b id="kind">━ 예측 10편</b></span><span class="gold">━ 실제 인용</span><span class="mint">━ 적중</span></div>
+<div class="guide"><button id="edges">참조 이웃 보기</button> · 드래그 회전 <button id="reset">시점 초기화</button></div></div>
+<div id="paper"><div class="actions"><small id="which"></small><button id="next">다음 인용 사례　→</button></div>
+<a id="title" target="_blank" rel="noopener"></a><div id="detail"></div></div>
+</section>
+<section class="lab" id="lab">
+<div class="eyebrow"><small>실험　/　R0 – R7</small><b id="sample"></b></div>
+<div id="split"><button data-x="0">전체 후보</button><button data-x="1">타 저장소 후보</button><button data-x="2">학습에서도 제외</button></div>
+<div class="summary" id="stats"></div>
+<div id="compare"><h2>모델 비교</h2><select aria-label="비교 지표" id="metric"></select></div>
+<div id="bars"></div><p id="note"></p>
+<div id="relate"><h2>압축과 인용의 변화</h2><select id="contrast" aria-label="모델 변화"></select></div>
+<canvas id="scatter" aria-label="논문별 후반부 절약량과 인용 적중률 변화. 점을 눌러 사례 선택"></canvas>
+<p id="assoc"></p>
+<h2>문맥과 참조 수의 독립 효과</h2>
+<div id="stream"><button>후반부 예측</button><button>원문 저장</button></div>
+<div id="effects"></div><p id="basis"></p>
+<details open><summary>계산 공유 · R6 → R7</summary><p id="speed"></p></details>
+<details><summary>측정 조건과 지도 읽기</summary>
+<p>2017년까지의 16,902편을 후보로 사용했습니다. 이후 논문의 관측 본문 앞 75%에서 인용 순위를 정하고 뒤 25%를 압축했습니다. 중복 의심 8편은 원문 저장에만 포함했습니다. 타 저장소 조건은 검색에서 같은 자료군을 제외하고, 마지막 조건은 후보 생성용 문법 학습에서도 뺍니다.</p>
+<p>R0은 Q1, R1은 Q2입니다. R2부터 문맥을 적응시키고 R3부터 반복을 복사합니다. R4는 참조 수를 스스로 정합니다. R5는 별도 역색인에서 32편을 찾고 R6은 과거 인용으로 그 순위를 조정합니다. R7은 같은 점수 계산을 공유합니다.</p>
+<p>논문 제목 아래의 후반부 절약량은 각 부호기의 자기 본문 기준과 비교합니다. 산점도는 선택한 두 모델 간 차이입니다. 가로축은 부호를 유지한 로그 척도입니다. 인용과 참조는 서로 다를 수 있습니다.</p>
+<p>각 점은 관측된 바이트 전이 확률의 제곱근을 3차원으로 투영한 논문입니다. 모델을 바꾸면 같은 위치에서 예측선이 바뀝니다. 밝은 점을 눌러 실제 인용과 비교하세요. 지도 좌표는 예측에 쓰지 않습니다.</p>
+</details>
+</section></main>
+<script src="metal/adaptive/results/map.js"></script><script src="metal/adaptive/map-ui.js"></script>
+</body></html>

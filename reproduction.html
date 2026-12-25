@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYEOL v0.5 · 관계와 규칙의 재생산</title>
+<link rel="stylesheet" href="metal/transfer/map.css">
+<link rel="stylesheet" href="metal/reproduction/map.css">
+</head><body>
+<header><a href="index.html" class="brand">GYEOL</a><span>논문우주　/　재생산 실험</span><a class="more" href="states.html">S 실험 ↗</a><a href="metal/reproduction/results/metrics.csv" download="gyeol-t-metrics.csv">결과 CSV ↓</a></header>
+<main>
+<section class="sky" aria-label="논문 4만 편 관계 지도">
+<canvas id="chart" aria-label="드래그로 회전하고 점을 눌러 논문을 선택합니다"></canvas>
+<div class="headline">
+<small>EXPERIMENT T　 /　40,000 PAPERS</small>
+<h1>어떤 규칙이 다시 나타날까?</h1>
+<div id="fields" role="group" aria-label="자료군"></div>
+<div id="view" role="group" aria-label="관계 표시"><button>인용 예측</button><button>압축 참조</button><button>규칙 재현</button><button>교체 대조</button></div>
+</div>
+<div class="under"><div id="legend"></div><div class="guide">드래그 회전 · 휠 확대 <button id="reset">초기화</button></div></div>
+<article id="paper">
+<div class="actions"><small id="which"></small><div><button id="prev" aria-label="이전 사례">←</button><button id="next">다음 사례 →</button></div></div>
+<a id="title" target="_blank" rel="noopener noreferrer"></a>
+<div id="detail"></div><div id="trace"></div>
+</article>
+</section>
+<aside id="lab" class="lab">
+<div class="eyebrow"><small id="tag">T7</small><b id="sample"></b></div>
+<div id="stats" class="summary"></div>
+<div id="split" role="group" aria-label="분석"><button>모델 비교</button><button>순압축 이득</button><button>계산과 메모리</button></div>
+<section id="panel0">
+<div id="compare"><h2>모델 10개</h2><select id="metric" aria-label="비교 지표"></select></div>
+<div id="bars"></div>
+<p id="scale"></p><p id="description"></p>
+<h2>비인용 후보의 고유 기여</h2>
+<div id="cases"></div><p id="study"></p>
+<a download="gyeol-t-controls.csv" href="metal/reproduction/results/controls.csv">교체 대조 데이터 ↓</a>
+</section>
+<section id="panel1" hidden>
+<h2>구조마다 몇 바이트를 아꼈나?</h2>
+<div id="effectSwitch"><button>원문 전체</button><button>미관측 후반부</button></div>
+<p>전체 자료군의 대조 실험입니다. 같은 조건에서 기능을 껐을 때보다 짧아지면 양수입니다. 참조 번호와 복원에 필요한 정보가 반영됩니다.</p>
+<div id="effects"></div><p id="explain"></p>
+<h2>가린 규칙 하나를 되찾을 수 있을까?</h2>
+<div id="mask"></div><p id="maskNote"></p>
+<a download="gyeol-t-effects.csv" href="metal/reproduction/results/effects.csv">대조별 절약량과 95% 구간 ↓</a>
+</section>
+<section id="panel2" hidden>
+<h2>같은 문헌 쌍을 한 번만 계산하면?</h2>
+<div id="perfSwitch"><button>검색 3조건</button><button>일반 검색만</button></div>
+<div id="perform"></div>
+<p id="perfNote"></p>
+<h2>CPU · Metal · Neural Engine</h2><div id="hardware"></div>
+<p>4만 편에서 3회 중앙값을 비교했습니다. Core ML의 합성곱 우선 장치는 Neural Engine입니다. 연산별 실제 점유율은 측정하지 않았습니다. 작은 행렬은 입력 재배열이 필요 없습니다. 상주량은 단계별 프로세스 기준입니다.</p>
+<a download="gyeol-t-performance.csv" href="metal/reproduction/results/performance.csv">측정값 ↓</a>
+</section>
+<details><summary>데이터와 해석 범위</summary><p>선행 16,902편과 후속 23,098편의 기존 R 좌표를 사용합니다. 밝은 점은 평가 논문입니다. 지도는 전체 저장소의 검색 결과를 표시합니다. 다른 저장소로 제한한 두 평가는 비교표에서 볼 수 있습니다. 기호 번호는 관측 표본의 바이트 빈도 순위를 8개 상태로 축약한 값입니다. 이 지도에서 보이는 규칙은 논문 저자의 직접적 영향이나 물리법칙을 입증하지 않습니다.</p></details>
+</aside>
+</main>
+<script src="metal/reproduction/results/map.js"></script>
+<script src="metal/reproduction/map-ui.js"></script>
+</body></html>
