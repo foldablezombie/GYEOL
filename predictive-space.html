@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYEOL v0.6 · AA 논문우주 40,000편</title>
+<link rel="stylesheet" href="metal/predictive_space/atlas.css">
+<link rel="stylesheet" href="metal/grammar_space/lab.css">
+</head><body>
+<header><a class="brand" href="https://github.com/foldablezombie/GYEOL"><svg width="36" height="36" viewBox="-18 -18 36 36" fill="none" stroke="currentColor"><ellipse rx="16" ry="6" transform="rotate(-38)"/><ellipse rx="16" ry="6" transform="rotate(38)"/><circle r="2.3" fill="currentColor"/></svg>GYEOL</a><span>논문우주</span><nav><a id="openAA" href="#aabench">AA 실험</a></nav></header>
+<section id="atlas" aria-label="4만 편 논문우주">
+<canvas id="galaxy" aria-label="논문 4만 편으로 구성한 3차원 지도. 드래그로 회전하고 휠로 확대합니다."></canvas>
+<div id="mapTop">
+  <div id="atlasHeading"><small>GYEOL　/　40,000 PAPERS</small><h1>논문우주</h1></div>
+  <div class="mapTools" id="aaTools"><select id="aaStage" aria-label="지도 확률 분포"></select><select id="aaSeries" aria-label="인용 검색 모델"></select><button id="aaQuery">인용 사례</button></div>
+  <div class="mapTools">
+    <select id="category" aria-label="논문 범위"><option value="all">전체 40,000편</option><option value="pmc">PMC · 6개 분야</option><option value="arxiv">arXiv · 14개 분야</option><option value="source">자료군 5개</option></select>
+    <button id="webEdges" aria-pressed="true">관계선</button>
+  </div>
+</div>
+<div id="finder">
+  <div class="searchBox"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.6"/><path d="M15 15l6 6"/></svg>
+  <input type="search" id="findPaper" aria-label="논문 제목 검색" autocomplete="off" placeholder="논문 제목 검색"></div>
+  <div id="found" hidden></div>
+</div>
+<div id="starLegend"></div>
+<div id="navigation"><button id="turn" aria-label="자동 회전" aria-pressed="false">▷</button><button id="closer" aria-label="확대">＋</button><button id="farther" aria-label="축소">−</button><button id="center" aria-label="전체 보기">↺</button></div>
+<div id="mapData">
+  <div id="summaryLabel"></div>
+  <div class="muted" id="mapHint">드래그로 회전 · 휠로 확대 · 논문 선택</div>
+</div>
+<div id="paperInfo" hidden>
+  <div class="line"><small id="paperOrigin"></small><button id="dismiss" aria-label="선택 해제">×</button></div>
+  <h2 id="paperTitle"></h2>
+  <div class="mapTools"><button id="fly">주변 확대</button><button id="peerTab" aria-pressed="true">관계</button><button id="aaRankTab" hidden>검색 10</button><button id="truthTab">인용</button><a id="paperLink" target="_blank" rel="noopener noreferrer"></a></div>
+  <div class="muted" id="peerNote"></div><div id="related"></div>
+</div>
+<div id="tip" hidden></div>
+</section>
+<dialog id="aaLab" aria-labelledby="aaTitle">
+ <div class="line"><small>GYEOL　 /　 AA0 – AA7</small><button id="aaClose" aria-label="실험 닫기">닫기 ×</button></div>
+ <h2 id="aaTitle">원문을 펼치지 않고 찾은 관계</h2>
+ <div class="line"><div id="aaTabs" role="group" aria-label="AA 실험 결과">
+ <button>압축과 검색</button><button>계산 공유</button><button>공간 형성</button></div>
+ <select id="aaSet" aria-label="AA 실험 자료"><option value="real">논문 40,000편</option><option value="sim">합성 512건</option></select></div>
+ <div id="aaContent" aria-live="polite"></div>
+ <div class="aaBottom">
+ <a download="gyeol-aa.csv" href="metal/grammar_space/results/aa-metrics.csv">압축·검색 ↓</a>
+ <a download="gyeol-aa-rank.csv" href="metal/grammar_space/results/aa-search.csv">시간 ↓</a>
+ <a download="gyeol-aa-devices.csv" href="metal/grammar_space/results/devices.csv">장치 ↓</a>
+ <a download="gyeol-aa-geometry.csv" href="metal/grammar_space/results/geometry.csv">공간 ↓</a>
+ <button id="aaGo">4만 편 지도 열기 ↗</button>
+ </div>
+</dialog>
+<script src="metal/grammar_space/results/catalog.js"></script>
+<script src="metal/grammar_space/results/web.js"></script>
+<script src="metal/grammar_space/lab.js"></script>
+<script src="metal/predictive_space/atlas.js"></script>
+</body></html>

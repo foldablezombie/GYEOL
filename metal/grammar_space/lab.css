@@ -1,0 +1,28 @@
+#openAA{color:var(--sea)}
+#aaLab{padding:24px 28px;color:var(--ink);border:1px solid #34485f;background:linear-gradient(135deg,#101e32,#07111f);width:min(940px,96vw);max-height:94dvh;overflow:auto;border-radius:18px;box-shadow:0 24px 120px #000a;word-break:keep-all}
+#aaLab::backdrop{background:#020811ca;backdrop-filter:blur(6px)}
+#aaLab h2{font-size:clamp(20px,3vw,29px);letter-spacing:-.05em;margin:6px 0 16px}
+#aaLab small{font:600 11px ui-monospace,monospace;letter-spacing:.14em;color:var(--sea)}
+#aaLab h3{margin:18px 0 9px;font-size:14px;color:#d3e4fa}
+#aaLab .line{justify-content:space-between;flex-wrap:wrap;gap:8px}
+#aaTabs,.aaBottom{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#aaLab button,#aaLab select{padding:7px 11px;background:#162a40;color:#c3d2e6;border:1px solid #324862;border-radius:8px;font-size:12px}
+#aaLab button[aria-pressed=true],#aaLab #aaGo{background:#95efdb;color:#082328;font-weight:bold}
+#aaLab button:hover{border-color:var(--sea)}
+.aaNote{color:#b1c4df;line-height:1.7;font-size:12px;margin:10px 0}
+.aaCallout{background:#123239;color:#a9eddf;border-left:3px solid var(--sea);font-size:13px;padding:12px 14px;margin:14px 0}
+.aaScroll{overflow:auto;margin:12px 0}
+#aaLab table{border-collapse:collapse;width:100%;min-width:580px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+#aaLab th{font-weight:500;color:#a2bbd4;background:#172a42;font-size:11px}
+#aaLab td,#aaLab th{padding:6px 10px;border-bottom:1px solid #293950}
+#aaLab td:first-child,#aaLab th:first-child{text-align:left;position:sticky;left:0;background:#122238;color:#b3e9fa;font-weight:600}
+#aaLab tbody tr:hover{background:#1d3656}
+.aaBar{display:block;background:linear-gradient(90deg,#28625e var(--amount),#172c3e var(--amount));color:#ecfffd;padding:1px 6px;width:100%;min-width:86px}
+.aaBottom{margin-top:16px;border-top:1px solid #2a3c53;padding-top:13px;gap:14px}
+.aaBottom a{font-size:12px;color:var(--sea)}
+.aaBottom button{margin-left:auto}
+@media(max-width:1080px){#aaTools{flex-wrap:wrap;max-width:calc(100vw - 44px)}header nav{gap:9px}}
+@media(max-width:760px){#aaLab{padding:15px}#aaLab td,#aaLab th{padding:5px 7px}#aaLab .aaBottom{gap:8px}#aaLab button,#aaLab select{padding:6px 8px}#aaTools select{max-width:132px}#aaTools{gap:4px}}
+@media(max-width:600px){#aaContent table{min-width:540px}#aaLab .aaScroll{border-right:2px solid #426486}#aaLab .aaNote{font-size:11px}#aaTools button{font-size:10px}#aaTools{max-width:calc(100vw - 28px)}}
+
+@media(max-width:600px){#aaLab small{font-size:9px;letter-spacing:.06em}#aaLab .aaScroll::before{content:'표를 좌우로 밀어 전체 값 보기';display:block;color:#8aa8bc;font-size:10px;margin-bottom:4px}#aaLab .aaBar{min-width:75px}#aaLab td,#aaLab th{padding:5px}#aaLab table{font-size:12px}#aaStage{max-width:105px}#aaSeries{max-width:min(145px,calc(100vw - 213px))}}
