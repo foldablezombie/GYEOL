@@ -4,21 +4,82 @@
 
 *The Self-Compressing Universe*
 
-[**논문우주 열기**](https://foldablezombie.github.io/GYEOL/#aamap) · [**AA 실험 비교**](https://foldablezombie.github.io/GYEOL/#aabench) · [**v0.6 다운로드**](https://github.com/foldablezombie/GYEOL/releases/download/v0.6/GYEOL-v0.6.zip)
+[**논문우주 열기**](https://foldablezombie.github.io/GYEOL/#aamap) · [**AA 실험 비교**](https://foldablezombie.github.io/GYEOL/#aabench) · [**오프라인 ZIP**](https://github.com/foldablezombie/GYEOL/releases/download/v0.6/GYEOL-v0.6.zip)
 
 </div>
 
-> **우주는 자신을 더 짧게 설명하는 과정에서 자신의 형태를 만들어간다.**
+> **우주는 자신을 더 짧게 설명하는 과정에서 자신의 형태를 만들어간다.**<br/>
+> *The universe takes shape as it learns to describe itself more briefly.*
 
-논문을 압축할 때 어떤 정보를 남겨야, 원문을 다시 펼치지 않고도 관련 논문을 찾을 수 있을까요? GYEOL은 논문 4만 편에서 반복되는 구절을 문법으로 기록합니다. 그 안에서 **단어가 이어지는 순서**로 인용 후보를 찾고, **문법 기호의 확률 분포**로 논문 사이의 거리를 그립니다.
+[![AA6·7의 압축 확률분포를 3차원에 투영한 논문 4만 편의 지도](assets/gyeol-aa.jpg)](https://foldablezombie.github.io/GYEOL/#aamap)
 
-[![AA6·7 부호 분포를 3차원에 투영한 논문 4만 편의 지도](assets/gyeol-aa.jpg)](https://foldablezombie.github.io/GYEOL/#aamap)
+*점 하나가 논문 한 편입니다. 점의 위치는 압축에 쓰인 확률분포에서 계산했습니다. 분야는 색으로만 표시합니다. 별도의 인력·반발력이나 분야별 배치 조정은 쓰지 않았습니다.*
 
-## AA 실험에서 발견한 것
+## 정보를 압축하면 지식의 관계가 드러날까?
 
-**같은 크기의 압축 파일에서 단어의 순서를 읽자 더 많은 인용을 찾았습니다.** 단어 빈도만 사용한 AA1의 Recall@10은 35.92%였습니다. 이웃한 단어쌍을 추가한 AA2는 48.20%로 **12.28%p** 높았습니다. AA3은 반복 구절의 계산을 공유해 AA2와 같은 순위를 얻었습니다.
+GYEOL은 수억 편의 논문을 압축하고, 원문을 다시 펼치지 않고도 그 안의 관계를 탐색하는 방법을 연구합니다. **생성적 정보 압축 이론**과 **예측적 최소 기술 원리**를 논문 4만 편에서 시험했습니다. 핵심 질문은 하나의 산술 구조가 무엇을 기억하고, 어떤 계산을 공유하며, 무엇을 가까운 관계로 볼지 함께 결정할 수 있느냐는 것입니다.
 
-**더 작게 저장하는 선택도 가능합니다.** AA7은 원문 복원에 필요한 일부 문자를 버려 저장량을 306.09 MB로 줄였습니다. AA6과 같은 검색용 표본을 사용해 인용 순위가 같았습니다. 별도로 AA7 본문과 원문에서 인접쌍 144,407,681회의 빈도를 대조했고, 차이가 난 논문은 0편이었습니다. **AA7에서 원문을 복원할 수는 없습니다.**
+| 84.34% | 48.20% | 40,000 / 40,000 |
+|:---:|:---:|:---:|
+| AA7 저장량 절감률 | AA3 인용 Recall@10 | 압축 헤더로 좌표 재생성 일치 |
+
+세 수치는 서로 다른 실험의 결과입니다. **저장량을 가장 많이 줄인 모델은 AA7이고, 인용을 가장 잘 찾은 모델은 AA2와 AA3입니다.** 좌표를 재현할 수 있다는 사실만으로 지식의 관계까지 보존됐다고 볼 수 있을까요?
+
+## 압축 공간과 검색 공간은 얼마나 가까울까?
+
+같은 후속 논문 4,738편에서 선행 논문 16,902편 중 열 편씩을 골랐습니다. 한쪽에서는 공간상 가까운 논문을, 다른 쪽에서는 단어와 인접쌍이 비슷한 논문을 골랐습니다.
+
+| 선행 문헌을 고른 기준 | Recall@10 |
+|---|---:|
+| 무작위 선택의 기댓값 | 0.059% |
+| 문법 사건의 관측 빈도 · 256차원 | 7.49% |
+| 연속 혼합 분포 · 256차원 | 2.54% |
+| 실제 압축 부호 분포 · 256차원 | **1.63%** |
+| 실제 압축 부호의 3차원 좌표 | **0.75%** |
+| AA6·AA7의 세부 관계 검색 | 46.81% |
+| AA3의 단어·인접쌍 검색 | **48.20%** |
+
+두 방식 모두 확률의 제곱근을 좌표로 해석할 수 있습니다. 차이는 **어떤 사건을 구별해 기억하는가**에 있습니다. 부호 분포는 문법 호출을 256종으로 묶고, 검색기는 그 안의 개별 단어와 인접쌍까지 구별합니다. 3차원으로 줄이기 전부터 두 방식의 성능 차이가 컸습니다.
+
+[거리 대조 실험과 해석](metal/grammar_space/README.md#distance-audit) · [추가 실험 코드](metal/grammar_space/aa_distance_audit.py) · [11개 조건의 측정값](metal/grammar_space/results/distance_audit.csv)
+
+## 기억과 계산, 공간이 만나는 곳
+
+```mermaid
+flowchart TD
+    A["논문 원문"] --> B["공유 문법"]
+    B --> C["구절의 단어와 인접쌍"]
+    C --> D["반복 계산 재사용"]
+    D --> E["인용 후보 검색"]
+    B --> F["문법 호출의 사건 빈도"]
+    F --> G["논문별 생성 분포"]
+    G --> H["실제 압축 부호"]
+    G --> I["정보기하학적 공간"]
+    G -->|정보량 가중치| E
+    I -. 연구 중인 피드백 .-> B
+```
+
+**기억과 계산.** ‘정보 압축’과 ‘이론 연구’를 이어 붙이면 ‘압축 → 이론’ 한 쌍이 새로 생깁니다. 끊김 없이 맞닿은 구절의 인접쌍 행렬은 두 내부 행렬의 합에 경계항 하나를 더해 구합니다.
+
+$$
+T_{AB}=T_A+T_B+\mathbf e_{\ell_A}\mathbf e_{f_B}^{\mathsf T}
+$$
+
+AA3은 반복 구절의 계산을 재사용합니다. AA7은 원문 복원에 필요한 일부 문자를 지우면서 단어 사이의 끊김을 남깁니다. 사전 단어 197,096,040회와 인접쌍 144,407,681회의 빈도를 원문과 대조했을 때 불일치는 **0편**이었습니다. [Lean 4 증명](metal/grammar_space/Loss.lean)의 범위는 지정한 관계의 보존입니다. 수치나 부정 표현을 포함한 과학적 의미 전체는 보장하지 않습니다.
+
+**압축과 공간.** 논문별 상태 $r$와 공유 생성 분포 $B$를 결합하고, 이를 정수로 양자화한 실제 부호 확률 $q_i$로 공간을 만듭니다.
+
+$$
+Q_i(e)=\sum_s r_{is}B_{se},
+\qquad \Psi_i=\sqrt{q_i},
+\qquad d(i,j)=\|\Psi_i-\Psi_j\|_2.
+$$
+
+AA6·AA7의 공통 헤더에서 같은 투영 절차로 4만 편의 좌표를 모두 재생성했습니다. 다만 256차원의 가까운 이웃 다섯 편이 3차원에서도 남은 비율은 **3.58%**입니다. [수학적 유도](THEORY.md) · [공간 측정](metal/grammar_space/results/geometry.csv)
+
+## AA0~AA7 실험 결과
+
+단어 빈도만 쓰던 AA1에 인접쌍을 추가한 AA2는 같은 파일에서 Recall@10을 **12.28%p** 높였습니다. AA3은 AA2의 검색 순위를 그대로 유지했습니다.
 
 | 모델 | 바꾼 조건 | 저장량 | 절감률 | Recall@10 | MRR@10 |
 |---|---|---:|---:|---:|---:|
@@ -37,32 +98,33 @@
 
 [모델별 측정값](metal/grammar_space/results/aa-metrics.csv) · [차이와 신뢰구간](metal/grammar_space/results/paired.csv) · [원문 대조](metal/grammar_space/results/preserved.csv)
 
-## 논문우주 읽는 법
+AA6은 논문별 생성 분포를 도입해 AA5보다 **1.30 MB**를 아꼈습니다. AA7은 AA6과 같은 검색용 표본을 유지하면서 원문 복원 정보를 일부 버려 **344.94 MB**를 더 줄였습니다. **AA7으로 원문을 복원할 수 없습니다.**
 
-1. [지도](https://foldablezombie.github.io/GYEOL/#aamap)에서 제목을 검색하거나 점을 선택하세요. **관계**는 문법 분포가 가까운 논문을, **인용**은 평가 자료에 기록된 인용과 피인용을 보여줍니다.
-2. **인용 사례**를 누른 뒤 AA1과 AA3을 번갈아 선택하세요. 같은 논문에서 단어 순서가 검색 순위를 어떻게 바꾸는지 볼 수 있습니다.
-3. **관측 빈도 → 연속 혼합 → AA6·7 부호**로 바꾸면 확률 분포에 따라 점의 위치가 달라집니다. 검색 모델과 지도는 각각 선택할 수 있습니다.
+<a id="quickstart"></a>
 
-지도는 256개 기호 확률의 제곱근을 좌표로 삼고, 선행 논문에서 얻은 주성분 세 축에 투영합니다. 실제 부호에서 원래 가장 가까운 다섯 이웃이 3차원에서도 남은 비율은 **3.58%**였습니다. 지도에서 가까워 보이는 두 논문의 관계는 검색 결과와 인용 기록을 함께 살펴보세요. [공간 측정 결과](metal/grammar_space/results/geometry.csv)
+## 직접 확인하기
 
-## 압축된 구절에서 관계를 세는 원리
+1. [논문우주](https://foldablezombie.github.io/GYEOL/#aamap)에서 제목을 검색하거나 점을 선택하세요. **관계**는 256차원 분포에서 가까운 논문을, **인용**은 평가 자료의 실제 인용과 피인용을 보여줍니다.
+2. **인용 사례**를 열고 AA1과 AA3을 번갈아 선택하면 같은 문헌의 검색 순위가 어떻게 달라지는지 볼 수 있습니다. 지도 단계와 검색 모델은 각각 선택합니다.
+3. 오프라인에서는 [v0.6 ZIP](https://github.com/foldablezombie/GYEOL/releases/download/v0.6/GYEOL-v0.6.zip)을 풀고 **GYEOL-v0.6.html**을 엽니다. 저장소에서는 [predictive-space.html](predictive-space.html)을 엽니다.
 
-두 구절 $A$와 $B$를 이어 붙일 때, 각 구절 안의 인접쌍은 그대로 남습니다. 경계에서 새로 생기는 한 쌍만 더하면 됩니다. 예를 들어 ‘정보 압축’과 ‘이론 연구’를 이으면 ‘압축 → 이론’이 추가됩니다.
+저장소 루트에서 다음 명령으로 공개 결과를 검증할 수 있습니다. 추가 거리 실험에는 Python과 NumPy, SciPy가 필요합니다. 논문 원문과 GPU는 필요 없습니다. [설치 및 결과 대조 방법](metal/grammar_space/README.md#distance-audit)을 참고하세요.
 
-$$
-T_{AB}=T_A+T_B+\mathbf e_{\ell_A}\mathbf e_{f_B}^{\mathsf T}
-$$
+```bash
+node metal/grammar_space/verify.js
+python3 metal/grammar_space/aa_distance_audit.py
+```
 
-$T$는 순서가 있는 단어쌍의 빈도 행렬입니다. $\ell_A$는 왼쪽 구절의 마지막 단어, $f_B$는 오른쪽 구절의 첫 단어입니다. 단어가 끊기는 경계에서는 새 쌍을 세지 않습니다. 반복 구절의 요약을 재사용하면 원문 문자열을 조립하지 않고도 관계를 셀 수 있습니다.
+## 열린 질문
 
-[Lean 4 증명](metal/grammar_space/Loss.lean)은 정해진 문법에서 단어와 인접쌍 빈도가 보존되는 범위를 다룹니다. 논문 의미 전체의 보존은 아직 열린 문제입니다. 기호 이름을 바꾼 합성 문서 128건에서 AA3이 같은 생성 문법을 1위로 찾은 경우는 20건이었습니다.
+> 압축에 유리한 차이와 지식을 발견하는 데 유리한 차이는 언제 일치할까요?
 
-## 실행과 검증
+GYEOL은 다음 세 문장을 연구 가설로 삼습니다.
 
-- **바로 보기**　[오프라인 ZIP](https://github.com/foldablezombie/GYEOL/releases/download/v0.6/GYEOL-v0.6.zip)을 풀고 **GYEOL-v0.6.html**을 브라우저에서 엽니다. 저장소를 내려받았다면 [predictive-space.html](predictive-space.html)을 엽니다.
-- **공개 결과 확인**　저장소 루트에서 `node metal/grammar_space/verify.js`를 실행하면 지도, 검색 순위, 측정표와 증명 기록의 일관성을 검사합니다.
-- **실험 재현**　[실험 보고서](metal/grammar_space/README.md)에 CPU·Metal·Core ML 측정, 합성 실험과 Lean 4 검증 방법이 있습니다. 전체 재실행에 필요한 논문 원문과 중간 파일은 배포본에서 제외했습니다.
+- **기억**은 관계를 다시 만들어낼 수 있는 가능성입니다.
+- **공간**은 관계가 서로를 설명할 수 있는 가능성의 구조입니다.
+- **운동**은 새로운 정보에 의해 그 구조가 재편되는 과정입니다.
 
----
+공간이 다시 압축 규칙을 바꾸는 단계는 아직 구현하지 않았습니다.
 
-GYEOL은 **생성적 정보 압축 이론**과 **예측적 최소 기술 원리**를 논문 데이터로 탐구합니다. [연구 배경](RESEARCH.md) · [이전 실험 기록](https://github.com/foldablezombie/GYEOL/blob/v0.5/README.md) · [이전 arXiv 지도](https://foldablezombie.github.io/GYEOL/arxiv.html) · [v0.6 릴리스](https://github.com/foldablezombie/GYEOL/releases/tag/v0.6)
+[이론과 증명 범위](THEORY.md) · [연구의 발전 과정](RESEARCH.md) · [미해결 문제](OPEN_PROBLEMS.md) · [실험 보고서 및 재현](metal/grammar_space/README.md) · [이전 실험](https://github.com/foldablezombie/GYEOL/blob/v0.5/README.md) · [arXiv 지도](https://foldablezombie.github.io/GYEOL/arxiv.html)

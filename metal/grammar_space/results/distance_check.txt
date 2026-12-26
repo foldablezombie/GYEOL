@@ -1,0 +1,9 @@
+AA v0.6 distance audit
+Python 3.9.6 NumPy 2.0.2 SciPy 1.13.1
+Exact coordinates 40000/40000, max error up to axis signs 0
+Effective dimension 4.440093092, uniform Recall@10 0.000591646
+Identical output for --real and public inputs (11 methods)
+93359373811265e3bc4a605529d358dd7f57b7db4ea3cb7b622000b329028414  aa_distance_audit.py
+c6a015fe9ab6b2d517517515dce12cf52555db08b40263468a12c58614db8bad  results/distance_inputs.npz
+60510435e7f9ec7acf8fec5b964730092e9043524db0876056e78d528fd9a6be  results/distance_audit.csv
+f2bcb5e29f74ac983cb5b178ef487ea23ff3e60e388bac28e2af922301103b46  results/web.js
