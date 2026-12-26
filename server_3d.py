@@ -9,7 +9,7 @@ server_3d.py — GYEOL 3D 뷰어 및 옥트리 스트리밍 서버
   - /api/data/*: 3D 전용 바이너리/메타만 명시적 허용 목록으로 서빙 (SQLite·소스 노출 차단)
 
 엔드포인트:
-  - GET /  |  GET /index.html  |  GET /openalex.html  |  GET /repositories.html  |  GET /coding.html  |  GET /adaptive.html  |  GET /states.html  |  GET /reproduction.html
+  - GET /  |  GET /index.html  |  GET /openalex.html  |  GET /repositories.html  |  GET /coding.html  |  GET /adaptive.html  |  GET /states.html  |  GET /reproduction.html  |  GET /predictive-space.html
   - GET /api/meta
   - GET /api/data/<meta_3d.json|coords_3d.bin|nodes.bin|density_3d.bin|edges_3d.bin|louvain_meta.json>
   - GET /api/search?q=...
@@ -37,6 +37,15 @@ from urllib.parse import parse_qs, urlparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEIGHBORS_BIN = os.path.join(HERE, "neighbors_3d")
 TRANSFER_ASSETS = {
+    "/predictive-space.html": "text/html",
+    "/metal/grammar_space/lab.css": "text/css",
+    "/metal/grammar_space/lab.js": "text/javascript",
+    "/metal/grammar_space/results/catalog.js": "text/javascript",
+    "/metal/grammar_space/results/web.js": "text/javascript",
+    **{"/metal/grammar_space/results/" + name + ".csv": "text/csv"
+       for name in ("aa-metrics", "aa-search", "devices", "geometry")},
+    "/metal/predictive_space/atlas.css": "text/css",
+    "/metal/predictive_space/atlas.js": "text/javascript",
     "/reproduction.html": "text/html",
     "/metal/reproduction/map.css": "text/css",
     "/metal/reproduction/map-ui.js": "text/javascript",

@@ -295,6 +295,8 @@ def build(folder):
     link = '<a class="pill-btn" id="transfer-link" href="openalex.html" style="color:#72e6ce;text-decoration:none">O0~O7 · 1.2만 편</a>'
     if not (folder.parent / "openalex.html").is_file():
         switch(link, "")
+    if not (folder.parent / "predictive-space.html").is_file():
+        switch('<a class="pill-btn" id="predictive-space-link" href="predictive-space.html" style="color:#72e6ce;text-decoration:none">4만 편 · 논문우주</a>', "")
     if not (folder.parent / "reproduction.html").is_file():
         switch('<a class="pill-btn" id="reproduction-link" href="reproduction.html" style="color:#72e6ce;text-decoration:none">T0~T7 · 4만 편</a>', "")
     if not (folder.parent / "states.html").is_file():

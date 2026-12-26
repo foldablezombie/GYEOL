@@ -1,0 +1,83 @@
+:root{color-scheme:dark;--ink:#ebf1fd;--soft:#a0b3ce;--sea:#7de6d3;--rule:#23344a;--glass:#0a1426d9;background:#03060e;color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+header,.brand,.line,nav{display:flex;align-items:center;gap:9px}
+header{height:60px;padding:0 24px;gap:25px;border-bottom:1px solid var(--rule);color:var(--soft);font-size:12px;background:#060b14}
+.brand{font-weight:800;letter-spacing:2px;color:var(--ink);font-size:16px}
+svg,small,a{color:var(--sea)}a{text-decoration:none}nav{margin-left:auto;gap:22px}nav a{color:var(--soft)}
+button,select{font:inherit;font-size:12px;color:var(--ink);background:#0b1627;border:1px solid var(--rule);border-radius:8px;padding:7px 10px;cursor:pointer;min-width:0}
+button:hover,select:hover,a:hover{color:var(--sea)}button[aria-pressed=true]{color:var(--sea);background:#113034;border-color:#346264}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+small{font:600 11px/1.3 ui-monospace,monospace;letter-spacing:1.2px}
+.line{justify-content:space-between}
+[hidden]{display:none!important}
+#paperInfo .mapTools{flex-wrap:wrap}
+@media(max-width:870px){header{height:50px;padding:0 13px;gap:12px}header span{display:none}}
+#atlas{position:relative;isolation:isolate;height:calc(100dvh - 60px);min-height:460px;overflow:hidden;background:radial-gradient(ellipse at 48% 52%,#08142a,#030811 60%,#010309 100%)}
+#galaxy{inset:0;touch-action:none}
+#mapTop,#starLegend,#finder,#mapData,#paperInfo,#navigation,#tip{position:absolute}
+#mapTop{top:28px;left:30px;pointer-events:none}
+#atlas :is(button,input,select){pointer-events:auto}
+#atlas button:focus-visible,#atlas select:focus-visible{outline:2px solid var(--sea)}
+#atlasHeading{filter:drop-shadow(0 1px 4px #010812)}
+#atlasHeading h1{font-size:36px;font-weight:700;margin:2px 0 12px;letter-spacing:-2px}
+.mapTools,.searchBox{display:flex;align-items:center;gap:6px}
+.mapTools{margin-top:9px}
+.mapTools :is(button,select),#navigation button{background-color:#081427dd}
+#atlas :is(button,select){white-space:nowrap}
+#finder,#starLegend{right:30px;top:28px;width:min(300px,32vw)}
+#finder{z-index:4}
+.searchBox,#found,#paperInfo,#tip{background:#071121ed;backdrop-filter:blur(14px);border-radius:12px;border:1px solid #324662;box-shadow:0 8px 32px #01061048}
+.searchBox{gap:10px;padding:10px 14px}
+.searchBox:focus-within{border-color:var(--sea)}
+#findPaper{background:none;outline:none;border:0;color:white;font:inherit;font-size:14px;width:100%;min-width:0}
+#found{padding:5px;margin-top:5px;overflow:auto;max-height:min(56dvh,365px)}
+#starLegend{top:86px;display:flex;flex-direction:column;align-items:end;gap:3px;pointer-events:none}
+#starLegend button{display:flex;gap:7px;align-items:center;padding:3px 7px;color:#c8d7ea;font-size:12px;border-color:transparent;background:#0209149c;text-shadow:0 0 5px #000}
+#starLegend i{display:block;width:7px;height:7px;border-radius:50%;background:var(--tone);box-shadow:0 0 7px var(--tone)}
+#starLegend button[aria-pressed=true],#starLegend button:hover{border-color:var(--tone);color:white;background:#0f1c30}
+#starLegend span{color:#9baec5;font:11px ui-monospace,monospace}
+#navigation{right:30px;bottom:26px;display:flex;gap:6px}
+#navigation button{width:38px;height:38px;padding:0;font-size:17px}
+#mapData{bottom:26px;left:30px;pointer-events:none;text-shadow:0 1px 6px #000}
+#summaryLabel{font-size:14px;font-weight:550;color:#d5e5f6}
+#atlas .muted{font-size:12px;color:#98aec7;margin-top:5px}
+#paperInfo{left:25px;bottom:22px;padding:14px 18px;width:min(400px,48vw);max-height:calc(100% - 245px);overflow:auto;z-index:2}
+#dismiss{border:0;background:none;font-size:21px;padding:0 4px}
+#paperTitle{line-height:1.4;overflow-wrap:anywhere;margin-bottom:8px}
+#related,#peerNote{padding-top:5px}
+#paperLink{font-size:12px;margin-left:auto;white-space:nowrap}
+#paperLink:hover{text-decoration:underline}
+#found button,#related button{display:block;text-align:left;width:100%;border:0;white-space:normal;background:none;color:#c8d7e9;padding:7px;line-height:1.35;overflow-wrap:anywhere}
+#found button:hover,#related button:hover,#found button:focus{background:#172942;color:var(--sea)}
+#related button{border-radius:0;border-top:1px solid #213046}
+#found button span,#related button span{color:var(--sea);margin-right:6px;font-size:11px}
+#tip{z-index:3;max-width:min(300px,65%);padding:9px 12px;font-size:12px;pointer-events:none}
+@media(max-width:870px){
+#atlas{height:calc(100dvh - 50px);min-height:560px}
+#mapTop,#mapData,#paperInfo{left:14px}#mapTop,#finder{top:15px}
+#navigation,#finder,#starLegend{right:14px}
+#mapData{bottom:16px}
+#starLegend{top:72px}#starLegend button{font-size:11px}
+#atlasHeading h1{font-size:28px}
+}
+@media(max-width:640px){
+#atlasHeading small{display:none}
+#atlasHeading h1{font-size:22px;line-height:38px;margin-bottom:7px}
+#finder{width:54vw}
+.searchBox{padding:7px 10px}
+#findPaper{font-size:16px}
+#found{width:92vw;margin-left:calc(54vw - 92vw)}
+.mapTools{gap:5px;margin-top:7px}
+.mapTools :is(button,select){font-size:11px;padding:5px 8px}
+#starLegend{width:auto;top:auto;left:14px;bottom:83px;flex-direction:row;flex-wrap:wrap;gap:2px}
+#starLegend button{padding:2px 4px;font-size:10px;gap:4px}
+#starLegend span,#mapHint{display:none}
+#navigation{bottom:15px;gap:3px}#navigation button{width:31px;height:34px}
+#mapData{width:calc(100% - 170px)}
+#summaryLabel{font-size:11px}
+#paperInfo{bottom:11px;width:calc(100% - 28px);max-height:min(37dvh,310px);padding:9px 13px}
+#paperTitle{font-size:13px}
+#atlas.picked :is(#navigation,#starLegend){display:none}
+}
+@media(max-width:370px){#atlas .mapTools :is(button,select){padding-inline:6px}}

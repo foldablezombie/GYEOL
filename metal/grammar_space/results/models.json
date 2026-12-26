@@ -1,0 +1,132 @@
+{
+  "fits": {
+    "real": {
+      "steps": [
+        [
+          0,
+          7.004837089358559
+        ],
+        [
+          5,
+          6.9808932787314415
+        ],
+        [
+          10,
+          6.963592405764092
+        ],
+        [
+          15,
+          6.941702598071929
+        ],
+        [
+          20,
+          6.926306263606204
+        ],
+        [
+          25,
+          6.9170368049665365
+        ],
+        [
+          30,
+          6.910099517924965
+        ],
+        [
+          35,
+          6.904863522589827
+        ],
+        [
+          40,
+          6.9012338118644445
+        ]
+      ],
+      "n": 40000,
+      "past": 16902,
+      "states": 39481,
+      "blocks": 2343,
+      "fit_s": 1.7587769580000001,
+      "unseen_global_bits": 7.040496860143444,
+      "unseen_mixture_bits": 6.984514749056633
+    },
+    "sim": {
+      "steps": [
+        [
+          0,
+          2.5744962476892397
+        ],
+        [
+          5,
+          2.5558876568684354
+        ],
+        [
+          10,
+          2.5467672948143445
+        ],
+        [
+          15,
+          2.5412058127112687
+        ],
+        [
+          20,
+          2.53822577977553
+        ],
+        [
+          25,
+          2.536769311700482
+        ],
+        [
+          30,
+          2.5360731204855256
+        ],
+        [
+          35,
+          2.5357254167902283
+        ],
+        [
+          40,
+          2.5355403375579044
+        ]
+      ],
+      "n": 512,
+      "past": 256,
+      "states": 295,
+      "blocks": 353,
+      "fit_s": 0.280890208,
+      "unseen_global_bits": 2.6714246301016877,
+      "unseen_mixture_bits": 2.630425247530876
+    }
+  },
+  "plans": {
+    "simMLCPU": {
+      "devices": {
+        "0-ios17.conv": "MLCPUComputeDevice",
+        "1-ios16.relu": "MLCPUComputeDevice",
+        "2-ios17.conv": "MLCPUComputeDevice"
+      },
+      "setup_s": 0.377637042
+    },
+    "simNE": {
+      "devices": {
+        "0-ios17.conv": "MLNeuralEngineComputeDevice",
+        "1-ios16.relu": "MLNeuralEngineComputeDevice",
+        "2-ios17.conv": "MLNeuralEngineComputeDevice"
+      },
+      "setup_s": 0.22120333399999992
+    },
+    "realMLCPU": {
+      "devices": {
+        "0-ios17.conv": "MLCPUComputeDevice",
+        "1-ios16.relu": "MLCPUComputeDevice",
+        "2-ios17.conv": "MLCPUComputeDevice"
+      },
+      "setup_s": 0.14535362500000004
+    },
+    "realNE": {
+      "devices": {
+        "0-ios17.conv": "MLNeuralEngineComputeDevice",
+        "1-ios16.relu": "MLNeuralEngineComputeDevice",
+        "2-ios17.conv": "MLNeuralEngineComputeDevice"
+      },
+      "setup_s": 0.2234757079999996
+    }
+  }
+}

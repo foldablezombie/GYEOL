@@ -48,7 +48,7 @@
       }
       #experiment-links { display: flex; gap: 6px; }
       #map-toggle, .map-switch:not(:has(a)) { display: none; }
-      @media (max-width: 1350px) {
+      @media (max-width: 1520px) {
         .map-switch { position: relative; }
         #map-toggle { display: inline-flex; }
         #experiment-links {
@@ -1262,6 +1262,7 @@
       <div class="map-switch">
         <button type="button" class="pill-btn" id="map-toggle" aria-expanded="false" aria-controls="experiment-links">비교 지도 ▾</button>
         <nav id="experiment-links" aria-label="논문 비교 지도">
+          <a class="pill-btn" id="predictive-space-link" href="predictive-space.html" style="color:#72e6ce;text-decoration:none">4만 편 · 논문우주</a>
           <a class="pill-btn" id="reproduction-link" href="reproduction.html" style="color:#72e6ce;text-decoration:none">T0~T7 · 4만 편</a>
           <a class="pill-btn" id="states-link" href="states.html" style="color:#72e6ce;text-decoration:none">S0~S7 · 4만 편</a>
           <a class="pill-btn" id="adaptive-link" href="adaptive.html" style="color:#72e6ce;text-decoration:none">R0~R7 · 4만 편</a>
